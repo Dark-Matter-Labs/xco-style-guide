@@ -195,8 +195,8 @@ export type XStyle = "mono" | "serif" | "italic";
 /** Proposals: the x cut out of a solid orange disc or square, in the x's place. */
 export type Holder = "none" | "disc" | "square";
 
-/** The square is drawn slightly under the cap height: a square looks larger than a circle of the same size. */
-const SQUARE_SIDE = g.cap * 0.88;
+/** The square is the disc's height: the O's counter, 76 across. */
+const SQUARE_SIDE = 2 * (g.radius - g.stroke / 2);
 
 // ── The disc x (proposal, 30 November 2026) ──────────────────────────
 // "OCO": the x's place is taken by a solid orange circle the size of the O's
@@ -209,7 +209,7 @@ const SLOT_RIGHT = g.cCx - g.radius - g.stroke / 2 - DISC_GAP;
 const DISC_CX = SLOT_RIGHT - DISC_R;
 const DISC_CY = g.midY;
 /** The knocked-out x, as a share of the logotype's x: sized to each holder. */
-const X_SCALE = { disc: 0.8 * (DISC_R / 50), square: 0.8 } as const;
+const X_SCALE = { disc: 0.8 * (DISC_R / 50), square: 0.8 * (DISC_R / 50) } as const;
 /** The mask covers the largest holder: a cap-high square ending at the slot's right edge. */
 const MASK_BOX = `x="${r2(SLOT_RIGHT - g.cap)}" y="${r2(DISC_CY - g.cap / 2)}" width="${g.cap}" height="${g.cap}"`;
 

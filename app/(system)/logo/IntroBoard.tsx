@@ -68,47 +68,27 @@ function Placed({ f }: { f: Format }) {
   return <LogoAt lockup={f.lockup} variant={f.variant} right={f.w} top={0} w={f.logoW} />;
 }
 
-// ── Print: an A4 letterhead folded in three, opening like an accordion out of
-// the back of its DL envelope, the flap open at the top. Millimetres, at the
-// same scale as the screen row. The extended logo sits top right on the A4 and
-// top right on the envelope's back.
-const ENV = { x: 10, y: 160, w: 220, h: 110 };      // DL, 220 × 110
-const SHEET = { x: 15, w: 210, panel: 99 };          // A4, 210 × 297 in three panels of 99
-const FLAP = 58;                                     // the open flap, rising behind the sheet
-const SCENE = { w: 240, h: ENV.y + ENV.h };
+// ── Print: an A4 letterhead, flat, with its DL envelope laid over the lower
+// part, plain side up (no flap, no folds). Millimetres, at the same scale as the
+// screen row. The extended logo sits top right on each.
+const SHEET = { x: 0, y: 0, w: 210, h: 297 };       // A4
+const ENV = { x: 30, y: 230, w: 220, h: 110 };      // DL, 220 × 110, over the sheet's foot
+const SCENE = { w: ENV.x + ENV.w, h: ENV.y + ENV.h };
 const LINE = "var(--border-default)";
 
 function PrintScene() {
+  const s = SHEET;
   const e = ENV;
-  const sx = SHEET.x;
-  const sr = SHEET.x + SHEET.w;
-  const p1 = SHEET.panel;
-  // Panel 2 folds back, so it reads narrower; panel 3 folds forward again into the envelope.
-  const inset = 9;
-  const p2b = p1 + 86;
-  const p3b = p2b + 30;
   return (
     <svg
       viewBox={`0 0 ${SCENE.w} ${SCENE.h}`}
       style={{ width: "100%", height: "auto", display: "block" }}
       role="img"
-      aria-label="An A4 letterhead folded in three, opening like an accordion out of the back of a DL envelope with its flap open. The extended logo sits top right on the letterhead and top right on the envelope's back."
+      aria-label="An A4 letterhead with a DL envelope laid over its lower part, plain side up. The extended logo sits top right on each."
     >
-      {/* The flap, open, behind the sheet. */}
-      <path d={`M ${e.x} ${e.y} L ${e.x + e.w / 2} ${e.y - FLAP} L ${e.x + e.w} ${e.y} Z`} fill="#EEE8DA" stroke={LINE} strokeWidth={0.4} />
-      {/* The sheet: panel 3 and 2 recede, panel 1 faces us. */}
-      <path d={`M ${sx} ${p2b} L ${sr} ${p2b} L ${sr} ${p3b} L ${sx} ${p3b} Z`} fill="#F3F1EC" stroke={LINE} strokeWidth={0.4} />
-      <path d={`M ${sx} ${p1} L ${sr} ${p1} L ${sr - inset} ${p2b} L ${sx + inset} ${p2b} Z`} fill="#ECE9E2" stroke={LINE} strokeWidth={0.4} />
-      <rect x={sx} y={0} width={SHEET.w} height={p1} fill="#FFFFFF" stroke={LINE} strokeWidth={0.4} />
-      <LogoAt lockup="horizontal" variant="light" right={sr} top={0} w={86} />
-      {/* The envelope's back, in front: body, side folds and the bottom fold. */}
+      <rect x={s.x} y={s.y} width={s.w} height={s.h} fill="#FFFFFF" stroke={LINE} strokeWidth={0.4} />
+      <LogoAt lockup="horizontal" variant="light" right={s.x + s.w} top={s.y} w={86} />
       <rect x={e.x} y={e.y} width={e.w} height={e.h} fill="#F6F1E5" stroke={LINE} strokeWidth={0.4} />
-      <path
-        d={`M ${e.x} ${e.y} L ${e.x + e.w * 0.36} ${e.y + e.h * 0.55} M ${e.x + e.w} ${e.y} L ${e.x + e.w * 0.64} ${e.y + e.h * 0.55} M ${e.x} ${e.y + e.h} L ${e.x + e.w * 0.36} ${e.y + e.h * 0.55} L ${e.x + e.w * 0.64} ${e.y + e.h * 0.55} L ${e.x + e.w} ${e.y + e.h}`}
-        fill="none"
-        stroke={LINE}
-        strokeWidth={0.4}
-      />
       <LogoAt lockup="horizontal" variant="light" right={e.x + e.w} top={e.y} w={70} />
     </svg>
   );
@@ -147,7 +127,7 @@ export function IntroBoard() {
         <div className="space-y-2 min-w-0" style={{ width: pct(SCENE.w) }}>
           <PrintScene />
           <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
-            A4 letterhead, 210 × 297 mm, folded in three · DL envelope, 220 × 110 mm, back
+            A4 letterhead, 210 × 297 mm · DL envelope, 220 × 110 mm, plain side
           </p>
         </div>
       </div>
