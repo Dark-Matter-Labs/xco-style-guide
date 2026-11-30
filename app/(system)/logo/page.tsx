@@ -10,7 +10,7 @@ import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
-import { PatternFigure } from "./PatternFigure";
+import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants } from "@/lib/logo";
 import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
 
@@ -229,6 +229,15 @@ export default function LogoPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <PatternFigure variant="light" withCO={false} />
           <PatternFigure variant="dark" withCO={false} />
+        </div>
+        <p className={NOTE}>
+          The grid as an ASCII field, for backgrounds: the ramp from /ascii, glyphs in the
+          surface&apos;s own colour, densest where the lines cross. The field only, never the
+          wordmark.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AsciiPatternFigure variant="light" />
+          <AsciiPatternFigure variant="dark" />
         </div>
         <p className={`${RULE} max-w-2xl`}>
           [proposal] Not adopted. For grounds, covers and wraps, never behind the logo itself.

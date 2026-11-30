@@ -1,4 +1,4 @@
-import { logoGeometry as g, logoVariants, inkBounds, cPath, oPath, xPaths, type LogoVariant } from "@/lib/logo";
+import { logoGeometry as g, logoVariants, inkBounds, cPath, oPath, xPaths, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 
 // PROPOSAL (30 November 2026): a pattern grown from the x.
 //
@@ -115,3 +115,74 @@ export function PatternFigure({
 
 /** Where the x's centre sits in the pattern's first period: a crossing. */
 export const patternOrigin = { x: X_CX, y: X_CY };
+
+// ── The same grid as an ASCII field (proposal) ───────────────────────
+// Follows the ASCII rules on /ascii: the site's ramp only, Untitled Sans on a
+// square cell, glyphs in the surface's own colour, density carrying the image,
+// and the field only, never the wordmark. The field is the x-lattice: each cell
+// is as dense as it is close to a lattice line, densest where two lines cross,
+// where the x sits. A faint swell keeps it from reading as a hard rule.
+
+const RAMP = " .·,:;irsxnvuoχ#%@";
+const glyph = (v: number) => RAMP[Math.min(RAMP.length - 1, Math.max(0, Math.floor(v * (RAMP.length - 1))))];
+
+export function AsciiPatternFigure({
+  variant = "light",
+  cols = 3,
+  rows = 2,
+  cellsAcross = 48,
+}: {
+  variant?: LogoVariant;
+  cols?: number;
+  rows?: number;
+  /** How many glyph cells across the figure. */
+  cellsAcross?: number;
+}) {
+  const v = logoVariants.find((x) => x.id === variant)!;
+  const W = cols * PERIOD;
+  const H = rows * ROW;
+  const cell = W / cellsAcross;
+  const nRows = Math.ceil(H / cell);
+  const norm = Math.hypot(1, SLOPE);
+  // Perpendicular distance to the nearest line of each family, in logo units.
+  const dist = (x: number, y: number, sign: 1 | -1) => {
+    const u = y - sign * SLOPE * x;
+    const r = ((u % ROW) + ROW) % ROW;
+    return Math.min(r, ROW - r) / norm;
+  };
+  const reach = cell * 1.3;
+  const rowsText: { y: number; xs: string; text: string }[] = [];
+  for (let j = 0; j < nRows; j++) {
+    const cy = (j + 0.5) * cell;
+    let text = "";
+    const xs: string[] = [];
+    for (let i = 0; i < cellsAcross; i++) {
+      const cx = (i + 0.5) * cell;
+      const a = Math.exp(-dist(cx, cy, 1) / reach);
+      const b = Math.exp(-dist(cx, cy, -1) / reach);
+      // Lines carry the field; crossings (both near) are densest.
+      const val = Math.min(1, Math.max(a, b) * 0.78 + a * b * 0.5);
+      const g = glyph(val);
+      text += g === " " ? " " : g;
+      xs.push((i * cell + cell * 0.18).toFixed(1));
+    }
+    rowsText.push({ y: cy + cell * 0.32, xs: xs.join(" "), text });
+  }
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      className="w-full h-auto"
+      role="img"
+      aria-label={`Pattern proposal, ${v.label.toLowerCase()}: a generated ASCII field drawn from the x-lattice, densest where the lines cross`}
+    >
+      <rect width={W} height={H} fill={v.bg} />
+      <g fill={v.fg} fontFamily={LOCKUP_FONT} fontSize={cell * 0.9} aria-hidden="true">
+        {rowsText.map((r, j) => (
+          <text key={j} x={r.xs} y={r.y.toFixed(1)}>
+            {r.text}
+          </text>
+        ))}
+      </g>
+    </svg>
+  );
+}
