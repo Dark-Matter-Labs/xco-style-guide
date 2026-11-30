@@ -377,10 +377,14 @@ const H_SIZE = 34;
 const H_TRACKING = 1.6;
 const H_GAP = HALF_X;
 // Untracked advance width, left and right side bearings, in em (canvas measureText).
+// `overshoot`, in em: how far a round first letter (C, O) reaches past the flat
+// stem of the E, so the three line starts look aligned rather than measure
+// aligned. Round forms read narrower at an edge, as the C and O overshoot the
+// cap line in every typeface.
 const H_LINES = [
-  { text: "EXPANDING", w: 5.942, first: 0.09, last: 0.076 },
-  { text: "CIVILIZATIONAL", w: 7.965, first: 0.05, last: 0.051 },
-  { text: "OPTIONALITY", w: 6.849, first: 0.05, last: 0.014 },
+  { text: "EXPANDING", w: 5.942, first: 0.09, last: 0.076, overshoot: 0 },
+  { text: "CIVILIZATIONAL", w: 7.965, first: 0.05, last: 0.051, overshoot: 0.035 },
+  { text: "OPTIONALITY", w: 6.849, first: 0.05, last: 0.014, overshoot: 0.035 },
 ];
 
 function horizontalLines(p: Paint): { parts: Part[]; left: number; step: number } {
@@ -389,7 +393,7 @@ function horizontalLines(p: Paint): { parts: Part[]; left: number; step: number 
   const step = (g.baseline - firstBaseline) / (H_LINES.length - 1);
   const parts = H_LINES.map((line, i) => {
     const baseline = firstBaseline + step * i;
-    const x = left - line.first * H_SIZE;
+    const x = left - (line.first + line.overshoot) * H_SIZE;
     const right = x + (line.w - line.last) * H_SIZE + H_TRACKING * (line.text.length - 1);
     return textLine(
       `Name, line ${i + 1}`,

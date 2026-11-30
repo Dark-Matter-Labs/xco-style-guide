@@ -54,16 +54,18 @@ const NOTE = "font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted";
 const RULE = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 
 /** Each lockup twice: with its logic drawn, then light and dark as they ship. */
-function LockupSet({ ids }: { ids: Lockup[] }) {
+function LockupSet({ ids, logic = true }: { ids: Lockup[]; logic?: boolean }) {
   return (
     <div className="space-y-12">
       {ids.map((id) => {
         const l = lockups.find((x) => x.id === id)!;
         return (
           <figure key={id} className="space-y-4 max-w-3xl">
-            <div style={{ border: "1px solid var(--border-default)" }}>
-              <LockupFigure lockup={id} />
-            </div>
+            {logic && (
+              <div style={{ border: "1px solid var(--border-default)" }}>
+                <LockupFigure lockup={id} />
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div style={{ border: "1px solid var(--border-default)" }}>
                 <LockupFigure lockup={id} variant="light" logic={false} />
@@ -355,7 +357,7 @@ export default function LogoPage() {
             and is not offered yet.
           </p>
         </div>
-        <LockupSet ids={["endorsed"]} />
+        <LockupSet ids={["endorsed"]} logic={false} />
         <p className={`${RULE} max-w-2xl`}>
           [rule] DM&apos;s logo is DM&apos;s master artwork, drawn as paths. Never retype or
           recolour it: black on light, white on dark. Its clear space is one stamp height, which
