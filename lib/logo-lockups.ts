@@ -101,9 +101,9 @@ export const lockups: {
   },
   {
     id: "horizontal",
-    label: "Horizontal lockup",
+    label: "Extended logo",
     family: "xco",
-    note: "The full name beside the logotype, on three lines that fill the cap band.",
+    note: "The full name beside the logotype, three lines stacked to the height of the C and O.",
     download: true,
     suffix: "-horizontal",
   },

@@ -8,6 +8,7 @@ import { ProvisionalChange } from "@/components/xco";
 import { LogoDownloads } from "./LogoDownloads";
 import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
+import { IntroBoard } from "./IntroBoard";
 import { logoVariants } from "@/lib/logo";
 import { lockups, coHost, type Lockup } from "@/lib/logo-lockups";
 
@@ -73,12 +74,7 @@ export default function LogoPage() {
 
       {/* Hero */}
       <section className="space-y-12">
-        <div
-          className="flex items-center justify-center py-20"
-          style={{ background: "var(--xco-paper-quiet)" }}
-        >
-          <Logo height={120} color="currentColor" className="text-xco-ink" />
-        </div>
+        <IntroBoard />
 
         <div className="max-w-2xl space-y-4">
           <p className="font-body text-[24px] text-xco-ink leading-[26px]">
@@ -281,15 +277,15 @@ export default function LogoPage() {
           <p className={LEDE}>
             The full name, Expanding Civilizational Optionality, travels with the logotype in
             two arrangements. The stack sets it below on one line, tracked to the
-            logotype&apos;s ink on both edges. The horizontal lockup sets it beside, on three
-            lines that fill the cap band from cap line to baseline.
+            logotype&apos;s ink on both edges. The extended logo sets it beside, on three
+            lines stacked to the height of the C and O, from cap line to baseline.
           </p>
         </div>
         <LockupSet ids={["stacked", "horizontal"]} />
         <p className={`${RULE} max-w-2xl`}>
           [rule] Use the logotype alone where the name is already spelled out nearby. Use the
-          stack where width is short: a portrait cover, a profile image. Use the horizontal
-          lockup where height is short: a header, a footer, a slide strip.
+          stack where width is short: a portrait cover, a profile image. Use the extended
+          logo where height is short: a header, a footer, a slide strip.
         </p>
       </section>
 
