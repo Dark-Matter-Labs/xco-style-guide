@@ -16,16 +16,19 @@ export function LockupFigure({
   lockup,
   variant = "light",
   logic = true,
+  xStyle = "mono",
   className = "",
 }: {
   lockup: Lockup;
   variant?: LogoVariant;
   /** Draw clear space and guides. Off shows the lockup as it ships. */
   logic?: boolean;
+  /** Which x to draw. "italic" and "serif" are proposals. */
+  xStyle?: "mono" | "serif" | "italic";
   className?: string;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
-  const layout = lockupLayout(lockup, variant);
+  const layout = lockupLayout(lockup, variant, { xStyle });
   const f = layout.frame;
   const ink = layout.ink;
   const pad = logic ? MARGIN : 0;

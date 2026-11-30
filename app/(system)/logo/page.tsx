@@ -113,12 +113,15 @@ export default function LogoPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {(["mono", "italic", "serif"] as const).map((s) => (
             <div key={s} className="space-y-3">
-              <div
-                className="flex items-end justify-center gap-8 py-12"
-                style={{ background: "var(--xco-paper-quiet)" }}
-              >
-                <Logo height={110} xStyle={s} color="currentColor" className="text-xco-ink" />
-                <Logo height={32} xStyle={s} color="currentColor" className="text-xco-ink" />
+              {/* Two sizes, each on its own canvas: the canvas is the file, so each keeps
+                  its full clear space. */}
+              <div className="flex items-end gap-3">
+                <div className="min-w-0" style={{ flex: "0 0 68%", border: "1px solid var(--border-default)" }}>
+                  <LockupFigure lockup="mark" xStyle={s} logic={false} />
+                </div>
+                <div className="min-w-0" style={{ flex: "0 0 26%", border: "1px solid var(--border-default)" }}>
+                  <LockupFigure lockup="mark" xStyle={s} logic={false} />
+                </div>
               </div>
               <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
                 {s === "mono" ? "Current — constructed, monoline" : s === "italic" ? "Proposed — Untitled Serif Italic x" : "Earlier proposal — Untitled Serif x"}
@@ -127,11 +130,13 @@ export default function LogoPage() {
           ))}
         </div>
 
-        {/* Fixed light ground: these use the light variants, and DM's mark is never recoloured. */}
-        <div className="flex flex-wrap items-center justify-center gap-12 py-10" style={{ background: "#F6F1E5" }}>
-          <Logo height={110} xStyle="italic" variant="light" />
-          <Logo height={140} xStyle="italic" lockup="horizontal" />
-          <Logo height={200} xStyle="italic" withEndorsement />
+        {/* Each lockup on its own canvas, the canvas being the file with its clear space. */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+          {(["mark", "horizontal", "endorsed"] as const).map((l) => (
+            <div key={l} className="min-w-0" style={{ border: "1px solid var(--border-default)" }}>
+              <LockupFigure lockup={l} xStyle="italic" logic={false} />
+            </div>
+          ))}
         </div>
 
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink max-w-2xl">

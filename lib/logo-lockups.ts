@@ -39,7 +39,7 @@ import {
 } from "./dm-logo";
 import { medullaMark } from "./event-series/medulla-mark";
 import { serifXPath } from "./serif-x";
-import { serifXItalicPath } from "./serif-x-italic";
+import { serifXItalicPath, serifXItalicBounds } from "./serif-x-italic";
 
 // ── Geometry helpers ─────────────────────────────────────────────────
 
@@ -193,7 +193,13 @@ function logotype(p: Paint): Part {
   }<path d="${cPath()}" stroke="${p.fg}"/><path d="${oPath()}" stroke="${p.fg}"/></g>`;
   return {
     name: "xCO",
-    ink: { l: inkBounds.left, t: inkBounds.top, r: inkBounds.right, b: inkBounds.bottom },
+    // The italic x reaches further left than the monoline x; clear space is from real ink.
+    ink: {
+      l: p.xStyle === "italic" ? Math.min(inkBounds.left, serifXItalicBounds.l) : inkBounds.left,
+      t: inkBounds.top,
+      r: inkBounds.right,
+      b: inkBounds.bottom,
+    },
     clear: CLEAR,
     markup: strokes + (p.xStyle === "mono" ? "" : x),
   };
