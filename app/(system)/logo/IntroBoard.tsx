@@ -100,8 +100,11 @@ export function IntroBoard() {
       {/* One wide panel. Each column's share is its format's aspect ratio, so
           all three frames come out the same height and fill the width. */}
       <div
-        className="grid items-end gap-[3%] p-[3%]"
         style={{
+          display: "grid",
+          alignItems: "end",
+          gap: "3%",
+          padding: "3%",
           background: "var(--xco-paper-quiet)",
           gridTemplateColumns: FORMATS.map((f) => `${(f.w / f.h).toFixed(4)}fr`).join(" "),
         }}
