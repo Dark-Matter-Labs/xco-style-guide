@@ -1,4 +1,4 @@
-import { logoGeometry as g, logoVariants, inkBounds, cPath, oPath, type LogoVariant } from "@/lib/logo";
+import { logoGeometry as g, logoVariants, inkBounds, cPath, oPath, xPaths, type LogoVariant } from "@/lib/logo";
 
 // PROPOSAL (30 November 2026): a pattern grown from the x.
 //
@@ -68,6 +68,16 @@ export function PatternFigure({
     }
   }
   void lines;
+  // The crossings: (k·P, j·R) and (k·P + P/2, j·R + R/2). Each is the logo's own x,
+  // at full size and stroke; the hairlines run on from its centrelines.
+  const nodes: { x: number; y: number }[] = [];
+  for (let j = -1; j <= rows + 1; j++) {
+    for (let k = -1; k <= cols + 1; k++) {
+      nodes.push({ x: k * PERIOD, y: j * ROW });
+      nodes.push({ x: k * PERIOD + PERIOD / 2, y: j * ROW + ROW / 2 });
+    }
+  }
+  const [xa, xb] = xPaths();
   const co = `${cPath()} ${oPath()}`;
   return (
     <svg
@@ -81,6 +91,14 @@ export function PatternFigure({
       <g fill="none" stroke={v.xFg} strokeWidth={4 / 3} strokeLinecap="butt">
         {strokes.map((d, i) => (
           <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+        ))}
+      </g>
+      <g fill="none" stroke={v.xFg} strokeWidth={STROKE} strokeLinecap="butt">
+        {nodes.map((n, i) => (
+          <g key={i} transform={`translate(${n.x - X_CX} ${n.y - X_CY})`}>
+            <path d={xa} />
+            <path d={xb} />
+          </g>
         ))}
       </g>
       <g fill="none" stroke={v.fg} strokeWidth={STROKE} strokeLinecap="butt">

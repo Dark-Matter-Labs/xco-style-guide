@@ -201,7 +201,7 @@ export default function LogoPage() {
           <p className={LEDE}>
             The x&apos;s two strokes keep going. Repeat the x at the rhythm of xCOx and the
             strokes of neighbouring x&apos;s meet: a lattice of diamonds. Each diamond holds a CO,
-            and every crossing is an x. Slope and spacing come from the logotype; the lattice is a 1 pt line.
+            and every crossing is the logo&apos;s own x, its centrelines running on as a 1 pt line. Slope and spacing come from the logotype.
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
