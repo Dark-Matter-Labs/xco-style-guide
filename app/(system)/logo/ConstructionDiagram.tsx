@@ -109,8 +109,8 @@ export function ConstructionDiagram() {
 
       <g
         fill="var(--xco-ink-muted)"
-        // A halo in the ground colour keeps labels legible where they cross a glyph.
-        stroke="var(--xco-paper)"
+        // A halo in the page colour keeps labels legible where they cross a line.
+        stroke="var(--page-bg)"
         strokeWidth={2.5}
         strokeLinejoin="round"
         paintOrder="stroke"
