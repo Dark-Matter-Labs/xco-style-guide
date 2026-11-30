@@ -294,7 +294,7 @@ export default function LogoPage() {
           <h2 className={H2}>With Dark Matter Labs</h2>
           <p className={LEDE}>
             xCO is an initiative of Dark Matter Labs. The endorsed lockup names the
-            relationship in words, with DM small below. A side-by-side lockup is being rebuilt
+            relationship in words, in one row with DM small at the end. A side-by-side lockup is being rebuilt
             and is not offered yet.
           </p>
         </div>

@@ -103,7 +103,7 @@ export const lockups: {
     id: "endorsed",
     label: "xCO, an initiative of Dark Matter Labs",
     family: "dml",
-    note: "The logotype, then “An initiative of” and DM’s own logo, small, flush left. xCO leads.",
+    note: "One row: the logotype, then “An initiative of” and DM’s own logo, standing on the baseline. xCO leads.",
     download: true,
     suffix: "-dml-endorsed",
   },
@@ -226,6 +226,36 @@ function dmLogo(p: Paint, left: number, top: number, stamp: number): Part {
 
 // The first line below the logotype: where "AN INITIATIVE OF" sits.
 const DESC_BASELINE = g.baseline + dm.baselineGap; // 168
+
+/**
+ * The endorsement in one row beside the logotype. DM's stamp is ½x tall and
+ * stands on the baseline. The label is sized so its capitals match DM's
+ * wordmark capitals and shares the wordmark's baseline. Gaps: ½x after the
+ * logotype, one stamp height before DM's logo (DM's own clear space).
+ */
+const ROW_STAMP = HALF_X;
+const ROW_DM_S = ROW_STAMP / dmStampHeight;
+// DM's wordmark: capitals from y 47.46 to its baseline at 77.39, stamp bottom at 90.36.
+const ROW_LABEL_SIZE = r2(((77.39 - 47.46) * ROW_DM_S) / CAP_EM);
+const ROW_LABEL_BASELINE = g.baseline - (dmInkBottom - 77.39) * ROW_DM_S;
+const ROW_LABEL_TRACKING = 1;
+
+function endorsementRow(p: Paint): Part[] {
+  const left = inkBounds.right + HALF_X;
+  const x = left - 0.01 * ROW_LABEL_SIZE; // "A" left side bearing
+  const right = x + (8.519 - 0.064) * ROW_LABEL_SIZE + ROW_LABEL_TRACKING * (endorsementLabel.length - 1);
+  const label = textLine(
+    "Endorsement",
+    endorsementLabel,
+    x,
+    ROW_LABEL_BASELINE,
+    ROW_LABEL_SIZE,
+    ROW_LABEL_TRACKING,
+    { l: left, t: ROW_LABEL_BASELINE - CAP_EM * ROW_LABEL_SIZE, r: right, b: ROW_LABEL_BASELINE },
+    p.fg,
+  );
+  return [label, dmLogo(p, right + ROW_STAMP, g.baseline - ROW_STAMP, ROW_STAMP)];
+}
 
 /** "AN INITIATIVE OF" at `labelBaseline`, then DM's logo one stamp below it, flush to the mark's ink. */
 function endorsement(p: Paint, labelBaseline: number): Part[] {
@@ -378,13 +408,15 @@ export function lockupLayout(
 
     // The full name never sits under the logotype (removed 30 November 2026):
     // it travels only in the extended logo, beside it.
+    // One row since 30 November 2026: xCO, then "AN INITIATIVE OF", then DM's
+    // logo, all standing on the baseline.
     case "endorsed": {
-      const [label, dml] = endorsement(p, DESC_BASELINE);
+      const [label, dml] = endorsementRow(p);
       parts.push(label, dml);
       guides.push(
-        { kind: "gapY", from: g.baseline, to: label.ink.t, x: label.ink.r + 8, label: "½x" },
-        { kind: "lineX", x: ink.left, from: g.capTop - 8, to: dml.ink.b + 6, label: "flush" },
-        { kind: "gapY", from: label.ink.b, to: dml.ink.t, x: dml.ink.r + 8, label: "1 stamp" },
+        { kind: "gapX", from: ink.right, to: label.ink.l, y: g.capTop - 10, label: "½x" },
+        { kind: "gapX", from: label.ink.r, to: dml.ink.l, y: g.capTop - 10, label: "1 stamp" },
+        { kind: "lineY", y: g.baseline, from: ink.left - 8, to: dml.ink.r + 8, label: "baseline" },
       );
       break;
     }
