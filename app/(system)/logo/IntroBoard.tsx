@@ -2,7 +2,7 @@ import { logoVariants, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { lockupLayout, lockupMarkup, type Lockup } from "@/lib/logo-lockups";
 
 // The logo page opens on the logo in use: a slide, an A4 letterhead, a phone,
-// an A4 folder and an A5 card, all drawn at one scale in millimetres, so their
+// a DL envelope and an A5 card, all drawn at one scale in millimetres, so their
 // sizes are true to each other. Each logo is placed by its file frame, flush
 // in the top-right corner, so the edge is exactly one x from the logo. Every
 // lockup comes from lib/logo-lockups.ts, the module the downloads use.
@@ -60,16 +60,16 @@ const FORMATS: Format[] = [
     logoW: 24,
   },
   {
-    // A folder that holds A4 sheets.
-    id: "folder",
-    name: "A4 folder",
-    size: "230 × 315 mm",
-    w: 230,
-    h: 315,
+    // DL: the envelope an A4 sheet goes into folded in three, a third of its height.
+    id: "envelope",
+    name: "DL envelope",
+    size: "220 × 110 mm, for A4 folded in three",
+    w: 220,
+    h: 110,
     variant: "light",
     row: 2,
     lockup: "mark",
-    logoW: 64,
+    logoW: 46,
   },
   {
     id: "card",
