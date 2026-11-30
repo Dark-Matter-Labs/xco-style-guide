@@ -220,7 +220,11 @@ function holderMarkup(fill: string, xStyle: XStyle, holder: "disc" | "square"): 
   const [x1, x2] = xPaths();
   const xcx = g.xLeft + g.xWidth / 2;
   const xcy = g.xBase - g.xHeight / 2;
-  const t = `translate(${r2(DISC_CX)} ${r2(DISC_CY)}) scale(${DISC_X_SCALE}) translate(${r2(-xcx)} ${r2(-xcy)})`;
+  // The x's centre (its outline's bounding-box centre, which is the same point for
+  // all three x styles) goes on the holder's centre. The square keeps the disc's
+  // right edge, so its centre sits half the size difference further right.
+  const hcx = holder === "square" ? DISC_CX + DISC_R - SQUARE_SIDE / 2 : DISC_CX;
+  const t = `translate(${r2(hcx)} ${r2(DISC_CY)}) scale(${DISC_X_SCALE}) translate(${r2(-xcx)} ${r2(-xcy)})`;
   const box = `x="${r2(DISC_CX - DISC_R)}" y="${r2(DISC_CY - DISC_R)}" width="${2 * DISC_R}" height="${2 * DISC_R}"`;
   // The x to cut out, in the chosen style, drawn black in the mask.
   const cut =
