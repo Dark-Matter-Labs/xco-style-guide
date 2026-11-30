@@ -124,14 +124,23 @@ export const patternOrigin = { x: X_CX, y: X_CY };
 // where the x sits. A faint swell keeps it from reading as a hard rule.
 
 const RAMP = " .·,:;irsxnvuoχ#%@";
-const glyph = (v: number) => RAMP[Math.min(RAMP.length - 1, Math.max(0, Math.floor(v * (RAMP.length - 1))))];
+
+/**
+ * A ramp built only from the name, Expanding Civilizational Optionality: its
+ * letters in lower and upper case, plus punctuation, ordered light to dense
+ * by ink coverage measured in Untitled Sans 400 (canvas, 30 Nov 2026).
+ */
+export const NAME_RAMP = " .-',:–;\"*i—!lI/()tvcxz?LnYyToeaVCpXdPZAEgOGDN&";
 
 export function AsciiPatternFigure({
   variant = "light",
   cols = 3,
   rows = 2,
   cellsAcross = 48,
+  ramp = RAMP,
 }: {
+  /** The glyphs, light to dense. */
+  ramp?: string;
   variant?: LogoVariant;
   cols?: number;
   rows?: number;
@@ -139,6 +148,7 @@ export function AsciiPatternFigure({
   cellsAcross?: number;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
+  const glyph = (t: number) => ramp[Math.min(ramp.length - 1, Math.max(0, Math.floor(t * (ramp.length - 1))))];
   const W = cols * PERIOD;
   const H = rows * ROW;
   const cell = W / cellsAcross;

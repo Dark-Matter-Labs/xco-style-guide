@@ -10,7 +10,7 @@ import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
-import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
+import { PatternFigure, AsciiPatternFigure, NAME_RAMP } from "./PatternFigure";
 import { logoVariants } from "@/lib/logo";
 import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
 
@@ -238,6 +238,15 @@ export default function LogoPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <AsciiPatternFigure variant="light" />
           <AsciiPatternFigure variant="dark" />
+        </div>
+        <p className={NOTE}>
+          The same field drawn only from the name: the letters of Expanding Civilizational
+          Optionality in lower and upper case, and punctuation, ordered light to dense by
+          how much ink each carries in Untitled Sans.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <AsciiPatternFigure variant="light" ramp={NAME_RAMP} />
+          <AsciiPatternFigure variant="dark" ramp={NAME_RAMP} />
         </div>
         <p className={`${RULE} max-w-2xl`}>
           [proposal] Not adopted. For grounds, covers and wraps, never behind the logo itself.
