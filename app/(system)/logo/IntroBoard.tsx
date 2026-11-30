@@ -15,7 +15,7 @@ interface Format {
   w: number;
   h: number;
   variant: LogoVariant;
-  /** Which row of the board the format sits in. */
+  /** Which row of the board: 1 for screen, 2 for print. */
   row: 1 | 2;
   lockup: Lockup;
   /** Width of the logo's file frame (clear space included), in millimetres. */
@@ -42,7 +42,7 @@ const FORMATS: Format[] = [
     w: 210,
     h: 297,
     variant: "light",
-    row: 1,
+    row: 2,
     // A letterhead carries the logotype alone. Never the endorsed lockup or a project mark.
     lockup: "mark",
     logoW: 58,
@@ -113,7 +113,11 @@ export function IntroBoard() {
   return (
     <figure className="space-y-6">
       {([1, 2] as const).map((row) => (
-        <div key={row} className="flex items-start" style={{ gap: pct(GAP) }}>
+        <div key={row} className="space-y-2">
+        <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink uppercase tracking-widest">
+          {row === 1 ? "Screen" : "Print"}
+        </p>
+        <div className="flex items-start" style={{ gap: pct(GAP) }}>
           {FORMATS.filter((f) => f.row === row).map((f) => {
             const v = logoVariants.find((x) => x.id === f.variant)!;
             return (
@@ -134,6 +138,7 @@ export function IntroBoard() {
               </div>
             );
           })}
+        </div>
         </div>
       ))}
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
