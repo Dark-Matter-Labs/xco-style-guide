@@ -2,7 +2,8 @@ import { logoVariants, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { lockupLayout, lockupMarkup, type Lockup } from "@/lib/logo-lockups";
 
 // The logo page opens on the lockups in use: a landscape slide, a portrait
-// A4 and a phone screen, each lockup drawn with its clear space shaded. Every
+// A4 and a phone screen. Each lockup is placed by its file frame, so its
+// clear space (1x) is kept but not drawn. Every
 // lockup comes from lib/logo-lockups.ts, the module the downloads use.
 
 interface Placement {
@@ -60,8 +61,8 @@ const FORMATS: Format[] = [
     h: 1688,
     variant: "dark",
     place: [
-      { lockup: "mark", x: 40, y: 56, w: 230 },
-      { lockup: "stacked", x: 0, y: 844, w: 560, centre: true },
+      // A phone carries the logotype in its header, at the right. No centred logo.
+      { lockup: "mark", x: 780 - 40 - 230, y: 56, w: 230 },
     ],
   },
 ];
@@ -74,19 +75,8 @@ function Placed({ p, f }: { p: Placement; f: Format }) {
   const h = (p.w * fh) / fw;
   const x = p.centre ? (f.w - p.w) / 2 : p.x;
   const y = p.centre ? p.y - h / 2 : p.fromBottom ? p.y - h : p.y;
-  const dark = logoVariants.find((v) => v.id === f.variant)!.mode === "dark";
   return (
     <g>
-      <rect
-        x={x}
-        y={y}
-        width={p.w}
-        height={h}
-        fill={dark ? "rgba(158, 195, 214, 0.16)" : "rgba(51, 93, 118, 0.12)"}
-        stroke={dark ? "#9EC3D6" : "#335D76"}
-        strokeWidth={f.w / 800}
-        strokeDasharray={`${f.w / 200} ${f.w / 260}`}
-      />
       <svg x={x} y={y} width={p.w} height={h} viewBox={`${fr.l} ${fr.t} ${fw} ${fh}`} overflow="visible">
         <g dangerouslySetInnerHTML={{ __html: lockupMarkup(layout) }} />
       </svg>
@@ -118,7 +108,7 @@ export function IntroBoard() {
                 viewBox={`0 0 ${f.w} ${f.h}`}
                 style={{ width: "100%", height: "auto", display: "block" }}
                 role="img"
-                aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${names.join("; ")}, each with its clear space shaded`}
+                aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${names.join("; ")}`}
               >
                 <rect width={f.w} height={f.h} fill={v.bg} />
                 <rect
@@ -140,9 +130,8 @@ export function IntroBoard() {
         })}
       </div>
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-        Every lockup in use. Shaded with a dashed edge: each file&apos;s clear space, one x-height
-        from the ink on every side. Place the file and keep other
-        content outside the shaded area.
+        Every lockup in use. Each file carries its clear space, one x-height on every side,
+        so place it flush and keep other content outside the file.
       </figcaption>
     </figure>
   );

@@ -270,22 +270,20 @@ export default function LogoPage() {
         </p>
       </section>
 
-      {/* Lockups and stacks */}
+      {/* Extended logo */}
       <section id="lockups" className="space-y-10">
         <div className="space-y-2">
-          <h2 className={H2}>Lockups and stacks</h2>
+          <h2 className={H2}>Extended logo</h2>
           <p className={LEDE}>
             The full name, Expanding Civilizational Optionality, travels with the logotype in
-            two arrangements. The stack sets it below on one line, tracked to the
-            logotype&apos;s ink on both edges. The extended logo sets it beside, on three
-            lines stacked to the height of the C and O, from cap line to baseline.
+            one arrangement only: beside it, on three lines stacked to the height of the C
+            and O, from cap line to baseline.
           </p>
         </div>
-        <LockupSet ids={["stacked", "horizontal"]} />
+        <LockupSet ids={["horizontal"]} />
         <p className={`${RULE} max-w-2xl`}>
-          [rule] Use the logotype alone where the name is already spelled out nearby. Use the
-          stack where width is short: a portrait cover, a profile image. Use the extended
-          logo where height is short: a header, a footer, a slide strip.
+          [rule] Use the logotype alone where the name is already spelled out nearby, and
+          the extended logo where it is not. Never set the full name under the logotype.
         </p>
       </section>
 
@@ -294,8 +292,8 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>With Dark Matter Labs</h2>
           <p className={LEDE}>
-            xCO is an initiative of Dark Matter Labs. Two lockups say so. The endorsed stack
-            names the relationship in words, with DM small below. The side-by-side lockup gives
+            xCO is an initiative of Dark Matter Labs. Two lockups say so. The endorsed
+            lockup names the relationship in words, with DM small below. The side-by-side lockup gives
             the two equal standing, split by a rule, with DM&apos;s stamp standing on the
             x-height band.
           </p>

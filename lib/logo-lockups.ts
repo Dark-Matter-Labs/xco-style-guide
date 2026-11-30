@@ -20,7 +20,6 @@ import {
   oPath,
   xPaths,
   logoVariants,
-  descriptor,
   descriptorMetrics as dm,
   endorsementLabel,
   endorsementMetrics as em,
@@ -75,7 +74,6 @@ const CAP_EM = 0.72;
 
 export type Lockup =
   | "mark"
-  | "stacked"
   | "horizontal"
   | "endorsed"
   | "with-dml"
@@ -94,14 +92,6 @@ export const lockups: {
 }[] = [
   { id: "mark", label: "Logotype", family: "xco", note: "xCO alone. The default.", download: true, suffix: "" },
   {
-    id: "stacked",
-    label: "Stack",
-    family: "xco",
-    note: "The full name below the logotype, tracked flush to its ink on both edges.",
-    download: true,
-    suffix: "-stack",
-  },
-  {
     id: "horizontal",
     label: "Extended logo",
     family: "xco",
@@ -111,9 +101,9 @@ export const lockups: {
   },
   {
     id: "endorsed",
-    label: "Stack, an initiative of Dark Matter Labs",
+    label: "xCO, an initiative of Dark Matter Labs",
     family: "dml",
-    note: "The stack, then “An initiative of” and DM’s own logo, small. xCO leads.",
+    note: "The logotype, then “An initiative of” and DM’s own logo, small, flush left. xCO leads.",
     download: true,
     suffix: "-dml-endorsed",
   },
@@ -234,22 +224,8 @@ function dmLogo(p: Paint, left: number, top: number, stamp: number): Part {
   };
 }
 
-// The descriptor: one line, set to span the logotype's ink exactly.
+// The first line below the logotype: where "AN INITIATIVE OF" sits.
 const DESC_BASELINE = g.baseline + dm.baselineGap; // 168
-const DESC_CAP_TOP = DESC_BASELINE - CAP_EM * dm.size;
-
-function descriptorLine(p: Paint): Part {
-  return textLine(
-    "Descriptor",
-    descriptor,
-    dm.x,
-    DESC_BASELINE,
-    dm.size,
-    dm.tracking,
-    { l: inkBounds.left, t: DESC_CAP_TOP, r: inkBounds.right, b: DESC_BASELINE },
-    p.fg,
-  );
-}
 
 /** "AN INITIATIVE OF" at `labelBaseline`, then DM's logo one stamp below it, flush to the mark's ink. */
 function endorsement(p: Paint, labelBaseline: number): Part[] {
@@ -369,9 +345,8 @@ function partnerZone(p: Paint): Part {
 
 const LABELS: Record<Lockup, string> = {
   mark: "xCO",
-  stacked: "xCO — Expanding Civilizational Optionality",
   horizontal: "xCO — Expanding Civilizational Optionality",
-  endorsed: "xCO — Expanding Civilizational Optionality, an initiative of Dark Matter Labs",
+  endorsed: "xCO, an initiative of Dark Matter Labs",
   "with-dml": "xCO with Dark Matter Labs",
   "with-project": "xCO × Medulla",
   "with-partner": "xCO × partner",
@@ -401,20 +376,16 @@ export function lockupLayout(
     case "mark":
       break;
 
-    case "stacked":
+    // The full name never sits under the logotype (removed 30 November 2026):
+    // it travels only in the extended logo, beside it.
     case "endorsed": {
-      parts.push(descriptorLine(p));
+      const [label, dml] = endorsement(p, DESC_BASELINE);
+      parts.push(label, dml);
       guides.push(
-        { kind: "gapY", from: g.baseline, to: DESC_CAP_TOP, x: ink.right + 8, label: "½x" },
-        { kind: "lineX", x: ink.left, from: g.capTop - 8, to: DESC_BASELINE + 6, label: "flush" },
-        { kind: "lineX", x: ink.right, from: g.capTop - 8, to: DESC_BASELINE + 6, label: "flush" },
+        { kind: "gapY", from: g.baseline, to: label.ink.t, x: label.ink.r + 8, label: "½x" },
+        { kind: "lineX", x: ink.left, from: g.capTop - 8, to: dml.ink.b + 6, label: "flush" },
+        { kind: "gapY", from: label.ink.b, to: dml.ink.t, x: dml.ink.r + 8, label: "1 stamp" },
       );
-      if (lockup === "endorsed") {
-        const labelBaseline = DESC_BASELINE + em.labelBaselineGap;
-        const [label, dml] = endorsement(p, labelBaseline);
-        parts.push(label, dml);
-        guides.push({ kind: "gapY", from: label.ink.b, to: dml.ink.t, x: dml.ink.r + 8, label: "1 stamp" });
-      }
       break;
     }
 

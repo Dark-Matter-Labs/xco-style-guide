@@ -5,9 +5,7 @@ interface LogoProps {
   variant?: LogoVariant;
   /** Which lockup. See lib/logo-lockups.ts. */
   lockup?: Lockup;
-  /** Shorthand for lockup="stacked". */
-  withDescriptor?: boolean;
-  /** Shorthand for lockup="endorsed": the stack plus Dark Matter Labs' endorsement. */
+  /** Shorthand for lockup="endorsed": the logotype plus Dark Matter Labs' endorsement. */
   withEndorsement?: boolean;
   /** Rendered height in px. Width follows the lockup's ratio. */
   height?: number;
@@ -32,7 +30,6 @@ interface LogoProps {
 export function Logo({
   variant = "light",
   lockup,
-  withDescriptor = false,
   withEndorsement = false,
   height = 64,
   inline = false,
@@ -44,7 +41,7 @@ export function Logo({
   // An inline mark is the logotype alone: the lockups carry their own clear space.
   const which: Lockup = inline
     ? "mark"
-    : lockup ?? (withEndorsement ? "endorsed" : withDescriptor ? "stacked" : "mark");
+    : lockup ?? (withEndorsement ? "endorsed" : "mark");
   const layout = lockupLayout(which, variant, { color, xStyle });
   const box = inline
     ? { l: inkBounds.left, t: inkBounds.top, r: inkBounds.right, b: inkBounds.bottom }
