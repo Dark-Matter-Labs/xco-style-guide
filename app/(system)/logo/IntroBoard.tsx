@@ -68,28 +68,23 @@ function Placed({ f }: { f: Format }) {
   return <LogoAt lockup={f.lockup} variant={f.variant} right={f.w} top={0} w={f.logoW} />;
 }
 
-// ── Print: an A4 letterhead, flat, with its DL envelope laid over the lower
-// part, plain side up (no flap, no folds). Millimetres, at the same scale as the
-// screen row. The extended logo sits top right on each.
+// ── Print: an A4 letterhead. Millimetres, at the same scale as the screen
+// formats. The extended logo sits top right.
 const SHEET = { x: 0, y: 0, w: 210, h: 297 };       // A4
-const ENV = { x: 30, y: 230, w: 220, h: 110 };      // DL, 220 × 110, over the sheet's foot
-const SCENE = { w: ENV.x + ENV.w, h: ENV.y + ENV.h };
+const SCENE = { w: SHEET.w, h: SHEET.h };
 const LINE = "var(--border-default)";
 
 function PrintScene() {
   const s = SHEET;
-  const e = ENV;
   return (
     <svg
       viewBox={`0 0 ${SCENE.w} ${SCENE.h}`}
       style={{ width: "100%", height: "auto", display: "block" }}
       role="img"
-      aria-label="An A4 letterhead with a DL envelope laid over its lower part, plain side up. The extended logo sits top right on each."
+      aria-label="An A4 letterhead with the extended logo top right."
     >
       <rect x={s.x} y={s.y} width={s.w} height={s.h} fill="#FFFFFF" stroke={LINE} strokeWidth={0.4} />
       <LogoAt lockup="horizontal" variant="light" right={s.x + s.w} top={s.y} w={86} />
-      <rect x={e.x} y={e.y} width={e.w} height={e.h} fill="#F6F1E5" stroke={LINE} strokeWidth={0.4} />
-      <LogoAt lockup="horizontal" variant="light" right={e.x + e.w} top={e.y} w={70} />
     </svg>
   );
 }
@@ -97,7 +92,7 @@ function PrintScene() {
 export function IntroBoard() {
   return (
     <figure className="space-y-6">
-      {/* One row: screen (slide, phone) then print (A4 and envelope), tops aligned. */}
+      {/* One row: screen (slide, phone) then print (A4), tops aligned. */}
       <div className="flex items-start" style={{ gap: pct(GAP) }}>
         {FORMATS.map((f) => {
           const v = logoVariants.find((x) => x.id === f.variant)!;
@@ -122,7 +117,7 @@ export function IntroBoard() {
         <div className="space-y-2 min-w-0" style={{ width: pct(SCENE.w), flex: "none" }}>
           <PrintScene />
           <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
-            Print · A4 letterhead, 210 × 297 mm · DL envelope, 220 × 110 mm, plain side
+            Print · A4 letterhead, 210 × 297 mm
           </p>
         </div>
       </div>
