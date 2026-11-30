@@ -283,8 +283,8 @@ function endorsement(p: Paint, labelBaseline: number, left: number = inkBounds.l
 }
 
 // The horizontal lockup: three lines in the cap band, ½x right of the O.
-const H_SIZE = 28;
-const H_TRACKING = 0.6;
+const H_SIZE = 34;
+const H_TRACKING = 1.6;
 const H_GAP = HALF_X;
 // Untracked advance width, left and right side bearings, in em (canvas measureText).
 const H_LINES = [
