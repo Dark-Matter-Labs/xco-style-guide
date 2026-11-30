@@ -44,7 +44,7 @@ const PAD = 10;
 
 const INK = "#101F24";
 const PAPER = "#F6F1E5";
-const DUSK = "#F47743";
+const DUSK = "#B84826"; // Signal 600, the logo x since 30 Nov 2026
 
 // x-left edge to C-right edge, then scaled to the padded box.
 const glyphW = g.cCx + g.cap / 2 - g.xLeft;

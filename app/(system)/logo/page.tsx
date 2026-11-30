@@ -307,9 +307,9 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>Variants</h2>
           <p className={LEDE}>
-            Two modes, light and dark. The x is orange (dusk, S500) in both, everywhere:
+            Two modes, light and dark. The x is a deep reddish orange (Signal 600, #B84826) in both, everywhere:
             it is the multiplication, and the only glyph that carries colour. The C and the O
-            are ink on light, paper on dark.
+            are deep blue (Field 950) on light, paper on dark.
           </p>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">

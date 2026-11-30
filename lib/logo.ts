@@ -177,9 +177,9 @@ export type LogoMode = "light" | "dark";
 export type LogoVariant = "light" | "dark";
 
 const PAPER = "#F6F1E5";
-const INK = "#101F24";
-/** The x's colour in every variant: dusk, Signal 500. */
-export const X_COLOUR = "#F47743";
+const INK = "#101F2D";
+/** The x's colour in every variant: Signal 600, a deeper reddish orange (30 Nov 2026; was dusk, S500). */
+export const X_COLOUR = "#B84826";
 
 export const logoVariants: {
   id: LogoVariant;
@@ -200,7 +200,7 @@ export const logoVariants: {
     xFg: X_COLOUR,
     bg: PAPER,
     dmFg: "#000000",
-    usage: "Default. Ink C and O, orange x, on a light ground.",
+    usage: "Default. Deep blue C and O, deep orange x, on a light ground.",
   },
   {
     id: "dark",
@@ -210,7 +210,7 @@ export const logoVariants: {
     xFg: X_COLOUR,
     bg: INK,
     dmFg: "#FFFFFF",
-    usage: "Paper C and O, orange x, on a dark ground: covers, closing slides, dark interfaces.",
+    usage: "Paper C and O, deep orange x, on the deep blue ground (Field 950): covers, closing slides, dark interfaces.",
   },
 ];
 

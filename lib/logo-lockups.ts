@@ -283,12 +283,19 @@ function textLine(
   tracking: number,
   ink: Box,
   fill: string,
+  /** The last glyph's right side bearing, in em: the line's advance runs that far past its ink. */
+  last = 0,
 ): Part {
+  // textLength pins the line to the width measured in Untitled Sans, so it ends
+  // exactly where the layout expects even when a fallback face draws it (a
+  // machine without Untitled, a preview). The tracking becomes the spacing that
+  // fills that length.
+  const advance = ink.r - x + last * size;
   return {
     name,
     ink,
     clear: CLEAR,
-    markup: `<text x="${r2(x)}" y="${r2(baseline)}" font-family="${LOCKUP_FONT}" font-size="${size}" font-weight="${LOCKUP_WEIGHT}" letter-spacing="${r2(tracking)}" fill="${fill}">${text}</text>`,
+    markup: `<text x="${r2(x)}" y="${r2(baseline)}" font-family="${LOCKUP_FONT}" font-size="${size}" font-weight="${LOCKUP_WEIGHT}" letter-spacing="${r2(tracking)}" textLength="${r2(advance)}" lengthAdjust="spacing" fill="${fill}">${text}</text>`,
   };
 }
 
@@ -333,6 +340,7 @@ function endorsementRow(p: Paint, left: number, stampBottom: number): Part[] {
     ROW_LABEL_TRACKING,
     { l: left, t: labelBaseline - CAP_EM * ROW_LABEL_SIZE, r: right, b: labelBaseline },
     p.fg,
+    0.064,
   );
   return [label, dmLogo(p, right + ROW_STAMP, stampBottom - ROW_STAMP, ROW_STAMP)];
 }
@@ -356,6 +364,7 @@ function endorsement(p: Paint, labelBaseline: number, left: number = inkBounds.l
       b: labelBaseline,
     },
     p.fg,
+    0.064,
   );
   return [label, dmLogo(p, left, labelBaseline + stamp, stamp)];
 }
@@ -388,6 +397,7 @@ function horizontalLines(p: Paint): { parts: Part[]; left: number; step: number 
       H_TRACKING,
       { l: left, t: baseline - CAP_EM * H_SIZE, r: right, b: baseline },
       p.fg,
+      line.last,
     );
   });
   return { parts, left, step };
