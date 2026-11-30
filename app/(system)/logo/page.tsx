@@ -10,7 +10,7 @@ import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { logoVariants } from "@/lib/logo";
-import { lockups, coHost, type Lockup } from "@/lib/logo-lockups";
+import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
 
 const MISUSE = [
   { label: "Don't retype it", note: "The mark is drawn geometry, not set type. Never rebuild it in a font." },
@@ -22,6 +22,11 @@ const MISUSE = [
   { label: "Don't build your own lockup", note: "Use the lockups on this page. A partner's mark never rises above the cap band or leads the row." },
   { label: "Don't recolour a partner", note: "Dark Matter Labs and project marks keep their own colours and their own clear space." },
 ];
+
+/** File height over logo (ink) height for the logotype, so a size can name the logo itself. */
+const MARK_LAYOUT = lockupLayout("mark");
+const FRAME_PER_INK =
+  (MARK_LAYOUT.frame.b - MARK_LAYOUT.frame.t) / (MARK_LAYOUT.ink.b - MARK_LAYOUT.ink.t);
 
 const H2 = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase";
 const LEDE = "font-body text-[24px] text-xco-ink leading-[26px] max-w-2xl";
@@ -210,14 +215,19 @@ export default function LogoPage() {
         <div className="flex flex-wrap items-end gap-10">
           {[120, 72, 48, 32, 24].map((h) => (
             <div key={h} className="space-y-3">
-              <Logo height={h} color="currentColor" className="text-xco-ink" />
+              {/* The tint is the file: the logo with its clear space. The size is the logo's own height. */}
+              <div style={{ background: "var(--xco-paper-quiet)", lineHeight: 0 }}>
+                <Logo height={h * FRAME_PER_INK} color="currentColor" className="text-xco-ink" />
+              </div>
               <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
                 {h}px
               </p>
             </div>
           ))}
           <div className="space-y-3 opacity-40">
-            <Logo height={16} color="currentColor" className="text-xco-ink" />
+            <div style={{ background: "var(--xco-paper-quiet)", lineHeight: 0 }}>
+              <Logo height={16 * FRAME_PER_INK} color="currentColor" className="text-xco-ink" />
+            </div>
             <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-dusk-ink">
               16px — too small
             </p>
