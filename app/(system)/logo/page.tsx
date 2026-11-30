@@ -140,51 +140,66 @@ export default function LogoPage() {
         {/* One column per x: sans (current), serif, serif italic. Down each column the
             same lockups in the same order, each on its own canvas: the canvas is the file,
             so every one keeps its full clear space and the rows line up across. */}
-        {/* Laid out row by row, so each row starts level across the three columns. */}
-        <div className="grid grid-cols-3 gap-x-6 gap-y-4 items-start">
-          {(["mono", "serif", "italic"] as const).map((s) => (
-            <p key={`label-${s}`} className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted min-w-0">
-              {s === "mono"
-                ? "Current — sans, constructed monoline x"
-                : s === "serif"
-                  ? "Earlier proposal — Untitled Serif x"
-                  : "Proposed — Untitled Serif Italic x"}
+        {/* Two groups, each laid out row by row so every row starts level across the three
+            columns. Primary: the logotype and the extended logo. Alternative explorations:
+            the x knocked out of a disc (OCO) and of a square. Light first, then dark. */}
+        {(
+          [
+            {
+              title: "Primary",
+              rows: [
+                { lockup: "mark", holder: "none" },
+                { lockup: "horizontal", holder: "none" },
+              ],
+            },
+            {
+              title: "Alternative explorations",
+              rows: [
+                { lockup: "mark", holder: "disc" },
+                { lockup: "mark", holder: "square" },
+              ],
+            },
+          ] as const
+        ).map((group) => (
+          <div key={group.title} className="space-y-4">
+            <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink uppercase tracking-widest">
+              {group.title}
             </p>
-          ))}
-          {/* Every canvas is drawn at one scale, so the xCO is the same size in each:
-              a canvas's width is its file's width over the widest file's. */}
-          {/* Rows: the logotype, the x knocked out of a disc (OCO) and of a square, and the
-              extended logo. Partner lockups live under With projects and partners. */}
-          {(
-            [
-              { lockup: "mark", holder: "none" },
-              { lockup: "mark", holder: "disc" },
-              { lockup: "mark", holder: "square" },
-              { lockup: "horizontal", holder: "none" },
-            ] as const
-          )
-            // The light set first, then the same rows in dark directly under it.
-            .flatMap((row) => (["light", "dark"] as const).map((variant) => ({ ...row, variant })))
-            .sort((a, b) => (a.variant === b.variant ? 0 : a.variant === "light" ? -1 : 1))
-            .flatMap((row) =>
-              (["mono", "serif", "italic"] as const).map((s) => (
-                <div
-                  key={`${row.variant}-${row.lockup}-${row.holder}-${s}`}
-                  className="min-w-0"
-                  style={{ width: `${(rowWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%` }}
-                >
-                  <LockupFigure
-                    lockup={row.lockup}
-                    variant={row.variant}
-                    xStyle={s}
-                    holder={row.holder}
-                    minWidth={rowWidth(row.lockup, s, row.holder)}
-                    logic={false}
-                  />
-                </div>
-              )),
-            )}
-        </div>
+            <div className="grid grid-cols-3 gap-x-6 gap-y-4 items-start">
+              {(["mono", "serif", "italic"] as const).map((s) => (
+                <p key={`label-${s}`} className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted min-w-0">
+                  {s === "mono"
+                    ? "Current — sans, constructed monoline x"
+                    : s === "serif"
+                      ? "Earlier proposal — Untitled Serif x"
+                      : "Proposed — Untitled Serif Italic x"}
+                </p>
+              ))}
+              {/* Every canvas is drawn at one scale, so the xCO is the same size in each. */}
+              {group.rows
+                .flatMap((row) => (["light", "dark"] as const).map((variant) => ({ ...row, variant })))
+                .sort((a, b) => (a.variant === b.variant ? 0 : a.variant === "light" ? -1 : 1))
+                .flatMap((row) =>
+                  (["mono", "serif", "italic"] as const).map((s) => (
+                    <div
+                      key={`${row.variant}-${row.lockup}-${row.holder}-${s}`}
+                      className="min-w-0"
+                      style={{ width: `${(rowWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%` }}
+                    >
+                      <LockupFigure
+                        lockup={row.lockup}
+                        variant={row.variant}
+                        xStyle={s}
+                        holder={row.holder}
+                        minWidth={rowWidth(row.lockup, s, row.holder)}
+                        logic={false}
+                      />
+                    </div>
+                  )),
+                )}
+            </div>
+          </div>
+        ))}
 
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink max-w-2xl">
           [proposal] Not adopted. Before it can be: the x→C gap needs re-measuring
