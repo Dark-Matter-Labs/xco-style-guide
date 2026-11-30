@@ -24,8 +24,6 @@ interface Format {
   w: number;
   h: number;
   variant: LogoVariant;
-  /** On-screen height of the frame, in px. */
-  display: number;
   place: Placement[];
 }
 
@@ -37,7 +35,6 @@ const FORMATS: Format[] = [
     w: 1600,
     h: 900,
     variant: "dark",
-    display: 300,
     place: [
       { lockup: "horizontal", x: 72, y: 72, w: 620 },
       { lockup: "with-dml", x: 1600 - 72 - 470, y: 900 - 72, w: 470, fromBottom: true },
@@ -50,7 +47,6 @@ const FORMATS: Format[] = [
     w: 1190,
     h: 1684,
     variant: "light",
-    display: 420,
     place: [
       { lockup: "endorsed", x: 90, y: 90, w: 560 },
       { lockup: "with-project", x: 90, y: 1684 - 90, w: 640, fromBottom: true },
@@ -62,8 +58,7 @@ const FORMATS: Format[] = [
     size: "390 × 844 pt",
     w: 780,
     h: 1688,
-    variant: "light",
-    display: 420,
+    variant: "dark",
     place: [
       { lockup: "mark", x: 40, y: 56, w: 230 },
       { lockup: "stacked", x: 0, y: 844, w: 560, centre: true },
@@ -102,15 +97,23 @@ function Placed({ p, f }: { p: Placement; f: Format }) {
 export function IntroBoard() {
   return (
     <figure className="space-y-4">
-      <div className="flex flex-wrap items-end gap-6">
+      {/* One wide panel. Each column's share is its format's aspect ratio, so
+          all three frames come out the same height and fill the width. */}
+      <div
+        className="grid items-end gap-[3%] p-[3%]"
+        style={{
+          background: "var(--xco-paper-quiet)",
+          gridTemplateColumns: FORMATS.map((f) => `${(f.w / f.h).toFixed(4)}fr`).join(" "),
+        }}
+      >
         {FORMATS.map((f) => {
           const v = logoVariants.find((x) => x.id === f.variant)!;
           const names = f.place.map((p) => lockupLayout(p.lockup).label);
           return (
-            <div key={f.id} className="space-y-2 min-w-0" style={{ maxWidth: "100%" }}>
+            <div key={f.id} className="space-y-2 min-w-0">
               <svg
                 viewBox={`0 0 ${f.w} ${f.h}`}
-                style={{ height: f.display, width: "auto", maxWidth: "100%", display: "block" }}
+                style={{ width: "100%", height: "auto", display: "block" }}
                 role="img"
                 aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${names.join("; ")}, each with its clear space shaded`}
               >
