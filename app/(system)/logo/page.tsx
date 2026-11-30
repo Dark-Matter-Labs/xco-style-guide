@@ -160,7 +160,7 @@ export default function LogoPage() {
                 <div
                   key={`${row.variant}-${row.lockup}-${row.holder}-${s}`}
                   className="min-w-0"
-                  style={{ width: `${(frameWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%`, border: "1px solid var(--border-default)" }}
+                  style={{ width: `${(frameWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%` }}
                 >
                   <LockupFigure lockup={row.lockup} variant={row.variant} xStyle={s} holder={row.holder} logic={false} />
                 </div>
