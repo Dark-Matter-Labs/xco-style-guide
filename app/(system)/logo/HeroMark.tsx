@@ -3,17 +3,18 @@ import { lockupLayout, HALF_X } from "@/lib/logo-lockups";
 import { patternGeometry } from "./PatternFigure";
 
 // The logo page opens on xCO, centred. On hover (or keyboard focus) the logo
-// slides left, the full name unfolds beside it as the extended logo's three
-// stacked lines, and the x's strokes grow out of the x into the pattern's
-// lattice: 1 pt lines at the x's own slope and the rhythm of xCOx, spreading
-// from the x's centre. The lattice never crosses the name. Plain CSS, so it
-// also runs where scripts do not.
+// slides left, the full name unfolds beside it, and the lattice grows out of
+// the x: line segments draw outward from the x along its own strokes, and each
+// time a line reaches a crossing, an x appears there and sends out the next
+// lines. Every segment takes its own time, so the growth spreads unevenly
+// across the grid. The lattice never crosses the name. Plain CSS (timings are
+// computed here, once), so it also runs where scripts do not.
 
 const layout = lockupLayout("horizontal", "light");
 const lines = layout.parts.filter((p) => p.name.startsWith("Name, line"));
 const frame = layout.frame;
 const [x1, x2] = xPaths();
-const { period: P, row: R, slope: M } = patternGeometry;
+const { period: P, row: R } = patternGeometry;
 
 /** The x's centre: where the lattice grows from. */
 const XC = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 };
@@ -24,45 +25,121 @@ const SW = STAGE.r - STAGE.l;
 const SH = STAGE.b - STAGE.t;
 /** Shift that centres xCO alone on the stage while the name is hidden. */
 const CENTRE_SHIFT = (STAGE.l + STAGE.r) / 2 - (inkBounds.left + inkBounds.right) / 2;
+/** About 1 pt at the stage's usual on-screen width. */
+const HAIRLINE = SW / 860;
 
-/** The name's block, with ½x around it: the lattice is masked out of it. */
+/** The name's block, with ½x around it: no line or x enters it. */
 const nameBox = (() => {
   const l = Math.min(...lines.map((p) => p.ink.l)) - HALF_X;
   const t = Math.min(...lines.map((p) => p.ink.t)) - HALF_X;
   const r = Math.max(...lines.map((p) => p.ink.r)) + HALF_X;
   const b = Math.max(...lines.map((p) => p.ink.b)) + HALF_X;
-  return { l, t, w: r - l, h: b - t };
+  return { l, t, r, b };
 })();
 
-/** Every lattice line crossing the stage: both slopes, through the x and each repeat of it. */
-const latticePaths = (() => {
-  const out: string[] = [];
-  const span = Math.max(SW, SH) * 2;
-  for (let k = -6; k <= 6; k++) {
-    const cx = XC.x + k * P;
-    for (const dir of [1, -1] as const) {
-      const dx = span / Math.hypot(1, M);
-      out.push(`M ${cx - dx} ${XC.y - dir * M * dx} L ${cx + dx} ${XC.y + dir * M * dx}`);
-    }
+// ── The growth: a lattice graph, timed outward from the x ─────────────
+// Nodes are the lattice's crossings, (i·P/2, j·R/2) from the x with i + j even.
+// Each edge joins diagonal neighbours. Edge durations are seeded-random, and a
+// node's arrival time is its quickest path from the x (Dijkstra), so the
+// growth fronts arrive unevenly.
+
+type Node = { i: number; j: number; x: number; y: number };
+const key = (i: number, j: number) => `${i},${j}`;
+
+const nodes = new Map<string, Node>();
+const margin = { x: P / 2, y: R / 2 };
+for (let j = -8; j <= 8; j++) {
+  for (let i = -12; i <= 12; i++) {
+    if ((i + j) % 2 !== 0) continue;
+    const x = XC.x + (i * P) / 2;
+    const y = XC.y + (j * R) / 2;
+    if (x < STAGE.l - margin.x || x > STAGE.r + margin.x || y < STAGE.t - margin.y || y > STAGE.b + margin.y) continue;
+    nodes.set(key(i, j), { i, j, x, y });
   }
-  return out;
-})();
-/** The reveal circle's full radius: far enough to reach every corner of the stage. */
-const REACH = Math.hypot(SW, SH);
+}
+
+/** Seeded random in [0, 1): the same growth on every render, server and client. */
+let seed = 7;
+const rand = () => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed - 1) / 2147483646;
+};
+
+const segHits = (a: Node, b: Node) => {
+  // Does the segment touch the name's box? Sample along it.
+  for (let t = 0; t <= 1; t += 0.05) {
+    const x = a.x + (b.x - a.x) * t;
+    const y = a.y + (b.y - a.y) * t;
+    if (x > nameBox.l && x < nameBox.r && y > nameBox.t && y < nameBox.b) return true;
+  }
+  return false;
+};
+
+type Edge = { a: Node; b: Node; dur: number };
+const edges: Edge[] = [];
+const adj = new Map<string, { to: string; e: Edge }[]>();
+for (const n of Array.from(nodes.values())) {
+  for (const [di, dj] of [[1, 1], [1, -1]] as const) {
+    const m = nodes.get(key(n.i + di, n.j + dj));
+    if (!m || segHits(n, m)) continue;
+    const e: Edge = { a: n, b: m, dur: 0.22 + rand() * 0.38 };
+    edges.push(e);
+    const ka = key(n.i, n.j), kb = key(m.i, m.j);
+    adj.set(ka, [...(adj.get(ka) ?? []), { to: kb, e }]);
+    adj.set(kb, [...(adj.get(kb) ?? []), { to: ka, e }]);
+  }
+}
+
+// Dijkstra from the x, with a small pause at each crossing before it sends out lines.
+const START = 0.35; // after the slide begins
+const arrive = new Map<string, number>([[key(0, 0), START]]);
+const done = new Set<string>();
+while (true) {
+  let best: string | null = null;
+  for (const [k, t] of Array.from(arrive)) if (!done.has(k) && (best === null || t < arrive.get(best)!)) best = k;
+  if (best === null) break;
+  done.add(best);
+  const t0 = arrive.get(best)!;
+  for (const { to, e } of adj.get(best) ?? []) {
+    const t = t0 + e.dur + 0.04 + rand() * 0.12;
+    if (!done.has(to) && t < (arrive.get(to) ?? Infinity)) arrive.set(to, t);
+  }
+}
+
+/** Each edge, drawn from whichever end the growth reaches first. */
+const drawn = edges
+  .map((e) => {
+    const ta = arrive.get(key(e.a.i, e.a.j));
+    const tb = arrive.get(key(e.b.i, e.b.j));
+    if (ta === undefined && tb === undefined) return null;
+    const [from, to, t] = (ta ?? Infinity) <= (tb ?? Infinity) ? [e.a, e.b, ta!] : [e.b, e.a, tb!];
+    return { d: `M ${from.x} ${from.y} L ${to.x} ${to.y}`, len: Math.hypot(to.x - from.x, to.y - from.y), delay: t, dur: e.dur };
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+
+/** The x's that appear at each crossing as the lines reach it (not the logo's own). */
+const X_SCALE = 0.42;
+const crossings = Array.from(nodes.values())
+  .filter((n) => !(n.i === 0 && n.j === 0))
+  .filter((n) => arrive.has(key(n.i, n.j)))
+  .filter((n) => !(n.x > nameBox.l - 20 && n.x < nameBox.r + 20 && n.y > nameBox.t - 20 && n.y < nameBox.b + 20))
+  .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
 
 const CSS = `
 .hm { display: block; width: 100%; margin: 0 auto; outline: none; cursor: default; }
 .hm:focus-visible { outline: 2px solid var(--focus-ring, #335D76); outline-offset: 8px; }
 .hm-slide { transform: translateX(${CENTRE_SHIFT}px); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .hm-line { opacity: 0; transition: opacity 0.35s ease; }
-.hm-grow { transform-box: view-box; transform-origin: ${XC.x - STAGE.l}px ${XC.y - STAGE.t}px; transform: scale(0); transition: transform 0.25s ease; }
+.hm-e { transition: stroke-dashoffset 0.2s ease; }
+.hm-n { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
 .hm:hover .hm-slide, .hm:focus-visible .hm-slide { transform: translateX(0); }
-.hm:hover .hm-grow, .hm:focus-visible .hm-grow { transform: scale(1); transition: transform 1.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.15s; }
+.hm:hover .hm-e, .hm:focus-visible .hm-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
+.hm:hover .hm-n, .hm:focus-visible .hm-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
 .hm:hover .hm-line-1, .hm:focus-visible .hm-line-1 { opacity: 1; transition-delay: 0.35s; }
 .hm:hover .hm-line-2, .hm:focus-visible .hm-line-2 { opacity: 1; transition-delay: 0.45s; }
 .hm:hover .hm-line-3, .hm:focus-visible .hm-line-3 { opacity: 1; transition-delay: 0.55s; }
 @media (prefers-reduced-motion: reduce) {
-  .hm-slide, .hm-line, .hm-grow { transition: none !important; }
+  .hm-slide, .hm-line, .hm-e, .hm-n { transition: none !important; }
 }
 `;
 
@@ -75,21 +152,29 @@ export function HeroMark() {
         viewBox={`${STAGE.l} ${STAGE.t} ${SW} ${SH}`}
         role="img"
         tabIndex={0}
-        aria-label="xCO. Hover or focus to see the full name Expanding Civilizational Optionality unfold beside it, and the x's strokes grow out into a lattice around it."
+        aria-label="xCO. Hover or focus to see the full name Expanding Civilizational Optionality unfold beside it, and lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
       >
-        <defs>
-          <mask id="hm-grid-mask" maskUnits="userSpaceOnUse" x={STAGE.l - P} y={STAGE.t - R} width={SW + 2 * P} height={SH + 2 * R}>
-            {/* A circle that grows from the x's centre, less the name's block. */}
-            <g className="hm-grow">
-              <circle cx={XC.x} cy={XC.y} r={REACH} fill="#fff" />
-            </g>
-            <rect x={nameBox.l} y={nameBox.t} width={nameBox.w} height={nameBox.h} fill="#000" />
-          </mask>
-        </defs>
         <g className="hm-slide">
-          <g mask="url(#hm-grid-mask)" fill="none" stroke={X_COLOUR} strokeWidth={4 / 3} aria-hidden="true">
-            {latticePaths.map((d, i) => (
-              <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+          <g fill="none" stroke={X_COLOUR} strokeWidth={HAIRLINE} aria-hidden="true">
+            {drawn.map((e, i) => (
+              <path
+                key={i}
+                className="hm-e"
+                d={e.d}
+                strokeDasharray={e.len}
+                strokeDashoffset={e.len}
+                style={{ ["--d" as string]: `${e.delay.toFixed(2)}s`, ["--dur" as string]: `${e.dur.toFixed(2)}s` }}
+              />
+            ))}
+          </g>
+          <g fill="none" stroke={X_COLOUR} strokeWidth={g.stroke} strokeLinecap="butt" aria-hidden="true">
+            {crossings.map((n, i) => (
+              <g key={i} transform={`translate(${n.x} ${n.y}) scale(${X_SCALE}) translate(${-XC.x} ${-XC.y})`}>
+                <g className="hm-n" style={{ ["--d" as string]: `${n.delay.toFixed(2)}s` }}>
+                  <path d={x1} />
+                  <path d={x2} />
+                </g>
+              </g>
             ))}
           </g>
           <g fill="none" stroke={X_COLOUR} strokeWidth={g.stroke} strokeLinecap="butt">
