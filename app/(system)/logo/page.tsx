@@ -309,7 +309,7 @@ export default function LogoPage() {
           <p className={LEDE}>
             Two modes, light and dark. The x is a deep reddish orange (Signal 600, #B84826) in both, everywhere:
             it is the multiplication, and the only glyph that carries colour. The C and the O
-            are deep blue (Field 950) on light, paper on dark.
+            are deep blue (Field 950) on light, white on dark.
           </p>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
