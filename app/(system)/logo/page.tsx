@@ -29,13 +29,13 @@ const FRAME_PER_INK =
   (MARK_LAYOUT.frame.b - MARK_LAYOUT.frame.t) / (MARK_LAYOUT.ink.b - MARK_LAYOUT.ink.t);
 
 /** A lockup's file width in logo units, for drawing several at one scale. */
-function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic", disc = false) {
-  const f = lockupLayout(lockup, "light", { xStyle, disc }).frame;
+function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic", holder: "none" | "disc" | "square" = "none") {
+  const f = lockupLayout(lockup, "light", { xStyle, holder }).frame;
   return f.r - f.l;
 }
 const WIDEST_PROPOSAL = Math.max(
   ...(["mark", "horizontal"] as const).flatMap((l) =>
-    (["mono", "serif", "italic"] as const).flatMap((s) => [frameWidth(l, s), frameWidth(l, s, true)]),
+    (["mono", "serif", "italic"] as const).flatMap((s) => [frameWidth(l, s), frameWidth(l, s, "disc"), frameWidth(l, s, "square")]),
   ),
 );
 
@@ -142,25 +142,30 @@ export default function LogoPage() {
           ))}
           {/* Every canvas is drawn at one scale, so the xCO is the same size in each:
               a canvas's width is its file's width over the widest file's. */}
-          {/* Rows: the logotype, its OCO form (the x knocked out of a disc), and the
+          {/* Rows: the logotype, the x knocked out of a disc (OCO) and of a square, and the
               extended logo. Partner lockups live under With projects and partners. */}
           {(
             [
-              { lockup: "mark", disc: false },
-              { lockup: "mark", disc: true },
-              { lockup: "horizontal", disc: false },
+              { lockup: "mark", holder: "none" },
+              { lockup: "mark", holder: "disc" },
+              { lockup: "mark", holder: "square" },
+              { lockup: "horizontal", holder: "none" },
             ] as const
-          ).flatMap((row) =>
-            (["mono", "serif", "italic"] as const).map((s) => (
-              <div
-                key={`${row.lockup}-${row.disc}-${s}`}
-                className="min-w-0"
-                style={{ width: `${(frameWidth(row.lockup, s, row.disc) / WIDEST_PROPOSAL) * 100}%`, border: "1px solid var(--border-default)" }}
-              >
-                <LockupFigure lockup={row.lockup} xStyle={s} disc={row.disc} logic={false} />
-              </div>
-            )),
-          )}
+          )
+            // The light set first, then the same rows in dark directly under it.
+            .flatMap((row) => (["light", "dark"] as const).map((variant) => ({ ...row, variant })))
+            .sort((a, b) => (a.variant === b.variant ? 0 : a.variant === "light" ? -1 : 1))
+            .flatMap((row) =>
+              (["mono", "serif", "italic"] as const).map((s) => (
+                <div
+                  key={`${row.variant}-${row.lockup}-${row.holder}-${s}`}
+                  className="min-w-0"
+                  style={{ width: `${(frameWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%`, border: "1px solid var(--border-default)" }}
+                >
+                  <LockupFigure lockup={row.lockup} variant={row.variant} xStyle={s} holder={row.holder} logic={false} />
+                </div>
+              )),
+            )}
         </div>
 
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink max-w-2xl">

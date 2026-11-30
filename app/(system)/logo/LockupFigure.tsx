@@ -1,6 +1,6 @@
 import { logoVariants, logoGeometry as g, xPaths, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { CLEAR, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/lib/logo-lockups";
-import type { XStyle } from "@/lib/logo-lockups";
+import type { XStyle, Holder } from "@/lib/logo-lockups";
 
 // A lockup drawn with its logic exposed: the clear-space margin shaded, the
 // ink box dashed, a shadow of the x on every side, and the lockup's own measured gaps
@@ -18,7 +18,7 @@ export function LockupFigure({
   variant = "light",
   logic = true,
   xStyle = "mono",
-  disc = false,
+  holder = "none",
   className = "",
 }: {
   lockup: Lockup;
@@ -27,12 +27,12 @@ export function LockupFigure({
   logic?: boolean;
   /** Which x to draw. "italic" and "serif" are proposals. */
   xStyle?: XStyle;
-  /** OCO proposal: the x knocked out of a disc. */
-  disc?: boolean;
+  /** Proposal: the x knocked out of a disc (OCO) or a square. */
+  holder?: Holder;
   className?: string;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
-  const layout = lockupLayout(lockup, variant, { xStyle, disc });
+  const layout = lockupLayout(lockup, variant, { xStyle, holder });
   const f = layout.frame;
   const ink = layout.ink;
   const pad = logic ? MARGIN : 0;

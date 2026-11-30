@@ -185,12 +185,18 @@ interface Paint {
   dmFg: string;
   mode: LogoMode;
   xStyle: XStyle;
-  /** OCO: the x knocked out of a solid disc. A proposal, with any x style. */
-  disc: boolean;
+  /** The x knocked out of a solid shape: a disc (OCO) or a square. A proposal, with any x style. */
+  holder: Holder;
 }
 
 /** Which x the logotype draws. All but "mono" are proposals. */
 export type XStyle = "mono" | "serif" | "italic";
+
+/** Proposals: the x cut out of a solid orange disc or square, in the x's place. */
+export type Holder = "none" | "disc" | "square";
+
+/** The square is drawn slightly under the cap height: a square looks larger than a circle of the same size. */
+const SQUARE_SIDE = g.cap * 0.88;
 
 // ── The disc x (proposal, 30 November 2026) ──────────────────────────
 // "OCO": the x's place is taken by a solid orange circle, the same size as the
@@ -203,7 +209,14 @@ const DISC_CY = g.midY;
 /** The knocked-out x is the logotype's x scaled to sit well inside the disc. */
 const DISC_X_SCALE = 0.62;
 
-function discMarkup(fill: string, xStyle: XStyle): string {
+/** A solid square, its right edge where the disc's would be, centred on the centre line. */
+function square(fill: string, maskId: string): string {
+  const x = DISC_CX + DISC_R - SQUARE_SIDE;
+  const y = DISC_CY - SQUARE_SIDE / 2;
+  return `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(SQUARE_SIDE)}" height="${r2(SQUARE_SIDE)}" fill="${fill}" mask="url(#${maskId})"/>`;
+}
+
+function holderMarkup(fill: string, xStyle: XStyle, holder: "disc" | "square"): string {
   const [x1, x2] = xPaths();
   const xcx = g.xLeft + g.xWidth / 2;
   const xcy = g.xBase - g.xHeight / 2;
@@ -217,8 +230,8 @@ function discMarkup(fill: string, xStyle: XStyle): string {
         ? `<path transform="translate(0 ${r2(-g.xLift)})" d="${serifXPath}" fill="#000"/>`
         : `<g fill="none" stroke="#000" stroke-width="${g.stroke}" stroke-linecap="butt"><path d="${x1}"/><path d="${x2}"/></g>`;
   // One mask id per x style: every copy of a style has identical content in the same logo units.
-  const id = `xco-disc-x-${xStyle}`;
-  return `<defs><mask id="${id}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="#fff"/><g transform="${t}">${cut}</g></mask></defs><circle cx="${r2(DISC_CX)}" cy="${r2(DISC_CY)}" r="${DISC_R}" fill="${fill}" mask="url(#${id})"/>`;
+  const id = `xco-${holder}-x-${xStyle}`;
+  return `<defs><mask id="${id}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="#fff"/><g transform="${t}">${cut}</g></mask></defs><circle cx="${r2(DISC_CX)}" cy="${r2(DISC_CY)}" r="${DISC_R}" fill="${fill}" mask="url(#${id})"/>`.replace(/<circle [^>]*\/>$/, (c) => (holder === "disc" ? c : square(fill, id)));
 }
 
 // ── Parts ────────────────────────────────────────────────────────────
@@ -226,23 +239,25 @@ function discMarkup(fill: string, xStyle: XStyle): string {
 function logotype(p: Paint): Part {
   const [x1, x2] = xPaths();
   const x =
-    p.disc
-      ? discMarkup(p.xFg, p.xStyle)
+    p.holder !== "none"
+      ? holderMarkup(p.xFg, p.xStyle, p.holder as "disc" | "square")
       : p.xStyle === "italic"
       ? `<path d="${serifXItalicPath}" fill="${p.xFg}"/>`
       : p.xStyle === "serif"
       ? `<path transform="translate(0 ${r2(-g.xLift)})" d="${serifXPath}" fill="${p.xFg}"/>`
       : `<path d="${x1}" stroke="${p.xFg}"/><path d="${x2}" stroke="${p.xFg}"/>`;
   const strokes = `<g fill="none" stroke-width="${g.stroke}" stroke-linecap="butt">${
-    p.xStyle === "mono" && !p.disc ? x : ""
+    p.xStyle === "mono" && p.holder === "none" ? x : ""
   }<path d="${cPath()}" stroke="${p.fg}"/><path d="${oPath()}" stroke="${p.fg}"/></g>`;
   return {
     name: "xCO",
     // The italic x reaches further left than the monoline x; clear space is from real ink.
     ink: {
       l:
-        p.disc
+        p.holder === "disc"
           ? DISC_CX - DISC_R
+          : p.holder === "square"
+            ? DISC_CX + DISC_R - SQUARE_SIDE
           : p.xStyle === "italic"
             ? Math.min(inkBounds.left, serifXItalicBounds.l)
             : inkBounds.left,
@@ -251,7 +266,7 @@ function logotype(p: Paint): Part {
       b: inkBounds.bottom,
     },
     clear: CLEAR,
-    markup: strokes + (p.xStyle === "mono" && !p.disc ? "" : x),
+    markup: strokes + (p.xStyle === "mono" && p.holder === "none" ? "" : x),
   };
 }
 
@@ -453,7 +468,7 @@ const LABELS: Record<Lockup, string> = {
 export function lockupLayout(
   lockup: Lockup,
   variant: LogoVariant = "light",
-  opts: { color?: string; xStyle?: XStyle; disc?: boolean } = {},
+  opts: { color?: string; xStyle?: XStyle; holder?: Holder } = {},
 ): LockupLayout {
   const v = logoVariants.find((x) => x.id === variant) ?? logoVariants[0];
   const p: Paint = {
@@ -464,7 +479,7 @@ export function lockupLayout(
     dmFg: v.dmFg,
     mode: v.mode,
     xStyle: opts.xStyle ?? "mono",
-    disc: opts.disc ?? false,
+    holder: opts.holder ?? "none",
   };
   const mark = logotype(p);
   const parts: Part[] = [mark];
