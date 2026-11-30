@@ -111,8 +111,8 @@ export const lockups: {
     id: "with-dml",
     label: "xCO with Dark Matter Labs",
     family: "dml",
-    note: "Side by side, split by a rule. DM’s stamp stands on the x-height band.",
-    download: true,
+    note: "Side by side, split by a rule. Withdrawn 30 November 2026, to be rebuilt; not shown or offered.",
+    download: false,
     suffix: "-with-dml",
   },
   {

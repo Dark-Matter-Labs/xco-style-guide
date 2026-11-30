@@ -292,17 +292,16 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>With Dark Matter Labs</h2>
           <p className={LEDE}>
-            xCO is an initiative of Dark Matter Labs. Two lockups say so. The endorsed
-            lockup names the relationship in words, with DM small below. The side-by-side lockup gives
-            the two equal standing, split by a rule, with DM&apos;s stamp standing on the
-            x-height band.
+            xCO is an initiative of Dark Matter Labs. The endorsed lockup names the
+            relationship in words, with DM small below. A side-by-side lockup is being rebuilt
+            and is not offered yet.
           </p>
         </div>
-        <LockupSet ids={["endorsed", "with-dml"]} />
+        <LockupSet ids={["endorsed"]} />
         <p className={`${RULE} max-w-2xl`}>
           [rule] DM&apos;s logo is DM&apos;s master artwork, drawn as paths. Never retype or
           recolour it: black on light, white on dark. Its clear space is one stamp height, which
-          xCO&apos;s 1x already covers in both lockups.
+          xCO&apos;s 1x already covers.
         </p>
       </section>
 

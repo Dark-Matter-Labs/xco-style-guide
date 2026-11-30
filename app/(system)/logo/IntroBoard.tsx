@@ -37,20 +37,20 @@ const FORMATS: Format[] = [
     h: 900,
     variant: "dark",
     place: [
-      { lockup: "horizontal", x: 72, y: 72, w: 620 },
-      { lockup: "with-dml", x: 1600 - 72 - 470, y: 900 - 72, w: 470, fromBottom: true },
+      { lockup: "horizontal", x: 1600 - 72 - 620, y: 72, w: 620 },
     ],
   },
   {
     id: "a4",
-    name: "A4",
+    name: "A4 letterhead",
     size: "210 × 297 mm, portrait",
     w: 1190,
     h: 1684,
     variant: "light",
     place: [
-      { lockup: "endorsed", x: 90, y: 90, w: 560 },
-      { lockup: "with-project", x: 90, y: 1684 - 90, w: 640, fromBottom: true },
+      // A letterhead carries the logotype alone, top right. Never the endorsed
+      // lockup, never a project mark.
+      { lockup: "mark", x: 1190 - 90 - 330, y: 90, w: 330 },
     ],
   },
   {
@@ -61,7 +61,7 @@ const FORMATS: Format[] = [
     h: 1688,
     variant: "dark",
     place: [
-      // A phone carries the logotype in its header, at the right. No centred logo.
+      // The logo sits top right in every format. A phone shows the logotype only.
       { lockup: "mark", x: 780 - 40 - 230, y: 56, w: 230 },
     ],
   },
@@ -130,8 +130,8 @@ export function IntroBoard() {
         })}
       </div>
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-        Every lockup in use. Each file carries its clear space, one x-height on every side,
-        so place it flush and keep other content outside the file.
+        The logo in use: top right in every format. Each file carries its clear space, one
+        x-height on every side, so place it flush and keep other content outside the file.
       </figcaption>
     </figure>
   );
