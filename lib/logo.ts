@@ -21,22 +21,17 @@ const CAP = 100;                    // cap height — the base unit
 const STROKE = 12;                  // single stroke weight, all glyphs
 const PAD = 30;                     // clear space built into the viewBox
 
-// The x fits the O's counter exactly (30 November 2026): its four outermost
-// corners, the corners of its butt-cut ends, sit on the O's inner circle
-// (radius 38). The x keeps its proportions (56 wide to 62 tall, the old
-// φ-derived x-height) and is scaled until it fits. A cut end's corner lies at
-// the arm's end plus half a stroke at right angles to it, so its distance from
-// the centre is √(halfW² + halfH² + (stroke/2)²).
-const X_RATIO_W = 56;
-const X_RATIO_H = 62;
+// The x is a true multiplication sign (30 November 2026): two equal strokes
+// crossing at a right angle, as wide as it is tall, so a 45° turn makes an
+// exact +. It fits the O's counter: the four outermost corners of its butt-cut
+// ends sit on the O's inner circle (radius 38). A cut end's corner lies at the
+// arm's end plus half a stroke at right angles to it, so its distance from the
+// centre is √(2·half² + (stroke/2)²). Solved, half = 26.53; rounded to whole
+// units, 53 × 53, the corners sit at 37.95, on the circle to a twentieth.
 const O_INNER_R = CAP / 2 - STROKE;   // 38
-const X_FIT = Math.sqrt(
-  (O_INNER_R ** 2 - (STROKE / 2) ** 2) / ((X_RATIO_W / 2) ** 2 + (X_RATIO_H / 2) ** 2),
-);                                  // 0.898
-// Rounded to whole units, 50 × 56: the corners then sit at 38.01 from the
-// centre, on the circle to a hundredth, and every derived point stays exact.
-const X_HEIGHT = Math.round(X_RATIO_H * X_FIT); // 56
-const X_WIDTH = Math.round(X_RATIO_W * X_FIT);  // 50
+const X_SIDE = Math.round(2 * Math.sqrt((O_INNER_R ** 2 - (STROKE / 2) ** 2) / 2)); // 53
+const X_HEIGHT = X_SIDE;
+const X_WIDTH = X_SIDE;
 
 // Optical gaps, not metric ones — measured, not eyeballed. Each pair is
 // spaced so the mean white per row across the x-height band is equal, with

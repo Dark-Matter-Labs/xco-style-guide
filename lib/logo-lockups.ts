@@ -7,7 +7,7 @@
 // edge than its own rule allows. Nothing is padded by eye.
 //
 // THE UNIT is the x. Clear space is one x on every side, from the ink: the
-// x's ink width at the sides (64.9), its ink height above and below (70.0). Gaps inside a lockup are ½x or 1x. Dark Matter Labs keeps its
+// x's ink width at the sides and its ink height above and below (both 61.5 for the 53 × 53 x). Gaps inside a lockup are ½x or 1x. Dark Matter Labs keeps its
 // own rule (clear space of one stamp height), and wins where it is larger.
 //
 // Each lockup also declares its guides: the measured gaps and alignments that
