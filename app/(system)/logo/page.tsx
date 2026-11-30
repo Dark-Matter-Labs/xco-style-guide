@@ -352,7 +352,7 @@ export default function LogoPage() {
         <ul className={`${RULE} max-w-2xl space-y-2`}>
           <li>[rule] The partner&apos;s mark fits the cap band and is at most {coHost.partnerMaxWidth} caps wide. Scale it down until both are true.</li>
           <li>[rule] A round mark is drawn at {Math.round(coHost.discScale * 100)}% of the cap height, because round forms overshoot optically.</li>
-          <li>[rule] Partner marks keep their own colours. On a light ground, a white disc gets a hairline ring for an edge, never a new fill.</li>
+          <li>[rule] Partner marks keep their own colours, drawn as supplied: no added rings, outlines or fills.</li>
           <li>[rule] When Dark Matter Labs must be named too, add the endorsement below the row, flush left. Never put three marks in one row.</li>
         </ul>
       </section>

@@ -404,11 +404,8 @@ function medulla(p: Paint): Part {
   const top = g.capTop + (g.cap - d) / 2;
   const PROJECT_LEFT = PROJECT_RIGHT - d;
   const s = d / m.size;
-  // On a light ground the white disc gets a hairline ring for an edge, as in the event series.
-  const ring =
-    p.mode === "light"
-      ? ` stroke="${p.fg}" stroke-opacity="0.35" stroke-width="${r2(2 / s)}"`
-      : "";
+  // No ring: the disc is drawn as supplied, on every ground.
+  const ring = "";
   return {
     name: "Medulla",
     ink: { l: PROJECT_LEFT, t: top, r: PROJECT_LEFT + d, b: top + d },
