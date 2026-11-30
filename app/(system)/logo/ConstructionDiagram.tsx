@@ -124,7 +124,7 @@ export function ConstructionDiagram() {
         <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.capTop + xTop) / 2 + 2.5}>{r1(xTop - g.capTop)}</text>
         <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.xBase + g.baseline) / 2 + 2.5}>{r1(g.baseline - g.xBase)}</text>
         <text x={g.width - 4} y={g.midY - 4} textAnchor="end">centre</text>
-        <text x={g.width - 4} y={xTop - 3} textAnchor="end">x-height {g.xHeight}</text>
+        <text x={g.oCx} y={xTop + 9} textAnchor="middle">x-height {g.xHeight}</text>
         <text x={g.cCx + 6} y={g.midY - 6}>r {g.radius}</text>
         <text x={g.oCx + 6} y={g.midY - 6}>r {g.radius}</text>
         {widths.map((w) => (
