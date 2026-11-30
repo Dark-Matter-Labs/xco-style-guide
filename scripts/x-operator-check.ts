@@ -7,7 +7,7 @@
 import { strict as assert } from "node:assert";
 import { inkBounds, xPaths } from "@/lib/logo";
 import { changeLog } from "@/lib/provisional";
-import { dinoFigure } from "@/lib/dino";
+import { dinoFigure, DINO_HALF_ARM } from "@/lib/dino";
 import {
   INK_H,
   TIP,
@@ -117,9 +117,9 @@ eq(ch09!.previous, ch08.proposed, "CH-09 amends CH-08");
   const fig = dinoFigure();
   near(fig.heartHalf.x, 6, "heart half width: the logo x scaled 12/56");
   near(fig.heartHalf.y, 6.643, "heart half height: the logo x scaled 12/56");
-  const [a] = xPaths().map(points);
-  near((a[1].x - a[0].x) / 2 * (12 / 56), fig.heartHalf.x, "heart width from xPaths()");
-  near((a[1].y - a[0].y) / 2 * (12 / 56), fig.heartHalf.y, "heart height from xPaths()");
+  // Dino keeps the CH-09 x (56 × 62), shared with the products, independent of the logotype's x.
+  near(DINO_HALF_ARM.x * (12 / 56), fig.heartHalf.x, "heart width from Dino's half-arm");
+  near(DINO_HALF_ARM.y * (12 / 56), fig.heartHalf.y, "heart height from Dino's half-arm");
   near(fig.arms.neck[1].x, 126.4, "neck: 2.3 x the x's half-arm");
   near(fig.arms.front[1].y, 145.85, "legs: 1.35 x the x's half-arm");
 }

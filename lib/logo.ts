@@ -19,9 +19,24 @@ import { dmInkLeft, dmStampHeight, dmStampPath, dmViewBox, dmWordmarkPath } from
 
 const CAP = 100;                    // cap height — the base unit
 const STROKE = 12;                  // single stroke weight, all glyphs
-const X_HEIGHT = Math.round(CAP / 1.618);  // 62 — φ subdivision of cap
 const PAD = 30;                     // clear space built into the viewBox
-const X_WIDTH = 56;                 // lowercase x advance
+
+// The x fits the O's counter exactly (30 November 2026): its four outermost
+// corners, the corners of its butt-cut ends, sit on the O's inner circle
+// (radius 38). The x keeps its proportions (56 wide to 62 tall, the old
+// φ-derived x-height) and is scaled until it fits. A cut end's corner lies at
+// the arm's end plus half a stroke at right angles to it, so its distance from
+// the centre is √(halfW² + halfH² + (stroke/2)²).
+const X_RATIO_W = 56;
+const X_RATIO_H = 62;
+const O_INNER_R = CAP / 2 - STROKE;   // 38
+const X_FIT = Math.sqrt(
+  (O_INNER_R ** 2 - (STROKE / 2) ** 2) / ((X_RATIO_W / 2) ** 2 + (X_RATIO_H / 2) ** 2),
+);                                  // 0.898
+// Rounded to whole units, 50 × 56: the corners then sit at 38.01 from the
+// centre, on the circle to a hundredth, and every derived point stays exact.
+const X_HEIGHT = Math.round(X_RATIO_H * X_FIT); // 56
+const X_WIDTH = Math.round(X_RATIO_W * X_FIT);  // 50
 
 // Optical gaps, not metric ones — measured, not eyeballed. Each pair is
 // spaced so the mean white per row across the x-height band is equal, with
@@ -180,8 +195,8 @@ const PAPER = "#F6F1E5";
 /** The C and O on dark grounds: white (30 Nov 2026; was paper). */
 const WHITE = "#FFFFFF";
 const INK = "#101F2D";
-/** The x's colour in every variant: Signal 600, a deeper reddish orange (30 Nov 2026; was dusk, S500). */
-export const X_COLOUR = "#B84826";
+/** The x's colour in every variant: a bright reddish orange between Signal 500 and 600 (30 Nov 2026). */
+export const X_COLOUR = "#DD5A2E";
 
 export const logoVariants: {
   id: LogoVariant;

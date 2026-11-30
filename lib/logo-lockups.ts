@@ -199,19 +199,23 @@ export type Holder = "none" | "disc" | "square";
 const SQUARE_SIDE = g.cap * 0.88;
 
 // ── The disc x (proposal, 30 November 2026) ──────────────────────────
-// "OCO": the x's place is taken by a solid orange circle, the same size as the
-// C and O (the cap height across), with the x knocked out of it as negative
-// space. The disc sits one stroke (12) left of the C, round to round.
-const DISC_R = g.cap / 2;                               // 50
+// "OCO": the x's place is taken by a solid orange circle the size of the O's
+// counter (its inner circle, 76 across), with the x knocked out of it as
+// negative space. Disc and square both end one stroke (12) left of the C.
+const DISC_R = g.radius - g.stroke / 2;                 // 38, the O's inner radius
 const DISC_GAP = g.stroke;                              // 12
-const DISC_CX = g.cCx - g.radius - g.stroke / 2 - DISC_GAP - DISC_R;
+/** The right edge of the holder's slot, one stroke left of the C. */
+const SLOT_RIGHT = g.cCx - g.radius - g.stroke / 2 - DISC_GAP;
+const DISC_CX = SLOT_RIGHT - DISC_R;
 const DISC_CY = g.midY;
-/** The knocked-out x is the logotype's x scaled to sit well inside the disc. */
-const DISC_X_SCALE = 0.8;
+/** The knocked-out x, as a share of the logotype's x: sized to each holder. */
+const X_SCALE = { disc: 0.8 * (DISC_R / 50), square: 0.8 } as const;
+/** The mask covers the largest holder: a cap-high square ending at the slot's right edge. */
+const MASK_BOX = `x="${r2(SLOT_RIGHT - g.cap)}" y="${r2(DISC_CY - g.cap / 2)}" width="${g.cap}" height="${g.cap}"`;
 
-/** A solid square, its right edge where the disc's would be, centred on the centre line. */
+/** A solid square, its right edge at the slot's, centred on the centre line. */
 function square(fill: string, maskId: string): string {
-  const x = DISC_CX + DISC_R - SQUARE_SIDE;
+  const x = SLOT_RIGHT - SQUARE_SIDE;
   const y = DISC_CY - SQUARE_SIDE / 2;
   return `<rect x="${r2(x)}" y="${r2(y)}" width="${r2(SQUARE_SIDE)}" height="${r2(SQUARE_SIDE)}" fill="${fill}" mask="url(#${maskId})"/>`;
 }
@@ -221,11 +225,10 @@ function holderMarkup(fill: string, xStyle: XStyle, holder: "disc" | "square"): 
   const xcx = g.xLeft + g.xWidth / 2;
   const xcy = g.xBase - g.xHeight / 2;
   // The x's centre (its outline's bounding-box centre, which is the same point for
-  // all three x styles) goes on the holder's centre. The square keeps the disc's
-  // right edge, so its centre sits half the size difference further right.
-  const hcx = holder === "square" ? DISC_CX + DISC_R - SQUARE_SIDE / 2 : DISC_CX;
-  const t = `translate(${r2(hcx)} ${r2(DISC_CY)}) scale(${DISC_X_SCALE}) translate(${r2(-xcx)} ${r2(-xcy)})`;
-  const box = `x="${r2(DISC_CX - DISC_R)}" y="${r2(DISC_CY - DISC_R)}" width="${2 * DISC_R}" height="${2 * DISC_R}"`;
+  // all three x styles) goes on the holder's centre.
+  const hcx = holder === "square" ? SLOT_RIGHT - SQUARE_SIDE / 2 : DISC_CX;
+  const t = `translate(${r2(hcx)} ${r2(DISC_CY)}) scale(${X_SCALE[holder]}) translate(${r2(-xcx)} ${r2(-xcy)})`;
+  const box = MASK_BOX;
   // The x to cut out, in the chosen style, drawn black in the mask.
   const cut =
     xStyle === "italic"
@@ -259,9 +262,9 @@ function logotype(p: Paint): Part {
     ink: {
       l:
         p.holder === "disc"
-          ? DISC_CX - DISC_R
+          ? SLOT_RIGHT - 2 * DISC_R
           : p.holder === "square"
-            ? DISC_CX + DISC_R - SQUARE_SIDE
+            ? SLOT_RIGHT - SQUARE_SIDE
           : p.xStyle === "italic"
             ? Math.min(inkBounds.left, serifXItalicBounds.l)
             : inkBounds.left,
