@@ -6,8 +6,8 @@
 // part's ink expanded by its clear space, so no part ever sits closer to the
 // edge than its own rule allows. Nothing is padded by eye.
 //
-// THE UNIT is the x. Clear space is one x-height (1x = 62), measured from
-// the ink on every side. Gaps inside a lockup are ½x or 1x. Dark Matter Labs keeps its
+// THE UNIT is the x. Clear space is one x on every side, from the ink: the
+// x's ink width at the sides (64.9), its ink height above and below (70.0). Gaps inside a lockup are ½x or 1x. Dark Matter Labs keeps its
 // own rule (clear space of one stamp height), and wins where it is larger.
 //
 // Each lockup also declares its guides: the measured gaps and alignments that
@@ -50,7 +50,7 @@ export interface Box {
 }
 
 const r2 = (n: number) => Math.round(n * 100) / 100;
-const expand = (b: Box, d: number): Box => ({ l: b.l - d, t: b.t - d, r: b.r + d, b: b.b + d });
+const expand = (b: Box, c: { x: number; y: number }): Box => ({ l: b.l - c.x, t: b.t - c.y, r: b.r + c.x, b: b.b + c.y });
 const union = (boxes: Box[]): Box => ({
   l: Math.min(...boxes.map((b) => b.l)),
   t: Math.min(...boxes.map((b) => b.t)),
@@ -60,8 +60,12 @@ const union = (boxes: Box[]): Box => ({
 
 // ── Units ────────────────────────────────────────────────────────────
 
-/** 1x: clear space on every side, from the ink. */
-export const CLEAR = g.clear;
+/** One x of clear space: its ink width at the sides, its ink height above and below. */
+export interface Clear {
+  x: number;
+  y: number;
+}
+export const CLEAR: Clear = { x: g.clearX, y: g.clearY };
 /** ½x: the small gap inside a lockup. */
 export const HALF_X = g.xHeight / 2;
 /** 1x: the large gap, and the height Dark Matter Labs' stamp takes beside the mark. */
@@ -152,7 +156,7 @@ export interface Part {
   name: string;
   ink: Box;
   /** This part's own clear space, from its ink. */
-  clear: number;
+  clear: Clear;
   markup: string;
 }
 
@@ -219,7 +223,7 @@ function dmLogo(p: Paint, left: number, top: number, stamp: number): Part {
     name: "Dark Matter Labs",
     ink: { l: left, t: top, r: tx + dmInkRight * s, b: ty + dmInkBottom * s },
     // DM's own rule: clear space of one stamp height all round.
-    clear: stamp,
+    clear: { x: stamp, y: stamp },
     markup: `<g transform="translate(${r2(tx)} ${r2(ty)}) scale(${r2(s * 10000) / 10000})" fill="${p.dmFg}"><path d="${dmWordmarkPath}"/><path fill-rule="evenodd" clip-rule="evenodd" d="${dmStampPath}"/></g>`,
   };
 }
@@ -432,7 +436,7 @@ export function lockupLayout(
         {
           name: "Rule",
           ink: { l: ruleX - 1, t: g.capTop, r: ruleX + 1, b: g.baseline },
-          clear: 0,
+          clear: { x: 0, y: 0 },
           markup: `<path d="M ${r2(ruleX)} ${g.capTop} V ${g.baseline}" stroke="${p.fg}" stroke-width="2"/>`,
         },
         dml,

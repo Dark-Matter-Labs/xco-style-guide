@@ -224,8 +224,8 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>Clear space</h2>
           <p className={LEDE}>
-            The x is the unit. Clear space is one x-height, 1x, measured from the ink on
-            every side. It is already inside every file, so place the file flush and the
+            The x is the unit. Clear space is one x, measured from the ink: the x&apos;s
+            width at the sides, its height above and below. It is already inside every file, so place the file flush and the
             spacing is correct. Do not add your own padding on top.
           </p>
         </div>
@@ -235,8 +235,9 @@ export default function LogoPage() {
         </div>
         <p className={NOTE}>
           Shaded: the clear space. Solid line: the file edge. Dashed line: the ink. The grey
-          shadow on each side is the logotype&apos;s own x: it fills the clear space exactly, 1x,
-          {g.clear} units at a cap height of {g.cap}.
+          shadow on each side is the logotype&apos;s own x at full size: its width is the
+          clear space at the sides ({Math.round(g.clearX * 10) / 10} units), its height the
+          clear space above and below ({Math.round(g.clearY * 10) / 10}), at a cap height of {g.cap}.
         </p>
         <p className={`${RULE} max-w-2xl`}>
           [rule] 1x is the minimum. Give the mark more room when you can, never less. Inside a

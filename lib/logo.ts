@@ -59,14 +59,22 @@ const X_BASE = MID_Y + X_HEIGHT / 2;    // 111 — where the x's strokes end
 const X_LIFT = BASELINE - X_BASE;       // 19
 
 /**
- * Clear space: one x-height (1x) on every side, measured from the ink. The
- * x is the unit, so the rule scales with the mark and is visible in it.
- * It was ½x until 30 November 2026.
+ * Clear space: one x on every side, measured from the ink. At the sides it is
+ * the x's ink width, above and below its ink height, butt caps included, so
+ * the logotype's own x fits each margin exactly. The x is the unit, so the
+ * rule scales with the mark and is visible in it. It was ½x until
+ * 30 November 2026.
  */
-const CLEAR = X_HEIGHT;            // 62
+const X_INK_W = X_WIDTH + STROKE * (X_HEIGHT / Math.hypot(X_WIDTH, X_HEIGHT));   // 64.90
+const X_INK_H = X_HEIGHT + STROKE * (X_WIDTH / Math.hypot(X_WIDTH, X_HEIGHT));   // 70.04
+const CLEAR = X_HEIGHT;            // 62, the nominal unit
 
 export const logoGeometry = {
   clear: CLEAR,
+  /** Clear space at the sides: the x's ink width. */
+  clearX: X_INK_W,
+  /** Clear space above and below: the x's ink height. */
+  clearY: X_INK_H,
   cap: CAP,
   stroke: STROKE,
   xHeight: X_HEIGHT,

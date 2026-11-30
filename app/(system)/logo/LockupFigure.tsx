@@ -8,10 +8,9 @@ import { CLEAR, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/li
 
 const MARGIN = 40;
 
-// The x's ink, butt caps included, and the scale that makes it exactly 1x tall.
-const X_CAP_DY = (g.stroke / 2) * (g.xWidth / Math.hypot(g.xWidth, g.xHeight));
-const X_MID = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 };
-const X_SHADOW_SCALE = CLEAR / (g.xHeight + 2 * X_CAP_DY); // room around the frame for guide labels
+// The x's centre. Its shadow is drawn at full size: the clear space is its ink
+// width at the sides and its ink height above and below, so it fits exactly.
+const X_MID = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 }; // room around the frame for guide labels
 
 export function LockupFigure({
   lockup,
@@ -39,7 +38,7 @@ export function LockupFigure({
   // The margin only: the frame with the ink box cut out (even-odd).
   const margin = `M ${f.l} ${f.t} H ${f.r} V ${f.b} H ${f.l} Z M ${ink.l} ${ink.t} V ${ink.b} H ${ink.r} V ${ink.t} Z`;
   // Parts whose own clear space is larger than 1x (Dark Matter Labs' logo).
-  const ownRule = layout.parts.filter((p) => p.clear > CLEAR);
+  const ownRule = layout.parts.filter((p) => p.clear.x > CLEAR.x);
 
   return (
     <svg
@@ -74,35 +73,35 @@ export function LockupFigure({
           {ownRule.map((p) => (
             <g key={p.name}>
               <rect
-                x={p.ink.l - p.clear}
-                y={p.ink.t - p.clear}
-                width={p.ink.r - p.ink.l + p.clear * 2}
-                height={p.ink.b - p.ink.t + p.clear * 2}
+                x={p.ink.l - p.clear.x}
+                y={p.ink.t - p.clear.y}
+                width={p.ink.r - p.ink.l + p.clear.x * 2}
+                height={p.ink.b - p.ink.t + p.clear.y * 2}
                 fill="none"
                 stroke={guide}
                 strokeWidth={0.5}
                 strokeDasharray="1 3"
               />
-              <text {...text} x={p.ink.r + p.clear - 4} y={p.ink.t - p.clear + 10} textAnchor="end">
+              <text {...text} x={p.ink.r + p.clear.x - 4} y={p.ink.t - p.clear.y + 10} textAnchor="end">
                 {p.name}: 1 stamp
               </text>
             </g>
           ))}
           {/* The unit made visible: a shadow of the logotype's own x on every side,
-              exactly as tall as the clear space, so the rule reads as "one x". */}
+              at full size, so its width fills the sides and its height the top and bottom. */}
           {[
-            { cx: f.l + CLEAR / 2, cy: (ink.t + ink.b) / 2 },
-            { cx: f.r - CLEAR / 2, cy: (ink.t + ink.b) / 2 },
-            { cx: (ink.l + ink.r) / 2, cy: f.t + CLEAR / 2 },
-            { cx: (ink.l + ink.r) / 2, cy: f.b - CLEAR / 2 },
+            { cx: f.l + CLEAR.x / 2, cy: (ink.t + ink.b) / 2 },
+            { cx: f.r - CLEAR.x / 2, cy: (ink.t + ink.b) / 2 },
+            { cx: (ink.l + ink.r) / 2, cy: f.t + CLEAR.y / 2 },
+            { cx: (ink.l + ink.r) / 2, cy: f.b - CLEAR.y / 2 },
           ].map((c, i) => (
-            <g key={i} transform={`translate(${c.cx} ${c.cy}) scale(${X_SHADOW_SCALE}) translate(${-X_MID.x} ${-X_MID.y})`} opacity={0.22}>
+            <g key={i} transform={`translate(${c.cx - X_MID.x} ${c.cy - X_MID.y})`} opacity={0.22}>
               {xPaths().map((d) => (
                 <path key={d} d={d} fill="none" stroke={v.fg} strokeWidth={g.stroke} strokeLinecap="butt" />
               ))}
             </g>
           ))}
-          <text {...text} x={f.l + CLEAR / 2} y={(ink.t + ink.b) / 2 - CLEAR / 2 - 4} textAnchor="middle">
+          <text {...text} x={f.l + CLEAR.x / 2} y={(ink.t + ink.b) / 2 - CLEAR.y / 2 - 4} textAnchor="middle">
             1x
           </text>
           {layout.guides.map((gd, i) => (

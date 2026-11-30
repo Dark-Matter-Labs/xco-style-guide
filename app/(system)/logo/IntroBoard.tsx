@@ -3,7 +3,8 @@ import { lockupLayout, lockupMarkup, type Lockup } from "@/lib/logo-lockups";
 
 // The logo page opens on the lockups in use: a landscape slide, a portrait
 // A4 and a phone screen. Each lockup is placed by its file frame, so its
-// clear space (1x) is kept but not drawn. Every
+// clear space (one x) is kept but not drawn. Each file sits flush in its
+// corner, so the page edge is exactly one x from the logo. Every
 // lockup comes from lib/logo-lockups.ts, the module the downloads use.
 
 interface Placement {
@@ -37,7 +38,7 @@ const FORMATS: Format[] = [
     h: 900,
     variant: "dark",
     place: [
-      { lockup: "horizontal", x: 1600 - 72 - 620, y: 72, w: 620 },
+      { lockup: "horizontal", x: 1600 - 620, y: 0, w: 620 },
     ],
   },
   {
@@ -50,7 +51,7 @@ const FORMATS: Format[] = [
     place: [
       // A letterhead carries the logotype alone, top right. Never the endorsed
       // lockup, never a project mark.
-      { lockup: "mark", x: 1190 - 90 - 330, y: 90, w: 330 },
+      { lockup: "mark", x: 1190 - 330, y: 0, w: 330 },
     ],
   },
   {
@@ -62,7 +63,7 @@ const FORMATS: Format[] = [
     variant: "dark",
     place: [
       // The logo sits top right in every format. A phone shows the logotype only.
-      { lockup: "mark", x: 780 - 40 - 230, y: 56, w: 230 },
+      { lockup: "mark", x: 780 - 230, y: 0, w: 230 },
     ],
   },
 ];
@@ -130,8 +131,9 @@ export function IntroBoard() {
         })}
       </div>
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-        The logo in use: top right in every format. Each file carries its clear space, one
-        x-height on every side, so place it flush and keep other content outside the file.
+        The logo in use: top right in every format. Each file is placed flush in the corner,
+        so the logo sits exactly one x from the edges: the x&apos;s width from the side, its
+        height from the top. Nothing else comes closer.
       </figcaption>
     </figure>
   );

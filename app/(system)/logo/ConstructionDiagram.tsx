@@ -29,12 +29,16 @@ export function ConstructionDiagram() {
       role="img"
       aria-label="Construction grid for the xCO logotype, showing shared circle radius, cap height, x-height and aperture angle"
     >
-      {/* Horizontal rules: cap top, x-height, baseline, midline */}
+      {/* Horizontal rules: cap top, the x's top and bottom, baseline */}
       <g stroke={guide} strokeWidth={TEXTURE} opacity={0.55}>
         <line x1={0} y1={g.capTop} x2={g.width} y2={g.capTop} />
         <line x1={0} y1={xTop} x2={g.width} y2={xTop} strokeDasharray="3 3" />
+        <line x1={0} y1={g.xBase} x2={g.width} y2={g.xBase} strokeDasharray="3 3" />
         <line x1={0} y1={g.baseline} x2={g.width} y2={g.baseline} />
       </g>
+
+      {/* The centre line: through the middle of the x, the C and the O. */}
+      <line x1={0} y1={g.midY} x2={g.width} y2={g.midY} stroke="var(--xco-dusk)" strokeWidth={STRUCTURAL} />
 
       {/* Shared construction circles — same radius for C and O */}
       <g stroke={guide} strokeWidth={TEXTURE} fill="none" opacity={0.5}>
@@ -59,6 +63,20 @@ export function ConstructionDiagram() {
         <line x1={xTip} y1={g.capTop - 10} x2={cEnd} y2={g.capTop - 10} />
       </g>
 
+      {/* Equal space above and below the x: cap line → x top, x bottom → baseline. */}
+      <g stroke="var(--xco-dusk)" strokeWidth={STRUCTURAL} fill="none">
+        {[
+          [g.capTop, xTop],
+          [g.xBase, g.baseline],
+        ].map(([a, b]) => (
+          <g key={a}>
+            <line x1={g.xLeft + g.xWidth / 2} y1={a} x2={g.xLeft + g.xWidth / 2} y2={b} />
+            <line x1={g.xLeft + g.xWidth / 2 - 4} y1={a} x2={g.xLeft + g.xWidth / 2 + 4} y2={a} />
+            <line x1={g.xLeft + g.xWidth / 2 - 4} y1={b} x2={g.xLeft + g.xWidth / 2 + 4} y2={b} />
+          </g>
+        ))}
+      </g>
+
       {/* Measured extents */}
       <g stroke="var(--xco-dusk)" strokeWidth={STRUCTURAL} fill="none">
         <line x1={12} y1={g.capTop} x2={12} y2={g.baseline} />
@@ -78,14 +96,17 @@ export function ConstructionDiagram() {
       >
         {/* Labels sit in the margins and counters — never over a stroke. */}
         <text x={20} y={g.capTop - 4}>cap {g.cap}</text>
-        <text x={20} y={xTop - 4}>x-height {g.xHeight}</text>
+        <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.capTop + xTop) / 2 + 2.5}>{r1(xTop - g.capTop)}</text>
+        <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.xBase + g.baseline) / 2 + 2.5}>{r1(g.baseline - g.xBase)}</text>
+        <text x={g.width - 4} y={g.midY - 4} textAnchor="end">centre</text>
+        <text x={g.width - 4} y={xTop - 3} textAnchor="end">x-height {g.xHeight}</text>
         <text x={g.cCx + 6} y={g.midY - 6}>r {g.radius}</text>
         <text x={g.oCx + 6} y={g.midY - 6}>r {g.radius}</text>
         <text x={(xTip + cEnd) / 2} y={g.capTop - 13} textAnchor="middle">
           x tip → C end {r1(cEnd - xTip)}
         </text>
         <text x={20} y={g.baseline + 12}>
-          baseline · x centred on the circles · stroke {g.stroke} · aperture {g.aperture}°
+          baseline · x centred: equal space above and below · stroke {g.stroke} · aperture {g.aperture}°
         </text>
       </g>
     </svg>
