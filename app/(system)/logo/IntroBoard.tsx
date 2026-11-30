@@ -26,6 +26,8 @@ interface Format {
   w: number;
   h: number;
   variant: LogoVariant;
+  /** Which row of the board the format sits in. */
+  row: 1 | 2;
   place: Placement[];
 }
 
@@ -37,6 +39,7 @@ const FORMATS: Format[] = [
     w: 1600,
     h: 900,
     variant: "dark",
+    row: 1,
     place: [
       { lockup: "horizontal", x: 1600 - 620, y: 0, w: 620 },
     ],
@@ -48,6 +51,7 @@ const FORMATS: Format[] = [
     w: 1190,
     h: 1684,
     variant: "light",
+    row: 1,
     place: [
       // A letterhead carries the logotype alone, top right. Never the endorsed
       // lockup, never a project mark.
@@ -61,12 +65,44 @@ const FORMATS: Format[] = [
     w: 780,
     h: 1688,
     variant: "dark",
+    row: 1,
     place: [
       // The logo sits top right in every format. A phone shows the logotype only.
       { lockup: "mark", x: 780 - 230, y: 0, w: 230 },
     ],
   },
+  {
+    id: "envelope",
+    name: "C4 envelope",
+    size: "324 × 229 mm, for A4",
+    w: 1620,
+    h: 1145,
+    variant: "light",
+    row: 2,
+    place: [
+      // An envelope carries the small logotype only.
+      { lockup: "mark", x: 1620 - 300, y: 0, w: 300 },
+    ],
+  },
+  {
+    id: "card",
+    name: "A5 card",
+    size: "148 × 210 mm, portrait",
+    w: 1184,
+    h: 1680,
+    variant: "dark",
+    row: 2,
+    place: [
+      // A card carries the extended logo.
+      { lockup: "horizontal", x: 1184 - 640, y: 0, w: 640 },
+    ],
+  },
 ];
+
+/** The widest row's sum of aspect ratios. */
+const ROW_TOTAL = Math.max(
+  ...[1, 2].map((r) => FORMATS.filter((f) => f.row === r).reduce((t, f) => t + f.w / f.h, 0)),
+);
 
 function Placed({ p, f }: { p: Placement; f: Format }) {
   const layout = lockupLayout(p.lockup, f.variant);
@@ -88,17 +124,26 @@ function Placed({ p, f }: { p: Placement; f: Format }) {
 export function IntroBoard() {
   return (
     <figure className="space-y-4">
-      {/* One row, no panel, tops aligned. Each column's share is its format's aspect ratio, so
-          all three frames come out the same height and fill the width. */}
+      {/* Rows, no panel, tops aligned. In each row a column's share is its format's aspect
+          ratio, so the frames in a row come out the same height and fill the width. */}
+      {([1, 2] as const).map((row) => {
+        const inRow = FORMATS.filter((f) => f.row === row);
+        return (
       <div
+        key={row}
         style={{
           display: "grid",
           alignItems: "start",
           gap: "3%",
-          gridTemplateColumns: FORMATS.map((f) => `${(f.w / f.h).toFixed(4)}fr`).join(" "),
+          // An empty last column tops each row up to the widest row's total, so every
+          // row comes out the same height.
+          gridTemplateColumns: [
+            ...inRow.map((f) => `${(f.w / f.h).toFixed(4)}fr`),
+            `${(ROW_TOTAL - inRow.reduce((t, f) => t + f.w / f.h, 0)).toFixed(4)}fr`,
+          ].join(" "),
         }}
       >
-        {FORMATS.map((f) => {
+        {inRow.map((f) => {
           const v = logoVariants.find((x) => x.id === f.variant)!;
           const names = f.place.map((p) => lockupLayout(p.lockup).label);
           return (
@@ -128,6 +173,8 @@ export function IntroBoard() {
           );
         })}
       </div>
+        );
+      })}
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
         The logo in use: top right in every format. Each file is placed flush in the corner,
         so the logo sits exactly one x from the edges: the x&apos;s width from the side, its

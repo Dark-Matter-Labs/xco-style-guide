@@ -28,7 +28,18 @@ const MARK_LAYOUT = lockupLayout("mark");
 const FRAME_PER_INK =
   (MARK_LAYOUT.frame.b - MARK_LAYOUT.frame.t) / (MARK_LAYOUT.ink.b - MARK_LAYOUT.ink.t);
 
-const H2 = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase";
+/** A lockup's file width in logo units, for drawing several at one scale. */
+function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic") {
+  const f = lockupLayout(lockup, "light", { xStyle }).frame;
+  return f.r - f.l;
+}
+const WIDEST_PROPOSAL = Math.max(
+  ...(["mark", "horizontal", "endorsed"] as const).flatMap((l) =>
+    (["mono", "serif", "italic"] as const).map((s) => frameWidth(l, s)),
+  ),
+);
+
+const H2 ="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase";
 const LEDE = "font-body text-[24px] text-xco-ink leading-[26px] max-w-2xl";
 const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 const NOTE = "font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted";
@@ -129,17 +140,16 @@ export default function LogoPage() {
                   : "Proposed — Untitled Serif Italic x"}
             </p>
           ))}
-          {(
-            [
-              { lockup: "mark", width: "100%" },
-              { lockup: "mark", width: "40%" },
-              { lockup: "horizontal", width: "100%" },
-              { lockup: "endorsed", width: "100%" },
-            ] as const
-          ).flatMap((row, r) =>
+          {/* Every canvas is drawn at one scale, so the xCO is the same size in each:
+              a canvas's width is its file's width over the widest file's. */}
+          {(["mark", "horizontal", "endorsed"] as const).flatMap((lockup) =>
             (["mono", "serif", "italic"] as const).map((s) => (
-              <div key={`${r}-${s}`} className="min-w-0" style={{ width: row.width, border: "1px solid var(--border-default)" }}>
-                <LockupFigure lockup={row.lockup} xStyle={s} logic={false} />
+              <div
+                key={`${lockup}-${s}`}
+                className="min-w-0"
+                style={{ width: `${(frameWidth(lockup, s) / WIDEST_PROPOSAL) * 100}%`, border: "1px solid var(--border-default)" }}
+              >
+                <LockupFigure lockup={lockup} xStyle={s} logic={false} />
               </div>
             )),
           )}
