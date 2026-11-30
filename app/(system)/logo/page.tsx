@@ -9,6 +9,7 @@ import { LogoDownloads } from "./LogoDownloads";
 import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
+import { PatternFigure } from "./PatternFigure";
 import { logoVariants } from "@/lib/logo";
 import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
 
@@ -190,6 +191,25 @@ export default function LogoPage() {
           (<code className="font-code">npm run logo:spacing</code> still checks the monoline
           x), the lockup lines are still aligned to the monoline x&apos;s ink, and Klim&apos;s
           licence must cover outlining a glyph into a logo. Downloads stay monoline.
+        </p>
+      </section>
+
+      {/* Proposal: a pattern grown from the x */}
+      <section id="pattern" className="space-y-8">
+        <div className="space-y-2">
+          <h2 className={H2}>Proposed — pattern from the x</h2>
+          <p className={LEDE}>
+            The x&apos;s two strokes keep going. Repeat the x at the rhythm of xCOx and the
+            strokes of neighbouring x&apos;s meet: a lattice of diamonds. Each diamond holds a CO,
+            and every crossing is an x. Slope, stroke and spacing all come from the logotype.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <PatternFigure variant="light" />
+          <PatternFigure variant="dark" />
+        </div>
+        <p className={`${RULE} max-w-2xl`}>
+          [proposal] Not adopted. For grounds, covers and wraps, never behind the logo itself.
         </p>
       </section>
 
