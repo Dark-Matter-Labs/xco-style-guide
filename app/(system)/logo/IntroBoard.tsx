@@ -2,7 +2,7 @@ import { logoVariants, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { lockupLayout, lockupMarkup, type Lockup } from "@/lib/logo-lockups";
 
 // The logo page opens on the logo in use: a slide, an A4 letterhead, a phone,
-// a DL envelope and an A5 card, all drawn at one scale in millimetres, so their
+// all drawn at one scale in millimetres, so their
 // sizes are true to each other. Each logo is placed by its file frame, flush
 // in the top-right corner, so the edge is exactly one x from the logo. Every
 // lockup comes from lib/logo-lockups.ts, the module the downloads use.

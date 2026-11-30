@@ -269,12 +269,11 @@ export default function LogoPage() {
 
         <div className="max-w-2xl">
           <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
-            [proposal] The two gaps are equal in measured ink distance: x→C and C→O are both
-            7.9 at a cap height of 100. Optically they differ: the C&apos;s aperture faces the
-            O and pours white into that gap, so C→O holds about half as much white again as
-            x→C. <code className="font-code">npm run logo:spacing</code> measures the optical
-            balance and now reports the pairs 44–55% apart; the earlier balanced setting was
-            a 17.5 ink gap.
+            [proposal] The x→C gap is set from the + the x becomes on hover: the + sits
+            exactly as far from the C (7.9) as the C&apos;s cut ends sit from the O. The +
+            reaches further than the x, so at rest the x sits a little further off, 14.6 from
+            the C. <code className="font-code">npm run logo:spacing</code> measures optical
+            balance at rest and reports the pairs uneven; that is the trade for a neat +.
           </p>
         </div>
       </section>

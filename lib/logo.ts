@@ -44,8 +44,14 @@ const X_WIDTH = X_SIDE;
 // pair measured 1.61× the optical space of x → C and the O read as detached —
 // the kerning feedback. At −10 the ratio is 1.01×. Re-measure before changing:
 // scripts/measure-logo-spacing.mjs.
-const GAP_XC = 12.35;               // x → C  set 30 Nov 2026 so the ink gap equals C → O (7.9), by request; optically tighter than balanced
 const GAP_CO = -10;                 // C → O  (round to open round: boxes overlap)
+// x → C is set from the + the x turns into on hover (30 Nov 2026): the +'s arm
+// reaches half the x's diagonal from its centre, further than the x's own ink,
+// so the gap is chosen to leave the + exactly as far from the C as the C's cut
+// ends are from the O (7.9). At rest the x then sits a little further off.
+const CO_INK_GAP = CAP / 2 + GAP_CO - (CAP / 2) * Math.cos((50 * Math.PI) / 180); // 7.86
+const PLUS_HALF = (X_WIDTH / 2) * Math.SQRT2;                                  // 37.48
+const GAP_XC = Math.round((CO_INK_GAP + PLUS_HALF - X_WIDTH / 2) * 100) / 100; // 18.84
 
 const R = CAP / 2 - STROKE / 2;     // 44 — centreline radius of C and O
 const CAP_TOP = PAD;                // 30
