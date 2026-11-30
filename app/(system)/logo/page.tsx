@@ -34,7 +34,7 @@ function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic") {
   return f.r - f.l;
 }
 const WIDEST_PROPOSAL = Math.max(
-  ...(["mark", "horizontal", "endorsed"] as const).flatMap((l) =>
+  ...(["mark", "horizontal", "dml-partner"] as const).flatMap((l) =>
     (["mono", "serif", "italic"] as const).map((s) => frameWidth(l, s)),
   ),
 );
@@ -142,7 +142,7 @@ export default function LogoPage() {
           ))}
           {/* Every canvas is drawn at one scale, so the xCO is the same size in each:
               a canvas's width is its file's width over the widest file's. */}
-          {(["mark", "horizontal", "endorsed"] as const).flatMap((lockup) =>
+          {(["mark", "horizontal", "dml-partner"] as const).flatMap((lockup) =>
             (["mono", "serif", "italic"] as const).map((s) => (
               <div
                 key={`${lockup}-${s}`}
@@ -326,7 +326,7 @@ export default function LogoPage() {
             and is not offered yet.
           </p>
         </div>
-        <LockupSet ids={["endorsed"]} />
+        <LockupSet ids={["dml-partner", "endorsed"]} />
         <p className={`${RULE} max-w-2xl`}>
           [rule] DM&apos;s logo is DM&apos;s master artwork, drawn as paths. Never retype or
           recolour it: black on light, white on dark. Its clear space is one stamp height, which

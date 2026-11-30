@@ -82,6 +82,7 @@ export type Lockup =
   | "horizontal"
   | "endorsed"
   | "with-dml"
+  | "dml-partner"
   | "with-project"
   | "with-partner"
   | "with-project-endorsed";
@@ -119,6 +120,14 @@ export const lockups: {
     note: "Side by side, split by a rule. Withdrawn 30 November 2026, to be rebuilt; not shown or offered.",
     download: false,
     suffix: "-with-dml",
+  },
+  {
+    id: "dml-partner",
+    label: "Dm xCO",
+    family: "dml",
+    note: "Dark Matter Labs as the partner: DM’s square stamp alone, first, the height of the C and O. The x is the multiplication.",
+    download: true,
+    suffix: "-dm-partner",
   },
   {
     id: "with-project",
@@ -341,6 +350,23 @@ export const coHost = {
 // left edge follows its width.
 const PROJECT_RIGHT = inkBounds.left - coHost.gap;
 
+/** DM's square stamp alone, as a partner mark: the cap band tall, left of xCO. */
+function dmStamp(p: Paint): Part {
+  const size = g.cap;
+  const s = size / dmStampHeight;
+  const left = PROJECT_RIGHT - size;
+  const tx = left - dmInkLeft * s;
+  const ty = g.capTop - dmInkTop * s;
+  return {
+    name: "Dark Matter Labs stamp",
+    ink: { l: left, t: g.capTop, r: PROJECT_RIGHT, b: g.baseline },
+    // Treated as a partner mark: xCO's clear space. DM's own rule asks for one
+    // stamp height around its full lockup; see the note on the logo page.
+    clear: CLEAR,
+    markup: `<g transform="translate(${r2(tx)} ${r2(ty)}) scale(${r2(s * 10000) / 10000})" fill="${p.dmFg}"><path fill-rule="evenodd" clip-rule="evenodd" d="${dmStampPath}"/></g>`,
+  };
+}
+
 function medulla(p: Paint): Part {
   const m = medullaMark;
   const d = g.cap * coHost.discScale;
@@ -380,6 +406,7 @@ const LABELS: Record<Lockup, string> = {
   horizontal: "xCO — Expanding Civilizational Optionality",
   endorsed: "xCO, an initiative of Dark Matter Labs",
   "with-dml": "xCO with Dark Matter Labs",
+  "dml-partner": "Dark Matter Labs × xCO",
   "with-project": "Medulla × xCO",
   "with-partner": "Partner × xCO",
   "with-project-endorsed": "Medulla × xCO, an initiative of Dark Matter Labs",
@@ -460,11 +487,13 @@ export function lockupLayout(
       break;
     }
 
+    case "dml-partner":
     case "with-project":
     case "with-partner":
     case "with-project-endorsed": {
       // The partner comes first. No drawn ×: the x of xCO is the multiplication.
-      const project = lockup === "with-partner" ? partnerZone(p) : medulla(p);
+      const project =
+        lockup === "with-partner" ? partnerZone(p) : lockup === "dml-partner" ? dmStamp(p) : medulla(p);
       parts.unshift(project);
       guides.push(
         { kind: "gapX", from: project.ink.r, to: ink.left, y: g.capTop - 10, label: "½x" },
