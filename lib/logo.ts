@@ -167,16 +167,19 @@ export function xPaths(): [string, string] {
 }
 
 // ── Variants ─────────────────────────────────────────────────────────
-// Two modes, light and dark, each with an orange-x companion. Since
-// 25 November 2026 the modes are named light and dark everywhere (they were
-// "ink" and "paper"). paper and ink stay as the names of the two colours.
+// Two modes, light and dark. The x is orange (dusk) in both, everywhere:
+// it is the multiplication, and the one glyph that carries colour. Since
+// 30 November 2026; before that an orange x was an optional companion.
+// The modes are named light and dark (they were "ink" and "paper"); paper
+// and ink stay as the names of the two colours.
 
 export type LogoMode = "light" | "dark";
-export type LogoVariant = "light" | "dark" | "light-accent" | "dark-accent";
+export type LogoVariant = "light" | "dark";
 
 const PAPER = "#F6F1E5";
 const INK = "#101F24";
-const DUSK = "#F47743";
+/** The x's colour in every variant: dusk, Signal 500. */
+export const X_COLOUR = "#F47743";
 
 export const logoVariants: {
   id: LogoVariant;
@@ -194,40 +197,20 @@ export const logoVariants: {
     label: "Light",
     mode: "light",
     fg: INK,
-    xFg: INK,
+    xFg: X_COLOUR,
     bg: PAPER,
     dmFg: "#000000",
-    usage: "Default. Ink on a light ground. Use everywhere unless there is a reason not to.",
+    usage: "Default. Ink C and O, orange x, on a light ground.",
   },
   {
     id: "dark",
     label: "Dark",
     mode: "dark",
     fg: PAPER,
-    xFg: PAPER,
+    xFg: X_COLOUR,
     bg: INK,
     dmFg: "#FFFFFF",
-    usage: "Paper on a dark ground: covers, closing slides, dark interfaces.",
-  },
-  {
-    id: "light-accent",
-    label: "Light, orange x",
-    mode: "light",
-    fg: INK,
-    xFg: DUSK,
-    bg: PAPER,
-    dmFg: "#000000",
-    usage: "The x carries dusk. One instance per surface.",
-  },
-  {
-    id: "dark-accent",
-    label: "Dark, orange x",
-    mode: "dark",
-    fg: PAPER,
-    xFg: DUSK,
-    bg: INK,
-    dmFg: "#FFFFFF",
-    usage: "The x carries dusk on a dark ground. One instance per surface.",
+    usage: "Paper C and O, orange x, on a dark ground: covers, closing slides, dark interfaces.",
   },
 ];
 

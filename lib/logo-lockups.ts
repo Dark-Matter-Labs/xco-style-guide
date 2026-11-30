@@ -39,6 +39,7 @@ import {
 } from "./dm-logo";
 import { medullaMark } from "./event-series/medulla-mark";
 import { serifXPath } from "./serif-x";
+import { serifXItalicPath } from "./serif-x-italic";
 
 // ── Geometry helpers ─────────────────────────────────────────────────
 
@@ -174,7 +175,7 @@ interface Paint {
   xFg: string;
   dmFg: string;
   mode: LogoMode;
-  xStyle: "mono" | "serif";
+  xStyle: "mono" | "serif" | "italic";
 }
 
 // ── Parts ────────────────────────────────────────────────────────────
@@ -182,17 +183,19 @@ interface Paint {
 function logotype(p: Paint): Part {
   const [x1, x2] = xPaths();
   const x =
-    p.xStyle === "serif"
+    p.xStyle === "italic"
+      ? `<path d="${serifXItalicPath}" fill="${p.xFg}"/>`
+      : p.xStyle === "serif"
       ? `<path transform="translate(0 ${r2(-g.xLift)})" d="${serifXPath}" fill="${p.xFg}"/>`
       : `<path d="${x1}" stroke="${p.xFg}"/><path d="${x2}" stroke="${p.xFg}"/>`;
   const strokes = `<g fill="none" stroke-width="${g.stroke}" stroke-linecap="butt">${
-    p.xStyle === "serif" ? "" : x
+    p.xStyle === "mono" ? x : ""
   }<path d="${cPath()}" stroke="${p.fg}"/><path d="${oPath()}" stroke="${p.fg}"/></g>`;
   return {
     name: "xCO",
     ink: { l: inkBounds.left, t: inkBounds.top, r: inkBounds.right, b: inkBounds.bottom },
     clear: CLEAR,
-    markup: strokes + (p.xStyle === "serif" ? x : ""),
+    markup: strokes + (p.xStyle === "mono" ? "" : x),
   };
 }
 
@@ -379,12 +382,13 @@ const LABELS: Record<Lockup, string> = {
 export function lockupLayout(
   lockup: Lockup,
   variant: LogoVariant = "light",
-  opts: { color?: string; xStyle?: "mono" | "serif" } = {},
+  opts: { color?: string; xStyle?: "mono" | "serif" | "italic" } = {},
 ): LockupLayout {
   const v = logoVariants.find((x) => x.id === variant) ?? logoVariants[0];
   const p: Paint = {
     fg: opts.color ?? v.fg,
-    xFg: opts.color ?? v.xFg,
+    // The x stays orange even when the rest follows a colour override.
+    xFg: v.xFg,
     // DM's mark is never recoloured, so it ignores the color override.
     dmFg: v.dmFg,
     mode: v.mode,

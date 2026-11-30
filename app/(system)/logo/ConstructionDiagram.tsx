@@ -22,9 +22,25 @@ export function ConstructionDiagram() {
   const cEnd = g.cCx + (g.radius + g.stroke / 2) * Math.cos(half);
   const r1 = (n: number) => Math.round(n * 10) / 10;
 
+  // Ink edges, left to right: x, C (its cut ends are its right edge), O.
+  const xL = inkBounds.left;
+  const cL = g.cCx - g.radius - g.stroke / 2;
+  const oL = g.oCx - g.radius - g.stroke / 2;
+  const oR = g.oCx + g.radius + g.stroke / 2;
+  const edges = [xL, xTip, cL, cEnd, oL, oR];
+  const widths = [
+    { label: "x", a: xL, b: xTip },
+    { label: "C", a: cL, b: cEnd },
+    { label: "O", a: oL, b: oR },
+  ];
+  const gaps = [
+    { label: "x→C", a: xTip, b: cL },
+    { label: "C→O", a: cEnd, b: oL },
+  ];
+
   return (
     <svg
-      viewBox={`0 0 ${g.width} ${g.height}`}
+      viewBox={`0 0 ${g.width} ${g.height + 12}`}
       className="w-full h-auto"
       role="img"
       aria-label="Construction grid for the xCO logotype, showing shared circle radius, cap height, x-height and aperture angle"
@@ -56,11 +72,18 @@ export function ConstructionDiagram() {
         <path d={oPath()} />
       </g>
 
-      {/* x tip → C end */}
+      {/* Each glyph's ink width (above) and the space between glyphs (below). */}
       <g stroke="var(--xco-dusk)" strokeWidth={TEXTURE} fill="none">
-        <line x1={xTip} y1={g.capTop - 14} x2={xTip} y2={g.baseline + 4} strokeDasharray="3 2" />
-        <line x1={cEnd} y1={g.capTop - 14} x2={cEnd} y2={g.baseline + 4} strokeDasharray="3 2" />
-        <line x1={xTip} y1={g.capTop - 10} x2={cEnd} y2={g.capTop - 10} />
+        {edges.map((x) => (
+          <line key={x} x1={x} y1={g.capTop - 16} x2={x} y2={g.baseline + 16} strokeDasharray="3 2" />
+        ))}
+        {[...widths.map((w) => ({ ...w, y: g.capTop - 10 })), ...gaps.map((w) => ({ ...w, y: g.baseline + 10 }))].map((w) => (
+          <g key={w.label}>
+            <line x1={w.a} y1={w.y} x2={w.b} y2={w.y} />
+            <line x1={w.a} y1={w.y - 3} x2={w.a} y2={w.y + 3} />
+            <line x1={w.b} y1={w.y - 3} x2={w.b} y2={w.y + 3} />
+          </g>
+        ))}
       </g>
 
       {/* Equal space above and below the x: cap line → x top, x bottom → baseline. */}
@@ -95,17 +118,24 @@ export function ConstructionDiagram() {
         fontSize={7}
       >
         {/* Labels sit in the margins and counters — never over a stroke. */}
-        <text x={20} y={g.capTop - 4}>cap {g.cap}</text>
+        <text x={20} y={g.capTop + 9}>cap {g.cap}</text>
         <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.capTop + xTop) / 2 + 2.5}>{r1(xTop - g.capTop)}</text>
         <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.xBase + g.baseline) / 2 + 2.5}>{r1(g.baseline - g.xBase)}</text>
         <text x={g.width - 4} y={g.midY - 4} textAnchor="end">centre</text>
         <text x={g.width - 4} y={xTop - 3} textAnchor="end">x-height {g.xHeight}</text>
         <text x={g.cCx + 6} y={g.midY - 6}>r {g.radius}</text>
         <text x={g.oCx + 6} y={g.midY - 6}>r {g.radius}</text>
-        <text x={(xTip + cEnd) / 2} y={g.capTop - 13} textAnchor="middle">
-          x tip → C end {r1(cEnd - xTip)}
-        </text>
-        <text x={20} y={g.baseline + 12}>
+        {widths.map((w) => (
+          <text key={w.label} x={(w.a + w.b) / 2} y={g.capTop - 14} textAnchor="middle">
+            {w.label} {r1(w.b - w.a)}
+          </text>
+        ))}
+        {gaps.map((w) => (
+          <text key={w.label} x={(w.a + w.b) / 2} y={g.baseline + 21} textAnchor="middle">
+            {r1(w.b - w.a)}
+          </text>
+        ))}
+        <text x={20} y={g.baseline + 30}>
           baseline · x centred: equal space above and below · stroke {g.stroke} · aperture {g.aperture}°
         </text>
       </g>

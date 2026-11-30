@@ -14,7 +14,7 @@ import { lockups, coHost, type Lockup } from "@/lib/logo-lockups";
 
 const MISUSE = [
   { label: "Don't retype it", note: "The mark is drawn geometry, not set type. Never rebuild it in a font." },
-  { label: "Don't recolour freely", note: "Four variants exist: light and dark, each with an orange x. One quiet extra use: a faint footer watermark at about 7%, cropped by a corner (CH-09). The x may carry dusk; nothing else may carry colour." },
+  { label: "Don't recolour freely", note: "Two variants exist: light and dark, both with an orange x. One quiet extra use: a faint footer watermark at about 7%, cropped by a corner (CH-09). The x is always orange; nothing else in the mark carries colour." },
   { label: "Don't stretch it", note: "Scale proportionally. The stroke weight is tied to the cap height." },
   { label: "Don't add effects", note: "No shadows, gradients, outlines, or rounded caps. Terminals are cut flat." },
   { label: "Don't reflow it", note: "The gaps are optically tuned. Never re-space, stack, or reorder the glyphs. One exception: the x may leave the mark as operator, under the rules on /logo/x (CH-08). At rest it is always in place." },
@@ -101,17 +101,17 @@ export default function LogoPage() {
       <section className="space-y-8">
         <div className="space-y-2">
           <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
-            Proposed — serif x
+            Proposed — italic serif x
           </h2>
           <p className="font-body text-[24px] text-xco-ink leading-[26px] max-w-2xl">
-            The x drawn from Untitled Serif, our heading face, beside the constructed C
-            and O. The operator speaks in the system&apos;s editorial voice while the
-            circles stay geometry.
+            The x drawn from Untitled Serif Italic, our heading face, beside the constructed
+            C and O. The operator leans forward and speaks in the system&apos;s editorial
+            voice, while the circles stay geometry.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {(["mono", "serif"] as const).map((s) => (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {(["mono", "italic", "serif"] as const).map((s) => (
             <div key={s} className="space-y-3">
               <div
                 className="flex items-end justify-center gap-8 py-12"
@@ -121,7 +121,7 @@ export default function LogoPage() {
                 <Logo height={32} xStyle={s} color="currentColor" className="text-xco-ink" />
               </div>
               <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
-                {s === "mono" ? "Current — constructed, monoline" : "Proposed — Untitled Serif x"}
+                {s === "mono" ? "Current — constructed, monoline" : s === "italic" ? "Proposed — Untitled Serif Italic x" : "Earlier proposal — Untitled Serif x"}
               </p>
             </div>
           ))}
@@ -129,8 +129,9 @@ export default function LogoPage() {
 
         {/* Fixed light ground: these use the light variants, and DM's mark is never recoloured. */}
         <div className="flex flex-wrap items-center justify-center gap-12 py-10" style={{ background: "#F6F1E5" }}>
-          <Logo height={110} xStyle="serif" variant="light-accent" />
-          <Logo height={200} xStyle="serif" withEndorsement />
+          <Logo height={110} xStyle="italic" variant="light" />
+          <Logo height={140} xStyle="italic" lockup="horizontal" />
+          <Logo height={200} xStyle="italic" withEndorsement />
         </div>
 
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink max-w-2xl">
@@ -251,8 +252,9 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>Variants</h2>
           <p className={LEDE}>
-            Two modes, light and dark. Each has an orange-x companion, where the x, and only
-            the x, carries dusk. The C and the O never change colour.
+            Two modes, light and dark. The x is orange (dusk, S500) in both, everywhere:
+            it is the multiplication, and the only glyph that carries colour. The C and the O
+            are ink on light, paper on dark.
           </p>
         </div>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
@@ -267,8 +269,7 @@ export default function LogoPage() {
           ))}
         </ul>
         <p className={`${RULE} max-w-2xl`}>
-          [rule] One orange x per surface. If the page already carries dusk somewhere that
-          speaks, use the plain variant.
+          [rule] The x is always orange. Never set it in ink, paper or any other colour.
         </p>
       </section>
 

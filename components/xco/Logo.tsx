@@ -21,7 +21,7 @@ interface LogoProps {
    */
   color?: string;
   /** PROPOSAL: "serif" draws the x from Untitled Serif. See lib/serif-x.ts. */
-  xStyle?: "mono" | "serif";
+  xStyle?: "mono" | "serif" | "italic";
   /** Accessible name. Shorten it where the full name is already spelled out beside the mark. */
   label?: string;
   className?: string;
