@@ -115,33 +115,34 @@ export default function LogoPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {(["mono", "italic", "serif"] as const).map((s) => (
-            <div key={s} className="space-y-3">
-              {/* Two sizes, each on its own canvas: the canvas is the file, so each keeps
-                  its full clear space. */}
-              <div className="flex items-end gap-3">
-                <div className="min-w-0" style={{ flex: "0 0 68%", border: "1px solid var(--border-default)" }}>
-                  <LockupFigure lockup="mark" xStyle={s} logic={false} />
-                </div>
-                <div className="min-w-0" style={{ flex: "0 0 26%", border: "1px solid var(--border-default)" }}>
-                  <LockupFigure lockup="mark" xStyle={s} logic={false} />
-                </div>
+        {/* One column per x: sans (current), serif, serif italic. Down each column the
+            same lockups in the same order, each on its own canvas: the canvas is the file,
+            so every one keeps its full clear space and the rows line up across. */}
+        {/* Laid out row by row, so each row starts level across the three columns. */}
+        <div className="grid grid-cols-3 gap-x-6 gap-y-4 items-start">
+          {(["mono", "serif", "italic"] as const).map((s) => (
+            <p key={`label-${s}`} className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted min-w-0">
+              {s === "mono"
+                ? "Current — sans, constructed monoline x"
+                : s === "serif"
+                  ? "Earlier proposal — Untitled Serif x"
+                  : "Proposed — Untitled Serif Italic x"}
+            </p>
+          ))}
+          {(
+            [
+              { lockup: "mark", width: "100%" },
+              { lockup: "mark", width: "40%" },
+              { lockup: "horizontal", width: "100%" },
+              { lockup: "endorsed", width: "100%" },
+            ] as const
+          ).flatMap((row, r) =>
+            (["mono", "serif", "italic"] as const).map((s) => (
+              <div key={`${r}-${s}`} className="min-w-0" style={{ width: row.width, border: "1px solid var(--border-default)" }}>
+                <LockupFigure lockup={row.lockup} xStyle={s} logic={false} />
               </div>
-              <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
-                {s === "mono" ? "Current — constructed, monoline" : s === "italic" ? "Proposed — Untitled Serif Italic x" : "Earlier proposal — Untitled Serif x"}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        {/* Each lockup on its own canvas, the canvas being the file with its clear space. */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
-          {(["mark", "horizontal", "endorsed"] as const).map((l) => (
-            <div key={l} className="min-w-0" style={{ border: "1px solid var(--border-default)" }}>
-              <LockupFigure lockup={l} xStyle="italic" logic={false} />
-            </div>
-          ))}
+            )),
+          )}
         </div>
 
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink max-w-2xl">
