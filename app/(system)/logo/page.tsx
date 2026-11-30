@@ -225,6 +225,11 @@ export default function LogoPage() {
           <PatternFigure variant="light" />
           <PatternFigure variant="dark" />
         </div>
+        <p className={NOTE}>The grid alone: the x&apos;s and their lines, the cells left open.</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <PatternFigure variant="light" withCO={false} />
+          <PatternFigure variant="dark" withCO={false} />
+        </div>
         <p className={`${RULE} max-w-2xl`}>
           [proposal] Not adopted. For grounds, covers and wraps, never behind the logo itself.
         </p>

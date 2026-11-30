@@ -32,10 +32,13 @@ export function PatternFigure({
   variant = "light",
   cols = 3,
   rows = 2,
+  withCO = true,
 }: {
   variant?: LogoVariant;
   cols?: number;
   rows?: number;
+  /** Off: the grid alone, the x's and their lines, with the cells left open. */
+  withCO?: boolean;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
   const W = cols * PERIOD;
@@ -84,7 +87,7 @@ export function PatternFigure({
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-auto"
       role="img"
-      aria-label={`Pattern proposal, ${v.label.toLowerCase()}: the x's strokes continue into a lattice of diamonds, a CO in each diamond, an x at every crossing`}
+      aria-label={`Pattern proposal, ${v.label.toLowerCase()}: the x's strokes continue into a lattice${withCO ? ", a CO in each cell" : " with the cells left open"}, an x at every crossing`}
     >
       <rect width={W} height={H} fill={v.bg} />
       {/* The lattice is a 1 pt hairline at any size: 1 pt is 4/3 CSS px, held by a non-scaling stroke. */}
@@ -101,7 +104,7 @@ export function PatternFigure({
           </g>
         ))}
       </g>
-      <g fill="none" stroke={v.fg} strokeWidth={STROKE} strokeLinecap="butt">
+      <g fill="none" stroke={v.fg} strokeWidth={STROKE} strokeLinecap="butt" display={withCO ? undefined : "none"}>
         {cells.map((c, i) => (
           <path key={i} d={co} transform={`translate(${c.x - CO_CX} ${c.y - CO_CY})`} />
         ))}
