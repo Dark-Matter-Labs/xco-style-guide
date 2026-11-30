@@ -77,7 +77,7 @@ export default function LogoPage() {
           className="flex items-center justify-center py-20"
           style={{ background: "var(--xco-paper-quiet)" }}
         >
-          <Logo height={120} />
+          <Logo height={120} color="currentColor" className="text-xco-ink" />
         </div>
 
         <div className="max-w-2xl space-y-4">
@@ -121,8 +121,8 @@ export default function LogoPage() {
                 className="flex items-end justify-center gap-8 py-12"
                 style={{ background: "var(--xco-paper-quiet)" }}
               >
-                <Logo height={110} xStyle={s} />
-                <Logo height={32} xStyle={s} />
+                <Logo height={110} xStyle={s} color="currentColor" className="text-xco-ink" />
+                <Logo height={32} xStyle={s} color="currentColor" className="text-xco-ink" />
               </div>
               <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
                 {s === "mono" ? "Current — constructed, monoline" : "Proposed — Untitled Serif x"}
@@ -131,7 +131,8 @@ export default function LogoPage() {
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-12 py-10" style={{ background: "var(--xco-paper-quiet)" }}>
+        {/* Fixed light ground: these use the light variants, and DM's mark is never recoloured. */}
+        <div className="flex flex-wrap items-center justify-center gap-12 py-10" style={{ background: "#F6F1E5" }}>
           <Logo height={110} xStyle="serif" variant="light-accent" />
           <Logo height={200} xStyle="serif" withEndorsement />
         </div>
@@ -207,14 +208,14 @@ export default function LogoPage() {
         <div className="flex flex-wrap items-end gap-10">
           {[120, 72, 48, 32, 24].map((h) => (
             <div key={h} className="space-y-3">
-              <Logo height={h} />
+              <Logo height={h} color="currentColor" className="text-xco-ink" />
               <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
                 {h}px
               </p>
             </div>
           ))}
           <div className="space-y-3 opacity-40">
-            <Logo height={16} />
+            <Logo height={16} color="currentColor" className="text-xco-ink" />
             <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-dusk-ink">
               16px — too small
             </p>
@@ -372,7 +373,7 @@ export default function LogoPage() {
         <div className="relative overflow-hidden max-w-2xl h-[140px] p-6" style={{ border: "1px solid var(--border-default)" }}>
           <p className="relative font-body text-[16px] text-xco-ink-muted">d.INO is made by xCO, at Dark Matter Labs.</p>
           <div className="absolute pointer-events-none" style={{ right: -40, bottom: -30, opacity: 0.07 }} aria-hidden="true">
-            <Logo height={170} />
+            <Logo height={170} color="currentColor" className="text-xco-ink" />
           </div>
         </div>
         <div className="max-w-3xl">
