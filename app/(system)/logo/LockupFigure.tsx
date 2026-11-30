@@ -19,6 +19,7 @@ export function LockupFigure({
   logic = true,
   xStyle = "mono",
   holder = "none",
+  minWidth,
   className = "",
 }: {
   lockup: Lockup;
@@ -29,11 +30,14 @@ export function LockupFigure({
   xStyle?: XStyle;
   /** Proposal: the x knocked out of a disc (OCO) or a square. */
   holder?: Holder;
+  /** Widen the canvas, evenly on both sides, to at least this many logo units, so a set of canvases can share one size. */
+  minWidth?: number;
   className?: string;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
   const layout = lockupLayout(lockup, variant, { xStyle, holder });
-  const f = layout.frame;
+  const extra = minWidth ? Math.max(0, minWidth - (layout.frame.r - layout.frame.l)) / 2 : 0;
+  const f = { ...layout.frame, l: layout.frame.l - extra, r: layout.frame.r + extra };
   const ink = layout.ink;
   const pad = logic ? MARGIN : 0;
   const vb = { x: f.l - pad, y: f.t - pad, w: f.r - f.l + pad * 2, h: f.b - f.t + pad * 2 };

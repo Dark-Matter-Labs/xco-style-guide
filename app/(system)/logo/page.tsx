@@ -33,6 +33,14 @@ function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic", holder:
   const f = lockupLayout(lockup, "light", { xStyle, holder }).frame;
   return f.r - f.l;
 }
+/**
+ * The logotype rows (plain, disc, square) share one canvas size per x style: the
+ * widest of the three, so their clear space reads the same. Other rows keep their own.
+ */
+function rowWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic", holder: "none" | "disc" | "square") {
+  if (lockup !== "mark") return frameWidth(lockup, xStyle, holder);
+  return Math.max(...(["none", "disc", "square"] as const).map((h) => frameWidth("mark", xStyle, h)));
+}
 const WIDEST_PROPOSAL = Math.max(
   ...(["mark", "horizontal"] as const).flatMap((l) =>
     (["mono", "serif", "italic"] as const).flatMap((s) => [frameWidth(l, s), frameWidth(l, s, "disc"), frameWidth(l, s, "square")]),
@@ -160,9 +168,16 @@ export default function LogoPage() {
                 <div
                   key={`${row.variant}-${row.lockup}-${row.holder}-${s}`}
                   className="min-w-0"
-                  style={{ width: `${(frameWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%` }}
+                  style={{ width: `${(rowWidth(row.lockup, s, row.holder) / WIDEST_PROPOSAL) * 100}%` }}
                 >
-                  <LockupFigure lockup={row.lockup} variant={row.variant} xStyle={s} holder={row.holder} logic={false} />
+                  <LockupFigure
+                    lockup={row.lockup}
+                    variant={row.variant}
+                    xStyle={s}
+                    holder={row.holder}
+                    minWidth={rowWidth(row.lockup, s, row.holder)}
+                    logic={false}
+                  />
                 </div>
               )),
             )}
