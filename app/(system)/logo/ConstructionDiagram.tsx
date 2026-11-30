@@ -85,7 +85,7 @@ export function ConstructionDiagram() {
           x tip → C end {r1(cEnd - xTip)}
         </text>
         <text x={20} y={g.baseline + 12}>
-          baseline, x tips touching · stroke {g.stroke} · aperture {g.aperture}°
+          baseline · x centred on the circles · stroke {g.stroke} · aperture {g.aperture}°
         </text>
       </g>
     </svg>

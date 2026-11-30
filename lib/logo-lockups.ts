@@ -103,7 +103,7 @@ export const lockups: {
     id: "endorsed",
     label: "xCO, an initiative of Dark Matter Labs",
     family: "dml",
-    note: "One row: the logotype, then “An initiative of” and DM’s own logo, standing on the baseline. xCO leads.",
+    note: "Under the logotype, one row: “An initiative of”, then DM’s own logo, flush left. xCO leads.",
     download: true,
     suffix: "-dml-endorsed",
   },
@@ -117,15 +117,15 @@ export const lockups: {
   },
   {
     id: "with-project",
-    label: "xCO × project",
+    label: "Project xCO",
     family: "project",
-    note: "A co-host or project: xCO leads, a drawn ×, then the project’s mark inside the cap band.",
+    note: "The partner always comes first, on the left. The x of xCO is the multiplication: partner × CO.",
     download: false,
     suffix: "-x-medulla",
   },
   {
     id: "with-partner",
-    label: "xCO × any partner",
+    label: "Any partner xCO",
     family: "project",
     note: "The zone a partner’s mark must fit: the cap band tall, at most 2.5 caps wide.",
     download: false,
@@ -133,9 +133,9 @@ export const lockups: {
   },
   {
     id: "with-project-endorsed",
-    label: "xCO × project, an initiative of Dark Matter Labs",
+    label: "Project xCO, an initiative of Dark Matter Labs",
     family: "project",
-    note: "All three: the co-host row, then DM’s endorsement below, flush left.",
+    note: "All three: the partner row, then DM’s endorsement below, flush left with the partner.",
     download: false,
     suffix: "-x-medulla-dml",
   },
@@ -228,8 +228,7 @@ function dmLogo(p: Paint, left: number, top: number, stamp: number): Part {
 const DESC_BASELINE = g.baseline + dm.baselineGap; // 168
 
 /**
- * The endorsement in one row beside the logotype. DM's stamp is ½x tall and
- * stands on the baseline. The label is sized so its capitals match DM's
+ * The endorsement in one row. DM's stamp is ½x tall. The label is sized so its capitals match DM's
  * wordmark capitals and shares the wordmark's baseline. Gaps: ½x after the
  * logotype, one stamp height before DM's logo (DM's own clear space).
  */
@@ -237,46 +236,46 @@ const ROW_STAMP = HALF_X;
 const ROW_DM_S = ROW_STAMP / dmStampHeight;
 // DM's wordmark: capitals from y 47.46 to its baseline at 77.39, stamp bottom at 90.36.
 const ROW_LABEL_SIZE = r2(((77.39 - 47.46) * ROW_DM_S) / CAP_EM);
-const ROW_LABEL_BASELINE = g.baseline - (dmInkBottom - 77.39) * ROW_DM_S;
 const ROW_LABEL_TRACKING = 1;
 
-function endorsementRow(p: Paint): Part[] {
-  const left = inkBounds.right + HALF_X;
+function endorsementRow(p: Paint, left: number, stampBottom: number): Part[] {
+  const labelBaseline = stampBottom - (dmInkBottom - 77.39) * ROW_DM_S;
   const x = left - 0.01 * ROW_LABEL_SIZE; // "A" left side bearing
   const right = x + (8.519 - 0.064) * ROW_LABEL_SIZE + ROW_LABEL_TRACKING * (endorsementLabel.length - 1);
   const label = textLine(
     "Endorsement",
     endorsementLabel,
     x,
-    ROW_LABEL_BASELINE,
+    labelBaseline,
     ROW_LABEL_SIZE,
     ROW_LABEL_TRACKING,
-    { l: left, t: ROW_LABEL_BASELINE - CAP_EM * ROW_LABEL_SIZE, r: right, b: ROW_LABEL_BASELINE },
+    { l: left, t: labelBaseline - CAP_EM * ROW_LABEL_SIZE, r: right, b: labelBaseline },
     p.fg,
   );
-  return [label, dmLogo(p, right + ROW_STAMP, g.baseline - ROW_STAMP, ROW_STAMP)];
+  return [label, dmLogo(p, right + ROW_STAMP, stampBottom - ROW_STAMP, ROW_STAMP)];
 }
 
 /** "AN INITIATIVE OF" at `labelBaseline`, then DM's logo one stamp below it, flush to the mark's ink. */
-function endorsement(p: Paint, labelBaseline: number): Part[] {
+function endorsement(p: Paint, labelBaseline: number, left: number = inkBounds.left): Part[] {
   const stamp = 25;
+  const shift = left - inkBounds.left;
   const label = textLine(
     "Endorsement",
     endorsementLabel,
-    em.labelX,
+    em.labelX + shift,
     labelBaseline,
     em.labelSize,
     em.labelTracking,
     {
-      l: inkBounds.left,
+      l: left,
       t: labelBaseline - CAP_EM * em.labelSize,
       // 16 characters of Untitled Sans at 10 units, plus the tracking between them.
-      r: em.labelX + (8.519 - 0.064) * em.labelSize + em.labelTracking * 15,
+      r: em.labelX + shift + (8.519 - 0.064) * em.labelSize + em.labelTracking * 15,
       b: labelBaseline,
     },
     p.fg,
   );
-  return [label, dmLogo(p, inkBounds.left, labelBaseline + stamp, stamp)];
+  return [label, dmLogo(p, left, labelBaseline + stamp, stamp)];
 }
 
 // The horizontal lockup: three lines in the cap band, ½x right of the O.
@@ -325,25 +324,15 @@ export const coHost = {
   partnerMaxWidth: 2.5,
 } as const;
 
-function cross(p: Paint): Part {
-  const left = inkBounds.right + coHost.gap;
-  const mid = g.xBase - g.xHeight / 2;
-  const h = coHost.cross / 2;
-  const r = left + coHost.cross;
-  return {
-    name: "×",
-    ink: { l: left, t: mid - h, r, b: mid + h },
-    clear: 0,
-    markup: `<g fill="none" stroke="${p.fg}" stroke-width="${coHost.crossStroke}" stroke-linecap="butt"><path d="M ${r2(left)} ${r2(mid - h)} L ${r2(r)} ${r2(mid + h)}"/><path d="M ${r2(r)} ${r2(mid - h)} L ${r2(left)} ${r2(mid + h)}"/></g>`,
-  };
-}
-
-const PROJECT_LEFT = inkBounds.right + coHost.gap + coHost.cross + coHost.gap;
+// The partner sits left of xCO, ½x from the x. Its right edge is fixed; its
+// left edge follows its width.
+const PROJECT_RIGHT = inkBounds.left - coHost.gap;
 
 function medulla(p: Paint): Part {
   const m = medullaMark;
   const d = g.cap * coHost.discScale;
   const top = g.capTop + (g.cap - d) / 2;
+  const PROJECT_LEFT = PROJECT_RIGHT - d;
   const s = d / m.size;
   // On a light ground the white disc gets a hairline ring for an edge, as in the event series.
   const ring =
@@ -362,7 +351,7 @@ function medulla(p: Paint): Part {
 
 function partnerZone(p: Paint): Part {
   const w = g.cap * coHost.partnerMaxWidth;
-  const ink = { l: PROJECT_LEFT, t: g.capTop, r: PROJECT_LEFT + w, b: g.baseline };
+  const ink = { l: PROJECT_RIGHT - w, t: g.capTop, r: PROJECT_RIGHT, b: g.baseline };
   return {
     name: "Partner mark",
     ink,
@@ -378,9 +367,9 @@ const LABELS: Record<Lockup, string> = {
   horizontal: "xCO — Expanding Civilizational Optionality",
   endorsed: "xCO, an initiative of Dark Matter Labs",
   "with-dml": "xCO with Dark Matter Labs",
-  "with-project": "xCO × Medulla",
-  "with-partner": "xCO × partner",
-  "with-project-endorsed": "xCO × Medulla, an initiative of Dark Matter Labs",
+  "with-project": "Medulla × xCO",
+  "with-partner": "Partner × xCO",
+  "with-project-endorsed": "Medulla × xCO, an initiative of Dark Matter Labs",
 };
 
 export function lockupLayout(
@@ -408,15 +397,16 @@ export function lockupLayout(
 
     // The full name never sits under the logotype (removed 30 November 2026):
     // it travels only in the extended logo, beside it.
-    // One row since 30 November 2026: xCO, then "AN INITIATIVE OF", then DM's
-    // logo, all standing on the baseline.
+    // Since 30 November 2026: under xCO, one row: "AN INITIATIVE OF", then
+    // DM's logo, flush left with the x. The row's top sits ½x below the baseline.
     case "endorsed": {
-      const [label, dml] = endorsementRow(p);
+      const stampBottom = g.baseline + HALF_X + ROW_STAMP;
+      const [label, dml] = endorsementRow(p, ink.left, stampBottom);
       parts.push(label, dml);
       guides.push(
-        { kind: "gapX", from: ink.right, to: label.ink.l, y: g.capTop - 10, label: "½x" },
-        { kind: "gapX", from: label.ink.r, to: dml.ink.l, y: g.capTop - 10, label: "1 stamp" },
-        { kind: "lineY", y: g.baseline, from: ink.left - 8, to: dml.ink.r + 8, label: "baseline" },
+        { kind: "gapY", from: g.baseline, to: dml.ink.t, x: dml.ink.r + 8, label: "½x" },
+        { kind: "gapX", from: label.ink.r, to: dml.ink.l, y: dml.ink.t - 6, label: "1 stamp" },
+        { kind: "lineX", x: ink.left, from: g.capTop - 8, to: stampBottom + 6, label: "flush" },
       );
       break;
     }
@@ -459,17 +449,16 @@ export function lockupLayout(
     case "with-project":
     case "with-partner":
     case "with-project-endorsed": {
-      const x = cross(p);
+      // The partner comes first. No drawn ×: the x of xCO is the multiplication.
       const project = lockup === "with-partner" ? partnerZone(p) : medulla(p);
-      parts.push(x, project);
+      parts.unshift(project);
       guides.push(
-        { kind: "gapX", from: ink.right, to: x.ink.l, y: g.capTop - 10, label: "½x" },
-        { kind: "gapX", from: x.ink.r, to: project.ink.l, y: g.capTop - 10, label: "½x" },
-        { kind: "lineY", y: g.capTop, from: ink.left - 8, to: project.ink.r + 8, label: "cap" },
-        { kind: "lineY", y: g.baseline, from: ink.left - 8, to: project.ink.r + 8, label: "baseline" },
+        { kind: "gapX", from: project.ink.r, to: ink.left, y: g.capTop - 10, label: "½x" },
+        { kind: "lineY", y: g.capTop, from: project.ink.l - 8, to: ink.right + 8, label: "cap" },
+        { kind: "lineY", y: g.baseline, from: project.ink.l - 8, to: ink.right + 8, label: "baseline" },
       );
       if (lockup === "with-project-endorsed") {
-        parts.push(...endorsement(p, DESC_BASELINE));
+        parts.push(...endorsement(p, DESC_BASELINE, project.ink.l));
       }
       break;
     }

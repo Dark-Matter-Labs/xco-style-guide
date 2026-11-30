@@ -34,7 +34,7 @@ const X_WIDTH = 56;                 // lowercase x advance
 // pair measured 1.61× the optical space of x → C and the O read as detached —
 // the kerning feedback. At −10 the ratio is 1.01×. Re-measure before changing:
 // scripts/measure-logo-spacing.mjs.
-const GAP_XC = 14;                  // x → C  (flat diagonal to round)
+const GAP_XC = 22;                  // x → C  (re-measured 30 Nov 2026 for the centred x: 0.92× / 0.99× / 1.06×)
 const GAP_CO = -10;                 // C → O  (round to open round: boxes overlap)
 
 const R = CAP / 2 - STROKE / 2;     // 44 — centreline radius of C and O
@@ -50,13 +50,13 @@ const X_LEFT = PAD;                                 // 30
 const C_CX = X_LEFT + X_WIDTH + GAP_XC + CAP / 2;   // 150
 const O_CX = C_CX + CAP / 2 + GAP_CO + CAP / 2;     // 240
 
-// The x's feet are butt caps cut across a diagonal, so their lowest corners
-// overhang the path ends by 4.02. The x is lifted by exactly that overhang:
-// its lowest tips touch the baseline the C and O stand on, bottom-aligned,
-// rather than dipping below it. The x keeps its size. CH-18 (proposed
-// 25 November 2026).
-const X_LIFT = (STROKE / 2) * (X_WIDTH / Math.hypot(X_WIDTH, X_HEIGHT));  // 4.02
-const X_BASE = BASELINE - X_LIFT;       // 125.98 — the x's path ends
+// The x is centred in height on the C and O: its middle sits on MID_Y, the
+// circles' centre line. It is the multiplication between a partner on the
+// left and CO on the right, so it floats mid-line like an operator rather
+// than standing on the baseline. It keeps its size. CH-18 (proposed
+// 30 November 2026); before that it was bottom-aligned.
+const X_BASE = MID_Y + X_HEIGHT / 2;    // 111 — where the x's strokes end
+const X_LIFT = BASELINE - X_BASE;       // 19
 
 /**
  * Clear space: one x-height (1x) on every side, measured from the ink. The
@@ -76,7 +76,7 @@ export const logoGeometry = {
   gapCO: GAP_CO,
   aperture: C_APERTURE,
   baseline: BASELINE,
-  /** Where the x's strokes end: lifted by the butt-cap overhang so its lowest tips touch the baseline. */
+  /** Where the x's strokes end: the x is centred on the C and O's centre line. */
   xBase: X_BASE,
   xLift: X_LIFT,
   capTop: CAP_TOP,

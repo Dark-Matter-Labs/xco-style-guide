@@ -294,7 +294,7 @@ export default function LogoPage() {
           <h2 className={H2}>With Dark Matter Labs</h2>
           <p className={LEDE}>
             xCO is an initiative of Dark Matter Labs. The endorsed lockup names the
-            relationship in words, in one row with DM small at the end. A side-by-side lockup is being rebuilt
+            relationship in words, in one row under xCO with DM small at the end. A side-by-side lockup is being rebuilt
             and is not offered yet.
           </p>
         </div>
@@ -311,10 +311,10 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>With projects and partners</h2>
           <p className={LEDE}>
-            For a co-host or a project, xCO leads, a drawn × follows, and the other mark sits in
-            the cap band. The × is ½x square at half the logotype&apos;s stroke, so it reads as
-            part of the mark, not as a typed character. Medulla, which co-hosts the event
-            series, is the worked example.
+            The partner always comes first, on the left, ½x from the x. No × is added: the x
+            of xCO is the multiplication, partner × CO, which is why the x is centred in
+            height on the C and O. The partner&apos;s mark sits in the cap band. Medulla, which
+            co-hosts the event series, is the worked example.
           </p>
         </div>
         <LockupSet ids={["with-project", "with-partner", "with-project-endorsed"]} />
