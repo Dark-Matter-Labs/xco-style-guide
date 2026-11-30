@@ -29,13 +29,13 @@ const FRAME_PER_INK =
   (MARK_LAYOUT.frame.b - MARK_LAYOUT.frame.t) / (MARK_LAYOUT.ink.b - MARK_LAYOUT.ink.t);
 
 /** A lockup's file width in logo units, for drawing several at one scale. */
-function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic" | "disc") {
-  const f = lockupLayout(lockup, "light", { xStyle }).frame;
+function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic", disc = false) {
+  const f = lockupLayout(lockup, "light", { xStyle, disc }).frame;
   return f.r - f.l;
 }
 const WIDEST_PROPOSAL = Math.max(
-  ...(["mark", "horizontal", "dml-partner"] as const).flatMap((l) =>
-    (["mono", "serif", "italic", "disc"] as const).map((s) => frameWidth(l, s)),
+  ...(["mark", "horizontal"] as const).flatMap((l) =>
+    (["mono", "serif", "italic"] as const).flatMap((s) => [frameWidth(l, s), frameWidth(l, s, true)]),
   ),
 );
 
@@ -130,28 +130,34 @@ export default function LogoPage() {
             same lockups in the same order, each on its own canvas: the canvas is the file,
             so every one keeps its full clear space and the rows line up across. */}
         {/* Laid out row by row, so each row starts level across the three columns. */}
-        <div className="grid grid-cols-4 gap-x-6 gap-y-4 items-start">
-          {(["mono", "serif", "italic", "disc"] as const).map((s) => (
+        <div className="grid grid-cols-3 gap-x-6 gap-y-4 items-start">
+          {(["mono", "serif", "italic"] as const).map((s) => (
             <p key={`label-${s}`} className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted min-w-0">
               {s === "mono"
                 ? "Current — sans, constructed monoline x"
                 : s === "serif"
                   ? "Earlier proposal — Untitled Serif x"
-                  : s === "italic"
-                    ? "Proposed — Untitled Serif Italic x"
-                    : "Proposed — OCO: x knocked out of a disc"}
+                  : "Proposed — Untitled Serif Italic x"}
             </p>
           ))}
           {/* Every canvas is drawn at one scale, so the xCO is the same size in each:
               a canvas's width is its file's width over the widest file's. */}
-          {(["mark", "horizontal", "dml-partner"] as const).flatMap((lockup) =>
-            (["mono", "serif", "italic", "disc"] as const).map((s) => (
+          {/* Rows: the logotype, its OCO form (the x knocked out of a disc), and the
+              extended logo. Partner lockups live under With projects and partners. */}
+          {(
+            [
+              { lockup: "mark", disc: false },
+              { lockup: "mark", disc: true },
+              { lockup: "horizontal", disc: false },
+            ] as const
+          ).flatMap((row) =>
+            (["mono", "serif", "italic"] as const).map((s) => (
               <div
-                key={`${lockup}-${s}`}
+                key={`${row.lockup}-${row.disc}-${s}`}
                 className="min-w-0"
-                style={{ width: `${(frameWidth(lockup, s) / WIDEST_PROPOSAL) * 100}%`, border: "1px solid var(--border-default)" }}
+                style={{ width: `${(frameWidth(row.lockup, s, row.disc) / WIDEST_PROPOSAL) * 100}%`, border: "1px solid var(--border-default)" }}
               >
-                <LockupFigure lockup={lockup} xStyle={s} logic={false} />
+                <LockupFigure lockup={row.lockup} xStyle={s} disc={row.disc} logic={false} />
               </div>
             )),
           )}
@@ -329,7 +335,7 @@ export default function LogoPage() {
             and is not offered yet.
           </p>
         </div>
-        <LockupSet ids={["dml-partner", "endorsed"]} />
+        <LockupSet ids={["endorsed"]} />
         <p className={`${RULE} max-w-2xl`}>
           [rule] DM&apos;s logo is DM&apos;s master artwork, drawn as paths. Never retype or
           recolour it: black on light, white on dark. Its clear space is one stamp height, which
@@ -348,7 +354,7 @@ export default function LogoPage() {
             co-hosts the event series, is the worked example.
           </p>
         </div>
-        <LockupSet ids={["with-project", "with-partner", "with-project-endorsed"]} />
+        <LockupSet ids={["dml-partner", "with-project", "with-partner", "with-project-endorsed"]} />
         <ul className={`${RULE} max-w-2xl space-y-2`}>
           <li>[rule] The partner&apos;s mark fits the cap band and is at most {coHost.partnerMaxWidth} caps wide. Scale it down until both are true.</li>
           <li>[rule] A round mark is drawn at {Math.round(coHost.discScale * 100)}% of the cap height, because round forms overshoot optically.</li>

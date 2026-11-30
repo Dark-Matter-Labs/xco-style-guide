@@ -18,6 +18,7 @@ export function LockupFigure({
   variant = "light",
   logic = true,
   xStyle = "mono",
+  disc = false,
   className = "",
 }: {
   lockup: Lockup;
@@ -26,10 +27,12 @@ export function LockupFigure({
   logic?: boolean;
   /** Which x to draw. "italic" and "serif" are proposals. */
   xStyle?: XStyle;
+  /** OCO proposal: the x knocked out of a disc. */
+  disc?: boolean;
   className?: string;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
-  const layout = lockupLayout(lockup, variant, { xStyle });
+  const layout = lockupLayout(lockup, variant, { xStyle, disc });
   const f = layout.frame;
   const ink = layout.ink;
   const pad = logic ? MARGIN : 0;

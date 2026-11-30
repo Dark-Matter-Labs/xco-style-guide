@@ -185,10 +185,12 @@ interface Paint {
   dmFg: string;
   mode: LogoMode;
   xStyle: XStyle;
+  /** OCO: the x knocked out of a solid disc. A proposal, with any x style. */
+  disc: boolean;
 }
 
 /** Which x the logotype draws. All but "mono" are proposals. */
-export type XStyle = "mono" | "serif" | "italic" | "disc";
+export type XStyle = "mono" | "serif" | "italic";
 
 // ── The disc x (proposal, 30 November 2026) ──────────────────────────
 // "OCO": the x's place is taken by a solid orange circle, the same size as the
@@ -201,14 +203,22 @@ const DISC_CY = g.midY;
 /** The knocked-out x is the logotype's x scaled to sit well inside the disc. */
 const DISC_X_SCALE = 0.62;
 
-function discMarkup(fill: string): string {
+function discMarkup(fill: string, xStyle: XStyle): string {
   const [x1, x2] = xPaths();
   const xcx = g.xLeft + g.xWidth / 2;
   const xcy = g.xBase - g.xHeight / 2;
   const t = `translate(${r2(DISC_CX)} ${r2(DISC_CY)}) scale(${DISC_X_SCALE}) translate(${r2(-xcx)} ${r2(-xcy)})`;
   const box = `x="${r2(DISC_CX - DISC_R)}" y="${r2(DISC_CY - DISC_R)}" width="${2 * DISC_R}" height="${2 * DISC_R}"`;
-  // One shared mask id: every copy has identical content in the same logo units.
-  return `<defs><mask id="xco-disc-x" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="#fff"/><g transform="${t}" fill="none" stroke="#000" stroke-width="${g.stroke}" stroke-linecap="butt"><path d="${x1}"/><path d="${x2}"/></g></mask></defs><circle cx="${r2(DISC_CX)}" cy="${r2(DISC_CY)}" r="${DISC_R}" fill="${fill}" mask="url(#xco-disc-x)"/>`;
+  // The x to cut out, in the chosen style, drawn black in the mask.
+  const cut =
+    xStyle === "italic"
+      ? `<path d="${serifXItalicPath}" fill="#000"/>`
+      : xStyle === "serif"
+        ? `<path transform="translate(0 ${r2(-g.xLift)})" d="${serifXPath}" fill="#000"/>`
+        : `<g fill="none" stroke="#000" stroke-width="${g.stroke}" stroke-linecap="butt"><path d="${x1}"/><path d="${x2}"/></g>`;
+  // One mask id per x style: every copy of a style has identical content in the same logo units.
+  const id = `xco-disc-x-${xStyle}`;
+  return `<defs><mask id="${id}" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="#fff"/><g transform="${t}">${cut}</g></mask></defs><circle cx="${r2(DISC_CX)}" cy="${r2(DISC_CY)}" r="${DISC_R}" fill="${fill}" mask="url(#${id})"/>`;
 }
 
 // ── Parts ────────────────────────────────────────────────────────────
@@ -216,22 +226,22 @@ function discMarkup(fill: string): string {
 function logotype(p: Paint): Part {
   const [x1, x2] = xPaths();
   const x =
-    p.xStyle === "disc"
-      ? discMarkup(p.xFg)
+    p.disc
+      ? discMarkup(p.xFg, p.xStyle)
       : p.xStyle === "italic"
       ? `<path d="${serifXItalicPath}" fill="${p.xFg}"/>`
       : p.xStyle === "serif"
       ? `<path transform="translate(0 ${r2(-g.xLift)})" d="${serifXPath}" fill="${p.xFg}"/>`
       : `<path d="${x1}" stroke="${p.xFg}"/><path d="${x2}" stroke="${p.xFg}"/>`;
   const strokes = `<g fill="none" stroke-width="${g.stroke}" stroke-linecap="butt">${
-    p.xStyle === "mono" ? x : ""
+    p.xStyle === "mono" && !p.disc ? x : ""
   }<path d="${cPath()}" stroke="${p.fg}"/><path d="${oPath()}" stroke="${p.fg}"/></g>`;
   return {
     name: "xCO",
     // The italic x reaches further left than the monoline x; clear space is from real ink.
     ink: {
       l:
-        p.xStyle === "disc"
+        p.disc
           ? DISC_CX - DISC_R
           : p.xStyle === "italic"
             ? Math.min(inkBounds.left, serifXItalicBounds.l)
@@ -241,7 +251,7 @@ function logotype(p: Paint): Part {
       b: inkBounds.bottom,
     },
     clear: CLEAR,
-    markup: strokes + (p.xStyle === "mono" ? "" : x),
+    markup: strokes + (p.xStyle === "mono" && !p.disc ? "" : x),
   };
 }
 
@@ -443,7 +453,7 @@ const LABELS: Record<Lockup, string> = {
 export function lockupLayout(
   lockup: Lockup,
   variant: LogoVariant = "light",
-  opts: { color?: string; xStyle?: XStyle } = {},
+  opts: { color?: string; xStyle?: XStyle; disc?: boolean } = {},
 ): LockupLayout {
   const v = logoVariants.find((x) => x.id === variant) ?? logoVariants[0];
   const p: Paint = {
@@ -454,6 +464,7 @@ export function lockupLayout(
     dmFg: v.dmFg,
     mode: v.mode,
     xStyle: opts.xStyle ?? "mono",
+    disc: opts.disc ?? false,
   };
   const mark = logotype(p);
   const parts: Part[] = [mark];
