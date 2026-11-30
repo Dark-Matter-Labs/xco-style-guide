@@ -256,7 +256,7 @@ export default function LogoPage() {
           {[120, 72, 48, 32, 24].map((h) => (
             <div key={h} className="space-y-3">
               {/* The tint is the file: the logo with its clear space. The size is the logo's own height. */}
-              <div style={{ background: "var(--xco-paper-quiet)", lineHeight: 0 }}>
+              <div style={{ background: "var(--xco-paper)", lineHeight: 0 }}>
                 <Logo height={h * FRAME_PER_INK} color="currentColor" className="text-xco-ink" />
               </div>
               <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
@@ -265,7 +265,7 @@ export default function LogoPage() {
             </div>
           ))}
           <div className="space-y-3 opacity-40">
-            <div style={{ background: "var(--xco-paper-quiet)", lineHeight: 0 }}>
+            <div style={{ background: "var(--xco-paper)", lineHeight: 0 }}>
               <Logo height={16 * FRAME_PER_INK} color="currentColor" className="text-xco-ink" />
             </div>
             <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-dusk-ink">
