@@ -47,9 +47,9 @@ const FORMATS: Format[] = [
 
 /** The gap between formats, in millimetres at the board's scale. */
 const GAP = 14;
-/** The screen row in millimetres, gaps included: it fills the content width, and sets the scale. */
-const ROW_MM = FORMATS.reduce((t, f) => t + f.w, 0) + GAP * (FORMATS.length - 1);
-const pct = (mm: number) => `${(mm / ROW_MM) * 100}%`;
+/** One row in millimetres, gaps included: screen formats then the print scene. It fills the content width, and sets the scale. */
+const ROW_MM_LATE = () => FORMATS.reduce((t, f) => t + f.w, 0) + GAP * FORMATS.length + SCENE.w;
+const pct = (mm: number) => `${(mm / ROW_MM_LATE()) * 100}%`;
 
 /** A lockup's file, `w` mm wide, with its top-right corner at (right, top). */
 function LogoAt({ lockup, variant, right, top, w }: { lockup: Lockup; variant: LogoVariant; right: number; top: number; w: number }) {
@@ -97,37 +97,32 @@ function PrintScene() {
 export function IntroBoard() {
   return (
     <figure className="space-y-6">
-      <div className="space-y-2">
-        <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink uppercase tracking-widest">Screen</p>
-        <div className="flex items-start" style={{ gap: pct(GAP) }}>
-          {FORMATS.map((f) => {
-            const v = logoVariants.find((x) => x.id === f.variant)!;
-            return (
-              <div key={f.id} className="space-y-2 min-w-0" style={{ width: pct(f.w), flex: "none" }}>
-                <svg
-                  viewBox={`0 0 ${f.w} ${f.h}`}
-                  style={{ width: "100%", height: "auto", display: "block" }}
-                  role="img"
-                  aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${lockupLayout(f.lockup).label}, top right`}
-                >
-                  <rect width={f.w} height={f.h} fill={v.bg} />
-                  <rect width={f.w} height={f.h} fill="none" stroke="var(--border-default)" strokeWidth={0.4} />
-                  <Placed f={f} />
-                </svg>
-                <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
-                  {f.name} · {f.size}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-      <div className="space-y-2">
-        <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink uppercase tracking-widest">Print</p>
-        <div className="space-y-2 min-w-0" style={{ width: pct(SCENE.w) }}>
+      {/* One row: screen (slide, phone) then print (A4 and envelope), tops aligned. */}
+      <div className="flex items-start" style={{ gap: pct(GAP) }}>
+        {FORMATS.map((f) => {
+          const v = logoVariants.find((x) => x.id === f.variant)!;
+          return (
+            <div key={f.id} className="space-y-2 min-w-0" style={{ width: pct(f.w), flex: "none" }}>
+              <svg
+                viewBox={`0 0 ${f.w} ${f.h}`}
+                style={{ width: "100%", height: "auto", display: "block" }}
+                role="img"
+                aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${lockupLayout(f.lockup).label}, top right`}
+              >
+                <rect width={f.w} height={f.h} fill={v.bg} />
+                <rect width={f.w} height={f.h} fill="none" stroke="var(--border-default)" strokeWidth={0.4} />
+                <Placed f={f} />
+              </svg>
+              <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
+                Screen · {f.name} · {f.size}
+              </p>
+            </div>
+          );
+        })}
+        <div className="space-y-2 min-w-0" style={{ width: pct(SCENE.w), flex: "none" }}>
           <PrintScene />
           <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
-            A4 letterhead, 210 × 297 mm · DL envelope, 220 × 110 mm, plain side
+            Print · A4 letterhead, 210 × 297 mm · DL envelope, 220 × 110 mm, plain side
           </p>
         </div>
       </div>

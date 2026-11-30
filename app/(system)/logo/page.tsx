@@ -9,6 +9,7 @@ import { LogoDownloads } from "./LogoDownloads";
 import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
+import { HeroMark } from "./HeroMark";
 import { PatternFigure } from "./PatternFigure";
 import { logoVariants } from "@/lib/logo";
 import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
@@ -101,6 +102,7 @@ export default function LogoPage() {
 
       {/* Hero */}
       <section className="space-y-12">
+        <HeroMark />
         <IntroBoard />
 
         <div className="max-w-2xl space-y-4">
