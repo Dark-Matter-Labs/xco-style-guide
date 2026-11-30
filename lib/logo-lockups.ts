@@ -207,7 +207,7 @@ const DISC_GAP = g.stroke;                              // 12
 const DISC_CX = g.cCx - g.radius - g.stroke / 2 - DISC_GAP - DISC_R;
 const DISC_CY = g.midY;
 /** The knocked-out x is the logotype's x scaled to sit well inside the disc. */
-const DISC_X_SCALE = 0.62;
+const DISC_X_SCALE = 0.8;
 
 /** A solid square, its right edge where the disc's would be, centred on the centre line. */
 function square(fill: string, maskId: string): string {
