@@ -118,7 +118,9 @@ export function ConstructionDiagram() {
         fontSize={7}
       >
         {/* Labels sit in the margins and counters — never over a stroke. */}
-        <text x={20} y={g.capTop + 9}>cap {g.cap}</text>
+        <text x={20} y={g.capTop + 9}>cap line</text>
+        {/* The tall bar on the left is the cap height: named along it, so the measure reads at once. */}
+        <text x={6} y={g.midY} textAnchor="middle" transform={`rotate(-90 6 ${g.midY})`}>cap height {g.cap}</text>
         <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.capTop + xTop) / 2 + 2.5}>{r1(xTop - g.capTop)}</text>
         <text x={g.xLeft + g.xWidth / 2 + 6} y={(g.xBase + g.baseline) / 2 + 2.5}>{r1(g.baseline - g.xBase)}</text>
         <text x={g.width - 4} y={g.midY - 4} textAnchor="end">centre</text>
