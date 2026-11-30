@@ -77,9 +77,10 @@ export function PatternFigure({
       aria-label={`Pattern proposal, ${v.label.toLowerCase()}: the x's strokes continue into a lattice of diamonds, a CO in each diamond, an x at every crossing`}
     >
       <rect width={W} height={H} fill={v.bg} />
-      <g fill="none" stroke={v.xFg} strokeWidth={STROKE} strokeLinecap="butt">
+      {/* The lattice is a 1 pt hairline at any size: 1 pt is 4/3 CSS px, held by a non-scaling stroke. */}
+      <g fill="none" stroke={v.xFg} strokeWidth={4 / 3} strokeLinecap="butt">
         {strokes.map((d, i) => (
-          <path key={i} d={d} />
+          <path key={i} d={d} vectorEffect="non-scaling-stroke" />
         ))}
       </g>
       <g fill="none" stroke={v.fg} strokeWidth={STROKE} strokeLinecap="butt">
