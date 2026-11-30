@@ -59,10 +59,11 @@ const X_LIFT = (STROKE / 2) * (X_WIDTH / Math.hypot(X_WIDTH, X_HEIGHT));  // 4.0
 const X_BASE = BASELINE - X_LIFT;       // 125.98 — the x's path ends
 
 /**
- * Clear space: half the x-height, measured from the ink on every side. The
+ * Clear space: one x-height (1x) on every side, measured from the ink. The
  * x is the unit, so the rule scales with the mark and is visible in it.
+ * It was ½x until 30 November 2026.
  */
-const CLEAR = X_HEIGHT / 2;         // 31
+const CLEAR = X_HEIGHT;            // 62
 
 export const logoGeometry = {
   clear: CLEAR,

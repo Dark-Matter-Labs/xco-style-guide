@@ -6,8 +6,8 @@
 // part's ink expanded by its clear space, so no part ever sits closer to the
 // edge than its own rule allows. Nothing is padded by eye.
 //
-// THE UNIT is the x. Clear space is half the x-height (½x = 31), measured
-// from the ink. Gaps inside a lockup are ½x or 1x. Dark Matter Labs keeps its
+// THE UNIT is the x. Clear space is one x-height (1x = 62), measured from
+// the ink on every side. Gaps inside a lockup are ½x or 1x. Dark Matter Labs keeps its
 // own rule (clear space of one stamp height), and wins where it is larger.
 //
 // Each lockup also declares its guides: the measured gaps and alignments that
@@ -61,8 +61,10 @@ const union = (boxes: Box[]): Box => ({
 
 // ── Units ────────────────────────────────────────────────────────────
 
-/** ½x: clear space, and the small gap inside a lockup. */
-export const HALF_X = g.clear;
+/** 1x: clear space on every side, from the ink. */
+export const CLEAR = g.clear;
+/** ½x: the small gap inside a lockup. */
+export const HALF_X = g.xHeight / 2;
 /** 1x: the large gap, and the height Dark Matter Labs' stamp takes beside the mark. */
 export const ONE_X = g.xHeight;
 
@@ -195,7 +197,7 @@ function logotype(p: Paint): Part {
   return {
     name: "xCO",
     ink: { l: inkBounds.left, t: inkBounds.top, r: inkBounds.right, b: inkBounds.bottom },
-    clear: HALF_X,
+    clear: CLEAR,
     markup: strokes + (p.xStyle === "serif" ? x : ""),
   };
 }
@@ -213,7 +215,7 @@ function textLine(
   return {
     name,
     ink,
-    clear: HALF_X,
+    clear: CLEAR,
     markup: `<text x="${r2(x)}" y="${r2(baseline)}" font-family="${LOCKUP_FONT}" font-size="${size}" font-weight="${LOCKUP_WEIGHT}" letter-spacing="${r2(tracking)}" fill="${fill}">${text}</text>`,
   };
 }
@@ -345,7 +347,7 @@ function medulla(p: Paint): Part {
   return {
     name: "Medulla",
     ink: { l: PROJECT_LEFT, t: top, r: PROJECT_LEFT + d, b: top + d },
-    clear: HALF_X,
+    clear: CLEAR,
     markup: `<g transform="translate(${r2(PROJECT_LEFT)} ${r2(top)}) scale(${r2(s * 10000) / 10000})"><circle cx="${m.disc.cx}" cy="${m.disc.cy}" r="${m.disc.r}" fill="${m.discFill}"${ring}/>${m.glyph
       .map((d) => `<path fill-rule="evenodd" d="${d}" fill="${m.glyphFill}"/>`)
       .join("")}</g>`,
@@ -358,7 +360,7 @@ function partnerZone(p: Paint): Part {
   return {
     name: "Partner mark",
     ink,
-    clear: HALF_X,
+    clear: CLEAR,
     markup: `<rect x="${r2(ink.l)}" y="${r2(ink.t)}" width="${r2(w)}" height="${g.cap}" fill="none" stroke="${p.fg}" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${r2(ink.l + w / 2)}" y="${r2(g.capTop + g.cap / 2 + 4)}" text-anchor="middle" font-family="${LOCKUP_FONT}" font-size="12" letter-spacing="1.5" fill="${p.fg}">PARTNER MARK</text>`,
   };
 }

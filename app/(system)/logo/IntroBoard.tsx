@@ -140,8 +140,8 @@ export function IntroBoard() {
         })}
       </div>
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-        Every lockup in use. Shaded with a dashed edge: each file&apos;s clear space, ½x from the
-        ink, or one stamp height on Dark Matter Labs&apos; side. Place the file and keep other
+        Every lockup in use. Shaded with a dashed edge: each file&apos;s clear space, one x-height
+        from the ink on every side. Place the file and keep other
         content outside the shaded area.
       </figcaption>
     </figure>

@@ -1,8 +1,8 @@
 import { logoVariants, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
-import { HALF_X, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/lib/logo-lockups";
+import { CLEAR, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/lib/logo-lockups";
 
 // A lockup drawn with its logic exposed: the clear-space margin shaded, the
-// ink box dashed, a ½x unit in the margin, and the lockup's own measured gaps
+// ink box dashed, a 1x unit in the margin, and the lockup's own measured gaps
 // and alignments. Everything comes from lib/logo-lockups.ts, the module the
 // downloads are built from, so the figure cannot drift from the files.
 
@@ -33,8 +33,8 @@ export function LockupFigure({
 
   // The margin only: the frame with the ink box cut out (even-odd).
   const margin = `M ${f.l} ${f.t} H ${f.r} V ${f.b} H ${f.l} Z M ${ink.l} ${ink.t} V ${ink.b} H ${ink.r} V ${ink.t} Z`;
-  // Parts whose own clear space is larger than ½x (Dark Matter Labs' logo).
-  const ownRule = layout.parts.filter((p) => p.clear > HALF_X);
+  // Parts whose own clear space is larger than 1x (Dark Matter Labs' logo).
+  const ownRule = layout.parts.filter((p) => p.clear > CLEAR);
 
   return (
     <svg
@@ -84,9 +84,9 @@ export function LockupFigure({
             </g>
           ))}
           {/* The unit, shown once in the left margin. */}
-          <rect x={f.l} y={ink.t} width={HALF_X} height={HALF_X} fill="none" stroke={guide} strokeWidth={0.75} />
-          <text {...text} x={f.l + HALF_X / 2} y={ink.t + HALF_X / 2 + 3} textAnchor="middle">
-            ½x
+          <rect x={f.l} y={ink.t} width={CLEAR} height={CLEAR} fill="none" stroke={guide} strokeWidth={0.75} />
+          <text {...text} x={f.l + CLEAR / 2} y={ink.t + CLEAR / 2 + 3} textAnchor="middle">
+            1x
           </text>
           {layout.guides.map((gd, i) => (
             <GuideMark key={i} g={gd} color={guide} />

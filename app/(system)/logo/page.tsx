@@ -224,7 +224,7 @@ export default function LogoPage() {
         <div className="space-y-2">
           <h2 className={H2}>Clear space</h2>
           <p className={LEDE}>
-            The x is the unit. Clear space is half the x-height, ½x, measured from the ink on
+            The x is the unit. Clear space is one x-height, 1x, measured from the ink on
             every side. It is already inside every file, so place the file flush and the
             spacing is correct. Do not add your own padding on top.
           </p>
@@ -235,10 +235,10 @@ export default function LogoPage() {
         </div>
         <p className={NOTE}>
           Shaded: the clear space. Solid line: the file edge. Dashed line: the ink. The square
-          in the margin is ½x, {g.clear} units at a cap height of {g.cap}.
+          in the margin is 1x, {g.clear} units at a cap height of {g.cap}.
         </p>
         <p className={`${RULE} max-w-2xl`}>
-          [rule] ½x is the minimum. Give the mark more room when you can, never less. Inside a
+          [rule] 1x is the minimum. Give the mark more room when you can, never less. Inside a
           lockup, gaps are ½x or 1x. A partner keeps its own clear space where it is larger:
           Dark Matter Labs asks for one stamp height.
         </p>
@@ -303,8 +303,8 @@ export default function LogoPage() {
         <LockupSet ids={["endorsed", "with-dml"]} />
         <p className={`${RULE} max-w-2xl`}>
           [rule] DM&apos;s logo is DM&apos;s master artwork, drawn as paths. Never retype or
-          recolour it: black on light, white on dark. Its clear space is one stamp height, so
-          its side of the file is wider than ½x.
+          recolour it: black on light, white on dark. Its clear space is one stamp height, which
+          xCO&apos;s 1x already covers in both lockups.
         </p>
       </section>
 
