@@ -1,5 +1,6 @@
 import { logoVariants, logoGeometry as g, xPaths, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { CLEAR, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/lib/logo-lockups";
+import type { XStyle } from "@/lib/logo-lockups";
 
 // A lockup drawn with its logic exposed: the clear-space margin shaded, the
 // ink box dashed, a shadow of the x on every side, and the lockup's own measured gaps
@@ -24,7 +25,7 @@ export function LockupFigure({
   /** Draw clear space and guides. Off shows the lockup as it ships. */
   logic?: boolean;
   /** Which x to draw. "italic" and "serif" are proposals. */
-  xStyle?: "mono" | "serif" | "italic";
+  xStyle?: XStyle;
   className?: string;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;

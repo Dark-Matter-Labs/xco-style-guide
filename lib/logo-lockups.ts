@@ -184,7 +184,31 @@ interface Paint {
   xFg: string;
   dmFg: string;
   mode: LogoMode;
-  xStyle: "mono" | "serif" | "italic";
+  xStyle: XStyle;
+}
+
+/** Which x the logotype draws. All but "mono" are proposals. */
+export type XStyle = "mono" | "serif" | "italic" | "disc";
+
+// ── The disc x (proposal, 30 November 2026) ──────────────────────────
+// "OCO": the x's place is taken by a solid orange circle, the same size as the
+// C and O (the cap height across), with the x knocked out of it as negative
+// space. The disc sits one stroke (12) left of the C, round to round.
+const DISC_R = g.cap / 2;                               // 50
+const DISC_GAP = g.stroke;                              // 12
+const DISC_CX = g.cCx - g.radius - g.stroke / 2 - DISC_GAP - DISC_R;
+const DISC_CY = g.midY;
+/** The knocked-out x is the logotype's x scaled to sit well inside the disc. */
+const DISC_X_SCALE = 0.62;
+
+function discMarkup(fill: string): string {
+  const [x1, x2] = xPaths();
+  const xcx = g.xLeft + g.xWidth / 2;
+  const xcy = g.xBase - g.xHeight / 2;
+  const t = `translate(${r2(DISC_CX)} ${r2(DISC_CY)}) scale(${DISC_X_SCALE}) translate(${r2(-xcx)} ${r2(-xcy)})`;
+  const box = `x="${r2(DISC_CX - DISC_R)}" y="${r2(DISC_CY - DISC_R)}" width="${2 * DISC_R}" height="${2 * DISC_R}"`;
+  // One shared mask id: every copy has identical content in the same logo units.
+  return `<defs><mask id="xco-disc-x" maskUnits="userSpaceOnUse" ${box}><rect ${box} fill="#fff"/><g transform="${t}" fill="none" stroke="#000" stroke-width="${g.stroke}" stroke-linecap="butt"><path d="${x1}"/><path d="${x2}"/></g></mask></defs><circle cx="${r2(DISC_CX)}" cy="${r2(DISC_CY)}" r="${DISC_R}" fill="${fill}" mask="url(#xco-disc-x)"/>`;
 }
 
 // ── Parts ────────────────────────────────────────────────────────────
@@ -192,7 +216,9 @@ interface Paint {
 function logotype(p: Paint): Part {
   const [x1, x2] = xPaths();
   const x =
-    p.xStyle === "italic"
+    p.xStyle === "disc"
+      ? discMarkup(p.xFg)
+      : p.xStyle === "italic"
       ? `<path d="${serifXItalicPath}" fill="${p.xFg}"/>`
       : p.xStyle === "serif"
       ? `<path transform="translate(0 ${r2(-g.xLift)})" d="${serifXPath}" fill="${p.xFg}"/>`
@@ -204,7 +230,12 @@ function logotype(p: Paint): Part {
     name: "xCO",
     // The italic x reaches further left than the monoline x; clear space is from real ink.
     ink: {
-      l: p.xStyle === "italic" ? Math.min(inkBounds.left, serifXItalicBounds.l) : inkBounds.left,
+      l:
+        p.xStyle === "disc"
+          ? DISC_CX - DISC_R
+          : p.xStyle === "italic"
+            ? Math.min(inkBounds.left, serifXItalicBounds.l)
+            : inkBounds.left,
       t: inkBounds.top,
       r: inkBounds.right,
       b: inkBounds.bottom,
@@ -415,7 +446,7 @@ const LABELS: Record<Lockup, string> = {
 export function lockupLayout(
   lockup: Lockup,
   variant: LogoVariant = "light",
-  opts: { color?: string; xStyle?: "mono" | "serif" | "italic" } = {},
+  opts: { color?: string; xStyle?: XStyle } = {},
 ): LockupLayout {
   const v = logoVariants.find((x) => x.id === variant) ?? logoVariants[0];
   const p: Paint = {

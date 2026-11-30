@@ -1,184 +1,146 @@
 import { logoVariants, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { lockupLayout, lockupMarkup, type Lockup } from "@/lib/logo-lockups";
 
-// The logo page opens on the lockups in use: a landscape slide, a portrait
-// A4 and a phone screen. Each lockup is placed by its file frame, so its
-// clear space (one x) is kept but not drawn. Each file sits flush in its
-// corner, so the page edge is exactly one x from the logo. Every
+// The logo page opens on the logo in use: a slide, an A4 letterhead, a phone,
+// an A4 folder and an A5 card, all drawn at one scale in millimetres, so their
+// sizes are true to each other. Each logo is placed by its file frame, flush
+// in the top-right corner, so the edge is exactly one x from the logo. Every
 // lockup comes from lib/logo-lockups.ts, the module the downloads use.
-
-interface Placement {
-  lockup: Lockup;
-  /** Left edge of the lockup's file frame (clear space included). */
-  x: number;
-  /** Top edge, or bottom edge when `fromBottom`. */
-  y: number;
-  /** Width of the file frame. Height follows the lockup's ratio. */
-  w: number;
-  fromBottom?: boolean;
-  centre?: boolean;
-}
 
 interface Format {
   id: string;
   name: string;
   size: string;
+  /** Width and height in millimetres. */
   w: number;
   h: number;
   variant: LogoVariant;
   /** Which row of the board the format sits in. */
   row: 1 | 2;
-  place: Placement[];
+  lockup: Lockup;
+  /** Width of the logo's file frame (clear space included), in millimetres. */
+  logoW: number;
 }
 
 const FORMATS: Format[] = [
   {
+    // PowerPoint and Keynote's default 16:9 page, 13.33 × 7.5 in.
     id: "slide",
     name: "Slide",
-    size: "16:9, landscape",
-    w: 1600,
-    h: 900,
+    size: "16:9, 338.7 × 190.5 mm",
+    w: 338.7,
+    h: 190.5,
     variant: "dark",
     row: 1,
-    place: [
-      { lockup: "horizontal", x: 1600 - 620, y: 0, w: 620 },
-    ],
+    lockup: "horizontal",
+    logoW: 130,
   },
   {
     id: "a4",
     name: "A4 letterhead",
-    size: "210 × 297 mm, portrait",
-    w: 1190,
-    h: 1684,
+    size: "210 × 297 mm",
+    w: 210,
+    h: 297,
     variant: "light",
     row: 1,
-    place: [
-      // A letterhead carries the logotype alone, top right. Never the endorsed
-      // lockup, never a project mark.
-      { lockup: "mark", x: 1190 - 330, y: 0, w: 330 },
-    ],
+    // A letterhead carries the logotype alone. Never the endorsed lockup or a project mark.
+    lockup: "mark",
+    logoW: 58,
   },
   {
+    // A phone with a 390 × 844 pt screen, at its physical size.
     id: "mobile",
     name: "Mobile",
-    size: "390 × 844 pt",
-    w: 780,
-    h: 1688,
+    size: "390 × 844 pt, 71.5 × 147.5 mm",
+    w: 71.5,
+    h: 147.5,
     variant: "dark",
     row: 1,
-    place: [
-      // The logo sits top right in every format. A phone shows the logotype only.
-      { lockup: "mark", x: 780 - 230, y: 0, w: 230 },
-    ],
+    lockup: "mark",
+    logoW: 24,
   },
   {
-    id: "envelope",
-    name: "C4 envelope",
-    size: "324 × 229 mm, for A4",
-    w: 1620,
-    h: 1145,
+    // A folder that holds A4 sheets.
+    id: "folder",
+    name: "A4 folder",
+    size: "230 × 315 mm",
+    w: 230,
+    h: 315,
     variant: "light",
     row: 2,
-    place: [
-      // An envelope carries the small logotype only.
-      { lockup: "mark", x: 1620 - 300, y: 0, w: 300 },
-    ],
+    lockup: "mark",
+    logoW: 64,
   },
   {
     id: "card",
     name: "A5 card",
-    size: "148 × 210 mm, portrait",
-    w: 1184,
-    h: 1680,
+    size: "148 × 210 mm",
+    w: 148,
+    h: 210,
     variant: "dark",
     row: 2,
-    place: [
-      // A card carries the extended logo.
-      { lockup: "horizontal", x: 1184 - 640, y: 0, w: 640 },
-    ],
+    // A card carries the extended logo.
+    lockup: "horizontal",
+    logoW: 86,
   },
 ];
 
-/** The widest row's sum of aspect ratios. */
-const ROW_TOTAL = Math.max(
-  ...[1, 2].map((r) => FORMATS.filter((f) => f.row === r).reduce((t, f) => t + f.w / f.h, 0)),
+/** The gap between formats, in millimetres at the board's scale. */
+const GAP = 14;
+/** The widest row in millimetres, gaps included: it fills the content width. */
+const ROW_MM = Math.max(
+  ...[1, 2].map((r) => {
+    const inRow = FORMATS.filter((f) => f.row === r);
+    return inRow.reduce((t, f) => t + f.w, 0) + GAP * (inRow.length - 1);
+  }),
 );
+const pct = (mm: number) => `${(mm / ROW_MM) * 100}%`;
 
-function Placed({ p, f }: { p: Placement; f: Format }) {
-  const layout = lockupLayout(p.lockup, f.variant);
+function Placed({ f }: { f: Format }) {
+  const layout = lockupLayout(f.lockup, f.variant);
   const fr = layout.frame;
   const fw = fr.r - fr.l;
   const fh = fr.b - fr.t;
-  const h = (p.w * fh) / fw;
-  const x = p.centre ? (f.w - p.w) / 2 : p.x;
-  const y = p.centre ? p.y - h / 2 : p.fromBottom ? p.y - h : p.y;
+  const h = (f.logoW * fh) / fw;
   return (
-    <g>
-      <svg x={x} y={y} width={p.w} height={h} viewBox={`${fr.l} ${fr.t} ${fw} ${fh}`} overflow="visible">
-        <g dangerouslySetInnerHTML={{ __html: lockupMarkup(layout) }} />
-      </svg>
-    </g>
+    <svg x={f.w - f.logoW} y={0} width={f.logoW} height={h} viewBox={`${fr.l} ${fr.t} ${fw} ${fh}`} overflow="visible">
+      <g dangerouslySetInnerHTML={{ __html: lockupMarkup(layout) }} />
+    </svg>
   );
 }
 
 export function IntroBoard() {
   return (
-    <figure className="space-y-4">
-      {/* Rows, no panel, tops aligned. In each row a column's share is its format's aspect
-          ratio, so the frames in a row come out the same height and fill the width. */}
-      {([1, 2] as const).map((row) => {
-        const inRow = FORMATS.filter((f) => f.row === row);
-        return (
-      <div
-        key={row}
-        style={{
-          display: "grid",
-          alignItems: "start",
-          gap: "3%",
-          // An empty last column tops each row up to the widest row's total, so every
-          // row comes out the same height.
-          gridTemplateColumns: [
-            ...inRow.map((f) => `${(f.w / f.h).toFixed(4)}fr`),
-            `${(ROW_TOTAL - inRow.reduce((t, f) => t + f.w / f.h, 0)).toFixed(4)}fr`,
-          ].join(" "),
-        }}
-      >
-        {inRow.map((f) => {
-          const v = logoVariants.find((x) => x.id === f.variant)!;
-          const names = f.place.map((p) => lockupLayout(p.lockup).label);
-          return (
-            <div key={f.id} className="space-y-2 min-w-0">
-              <svg
-                viewBox={`0 0 ${f.w} ${f.h}`}
-                style={{ width: "100%", height: "auto", display: "block" }}
-                role="img"
-                aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${names.join("; ")}`}
-              >
-                <rect width={f.w} height={f.h} fill={v.bg} />
-                <rect
-                  width={f.w}
-                  height={f.h}
-                  fill="none"
-                  stroke="var(--border-default)"
-                  strokeWidth={f.w / 400}
-                />
-                {f.place.map((p) => (
-                  <Placed key={p.lockup} p={p} f={f} />
-                ))}
-              </svg>
-              <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
-                {f.name} · {f.size}
-              </p>
-            </div>
-          );
-        })}
-      </div>
-        );
-      })}
+    <figure className="space-y-6">
+      {([1, 2] as const).map((row) => (
+        <div key={row} className="flex items-start" style={{ gap: pct(GAP) }}>
+          {FORMATS.filter((f) => f.row === row).map((f) => {
+            const v = logoVariants.find((x) => x.id === f.variant)!;
+            return (
+              <div key={f.id} className="space-y-2 min-w-0" style={{ width: pct(f.w), flex: "none" }}>
+                <svg
+                  viewBox={`0 0 ${f.w} ${f.h}`}
+                  style={{ width: "100%", height: "auto", display: "block" }}
+                  role="img"
+                  aria-label={`${f.name}, ${f.size}, ${v.label.toLowerCase()} mode: ${lockupLayout(f.lockup).label}, top right`}
+                >
+                  <rect width={f.w} height={f.h} fill={v.bg} />
+                  <rect width={f.w} height={f.h} fill="none" stroke="var(--border-default)" strokeWidth={0.4} />
+                  <Placed f={f} />
+                </svg>
+                <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted" style={{ fontFamily: LOCKUP_FONT }}>
+                  {f.name} · {f.size}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      ))}
       <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-        The logo in use: top right in every format. Each file is placed flush in the corner,
-        so the logo sits exactly one x from the edges: the x&apos;s width from the side, its
-        height from the top. Nothing else comes closer.
+        The logo in use, every format at one scale so their sizes are true to each other.
+        The logo sits top right, its file flush in the corner, so it is exactly one x from the
+        edges: the x&apos;s width from the side, its height from the top. Nothing else comes
+        closer.
       </figcaption>
     </figure>
   );

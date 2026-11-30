@@ -1,5 +1,6 @@
 import { inkBounds, type LogoVariant } from "@/lib/logo";
 import { lockupLayout, lockupMarkup, type Lockup } from "@/lib/logo-lockups";
+import type { XStyle } from "@/lib/logo-lockups";
 
 interface LogoProps {
   variant?: LogoVariant;
@@ -21,7 +22,7 @@ interface LogoProps {
    */
   color?: string;
   /** PROPOSAL: "serif" draws the x from Untitled Serif. See lib/serif-x.ts. */
-  xStyle?: "mono" | "serif" | "italic";
+  xStyle?: XStyle;
   /** Accessible name. Shorten it where the full name is already spelled out beside the mark. */
   label?: string;
   className?: string;

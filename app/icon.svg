@@ -4,5 +4,5 @@
     @media (prefers-color-scheme: dark) { svg { --bg: #101F24; --fg: #F6F1E5; } }
   </style>
   <rect width="120" height="120" fill="var(--bg)"/>
-  <g transform="translate(-6.854 15.056) scale(0.562)"><path d="M 30 49 L 86 111" fill="none" stroke="#F47743" stroke-width="12" stroke-linecap="butt"/><path d="M 86 49 L 30 111" fill="none" stroke="#F47743" stroke-width="12" stroke-linecap="butt"/><path d="M 186.28 46.29 A 44 44 0 1 0 186.28 113.71" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linecap="butt"/></g>
+  <g transform="translate(-7.82 12.48) scale(0.594)"><path d="M 30 49 L 86 111" fill="none" stroke="#F47743" stroke-width="12" stroke-linecap="butt"/><path d="M 86 49 L 30 111" fill="none" stroke="#F47743" stroke-width="12" stroke-linecap="butt"/><path d="M 176.63 46.29 A 44 44 0 1 0 176.63 113.71" fill="none" stroke="var(--fg)" stroke-width="12" stroke-linecap="butt"/></g>
 </svg>

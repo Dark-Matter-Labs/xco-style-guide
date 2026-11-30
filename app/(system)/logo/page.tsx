@@ -29,13 +29,13 @@ const FRAME_PER_INK =
   (MARK_LAYOUT.frame.b - MARK_LAYOUT.frame.t) / (MARK_LAYOUT.ink.b - MARK_LAYOUT.ink.t);
 
 /** A lockup's file width in logo units, for drawing several at one scale. */
-function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic") {
+function frameWidth(lockup: Lockup, xStyle: "mono" | "serif" | "italic" | "disc") {
   const f = lockupLayout(lockup, "light", { xStyle }).frame;
   return f.r - f.l;
 }
 const WIDEST_PROPOSAL = Math.max(
   ...(["mark", "horizontal", "dml-partner"] as const).flatMap((l) =>
-    (["mono", "serif", "italic"] as const).map((s) => frameWidth(l, s)),
+    (["mono", "serif", "italic", "disc"] as const).map((s) => frameWidth(l, s)),
   ),
 );
 
@@ -130,20 +130,22 @@ export default function LogoPage() {
             same lockups in the same order, each on its own canvas: the canvas is the file,
             so every one keeps its full clear space and the rows line up across. */}
         {/* Laid out row by row, so each row starts level across the three columns. */}
-        <div className="grid grid-cols-3 gap-x-6 gap-y-4 items-start">
-          {(["mono", "serif", "italic"] as const).map((s) => (
+        <div className="grid grid-cols-4 gap-x-6 gap-y-4 items-start">
+          {(["mono", "serif", "italic", "disc"] as const).map((s) => (
             <p key={`label-${s}`} className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted min-w-0">
               {s === "mono"
                 ? "Current — sans, constructed monoline x"
                 : s === "serif"
                   ? "Earlier proposal — Untitled Serif x"
-                  : "Proposed — Untitled Serif Italic x"}
+                  : s === "italic"
+                    ? "Proposed — Untitled Serif Italic x"
+                    : "Proposed — OCO: x knocked out of a disc"}
             </p>
           ))}
           {/* Every canvas is drawn at one scale, so the xCO is the same size in each:
               a canvas's width is its file's width over the widest file's. */}
           {(["mark", "horizontal", "dml-partner"] as const).flatMap((lockup) =>
-            (["mono", "serif", "italic"] as const).map((s) => (
+            (["mono", "serif", "italic", "disc"] as const).map((s) => (
               <div
                 key={`${lockup}-${s}`}
                 className="min-w-0"
@@ -202,11 +204,12 @@ export default function LogoPage() {
 
         <div className="max-w-2xl">
           <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
-            [rule] The two gaps are equal in optical space, not in metric distance. The
-            C&apos;s aperture faces the O and pours white into that gap, so C→O is negative:
-            the boxes overlap before the pair holds as much space as x→C. Measured, not
-            eyeballed — <code className="font-code">npm run logo:spacing</code> fails if the
-            pairs drift more than 10% apart.
+            [proposal] The two gaps are equal in measured ink distance: x→C and C→O are both
+            7.9 at a cap height of 100. Optically they differ: the C&apos;s aperture faces the
+            O and pours white into that gap, so C→O holds about half as much white again as
+            x→C. <code className="font-code">npm run logo:spacing</code> measures the optical
+            balance and now reports the pairs 44–55% apart; the earlier balanced setting was
+            a 17.5 ink gap.
           </p>
         </div>
       </section>
