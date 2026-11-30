@@ -234,8 +234,9 @@ export default function LogoPage() {
           <LockupFigure lockup="mark" />
         </div>
         <p className={NOTE}>
-          Shaded: the clear space. Solid line: the file edge. Dashed line: the ink. The square
-          in the margin is 1x, {g.clear} units at a cap height of {g.cap}.
+          Shaded: the clear space. Solid line: the file edge. Dashed line: the ink. The grey
+          shadow on each side is the logotype&apos;s own x: it fills the clear space exactly, 1x,
+          {g.clear} units at a cap height of {g.cap}.
         </p>
         <p className={`${RULE} max-w-2xl`}>
           [rule] 1x is the minimum. Give the mark more room when you can, never less. Inside a

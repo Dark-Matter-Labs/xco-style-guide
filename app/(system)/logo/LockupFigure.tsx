@@ -1,12 +1,17 @@
-import { logoVariants, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
+import { logoVariants, logoGeometry as g, xPaths, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { CLEAR, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/lib/logo-lockups";
 
 // A lockup drawn with its logic exposed: the clear-space margin shaded, the
-// ink box dashed, a 1x unit in the margin, and the lockup's own measured gaps
+// ink box dashed, a shadow of the x on every side, and the lockup's own measured gaps
 // and alignments. Everything comes from lib/logo-lockups.ts, the module the
 // downloads are built from, so the figure cannot drift from the files.
 
-const MARGIN = 40; // room around the frame for guide labels
+const MARGIN = 40;
+
+// The x's ink, butt caps included, and the scale that makes it exactly 1x tall.
+const X_CAP_DY = (g.stroke / 2) * (g.xWidth / Math.hypot(g.xWidth, g.xHeight));
+const X_MID = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 };
+const X_SHADOW_SCALE = CLEAR / (g.xHeight + 2 * X_CAP_DY); // room around the frame for guide labels
 
 export function LockupFigure({
   lockup,
@@ -83,9 +88,21 @@ export function LockupFigure({
               </text>
             </g>
           ))}
-          {/* The unit, shown once in the left margin. */}
-          <rect x={f.l} y={ink.t} width={CLEAR} height={CLEAR} fill="none" stroke={guide} strokeWidth={0.75} />
-          <text {...text} x={f.l + CLEAR / 2} y={ink.t + CLEAR / 2 + 3} textAnchor="middle">
+          {/* The unit made visible: a shadow of the logotype's own x on every side,
+              exactly as tall as the clear space, so the rule reads as "one x". */}
+          {[
+            { cx: f.l + CLEAR / 2, cy: (ink.t + ink.b) / 2 },
+            { cx: f.r - CLEAR / 2, cy: (ink.t + ink.b) / 2 },
+            { cx: (ink.l + ink.r) / 2, cy: f.t + CLEAR / 2 },
+            { cx: (ink.l + ink.r) / 2, cy: f.b - CLEAR / 2 },
+          ].map((c, i) => (
+            <g key={i} transform={`translate(${c.cx} ${c.cy}) scale(${X_SHADOW_SCALE}) translate(${-X_MID.x} ${-X_MID.y})`} opacity={0.22}>
+              {xPaths().map((d) => (
+                <path key={d} d={d} fill="none" stroke={v.fg} strokeWidth={g.stroke} strokeLinecap="butt" />
+              ))}
+            </g>
+          ))}
+          <text {...text} x={f.l + CLEAR / 2} y={(ink.t + ink.b) / 2 - CLEAR / 2 - 4} textAnchor="middle">
             1x
           </text>
           {layout.guides.map((gd, i) => (
