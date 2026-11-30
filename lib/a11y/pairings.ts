@@ -22,7 +22,7 @@ export interface Pairing {
 }
 
 /** Surfaces text is set on. Structural paper is for rules and borders, never text. */
-export const TEXT_SURFACES = ["--xco-paper", "--xco-paper-raised", "--xco-paper-quiet"] as const;
+export const TEXT_SURFACES = ["--page-bg", "--xco-paper", "--xco-paper-raised", "--xco-paper-quiet"] as const;
 
 /** Text colours allowed on any text surface, in either mode. */
 export const TEXT_COLOURS = [

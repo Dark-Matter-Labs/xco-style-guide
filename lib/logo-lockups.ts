@@ -140,7 +140,7 @@ export const lockups: {
     id: "with-project-endorsed",
     label: "Project xCO, an initiative of Dark Matter Labs",
     family: "project",
-    note: "All three: the partner row, then DM’s endorsement below, flush left with the partner.",
+    note: "All three: the partner row, then the endorsement row (“An initiative of”, DM’s logo) under it, flush left with the partner.",
     download: false,
     suffix: "-x-medulla-dml",
   },
@@ -472,7 +472,8 @@ export function lockupLayout(
         { kind: "lineY", y: g.baseline, from: project.ink.l - 8, to: ink.right + 8, label: "baseline" },
       );
       if (lockup === "with-project-endorsed") {
-        parts.push(...endorsement(p, DESC_BASELINE, project.ink.l));
+        // The same endorsement row as the endorsed lockup, under the whole row, flush left with the partner.
+        parts.push(...endorsementRow(p, project.ink.l, g.baseline + HALF_X + ROW_STAMP));
       }
       break;
     }

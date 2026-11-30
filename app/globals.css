@@ -197,6 +197,11 @@
   --xco-route-a: #335D76;
   --xco-route-b: #A13E25;
 
+  /* The page itself. White in light mode since 30 November 2026 (CH-18,
+     proposed); paper, the warm chalk, stays the ground of logo canvases,
+     cards and figures. */
+  --page-bg:              #FFFFFF;
+
   /* xCO surface — warm paper system */
   --xco-paper:            #F6F1E5;  /* MATTER 50 — chalk */
   --xco-paper-raised:     #FCFAF5;
@@ -318,6 +323,7 @@
 [data-theme="dark"],
 [data-mode="dark"] {
   /* Surface */
+  --page-bg:              #101F2D;  /* the page follows dark paper */
   --xco-paper:            #101F2D;  /* FIELD 950 — 8.1 dark editorial */
   --xco-paper-raised:     #152939;  /* FIELD 900 */
   --xco-paper-quiet:      #101F24;  /* MATTER 950 */
@@ -399,13 +405,8 @@
   th { font-weight: inherit; }
   body {
     @apply text-xco-ink font-body text-[24px] leading-[26px];
-    /* Atmospheric wash. Both tints sit at 5% — the dusk budget documented on
-       the colour page applies to washes as much as to marks. */
-    background:
-      radial-gradient(circle at 6% 3%,  rgba(244, 119, 67, 0.05), transparent 26rem),
-      radial-gradient(circle at 95% 16%, rgba(51, 93, 118, 0.05), transparent 32rem),
-      var(--xco-paper);
-    background-attachment: fixed, fixed, scroll;
+    /* A plain page: white in light mode, dark paper in dark mode. */
+    background: var(--page-bg);
   }
   html {
     scroll-behavior: smooth;
@@ -630,7 +631,7 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    background: color-mix(in srgb, var(--xco-paper) 88%, transparent);
+    background: color-mix(in srgb, var(--page-bg) 88%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--rule);
