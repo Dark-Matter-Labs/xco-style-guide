@@ -8,7 +8,7 @@ import { AsciiSpecimens } from "./AsciiSpecimens";
 // (app/(generators)/event-series/render/ascii.ts). The rules below are read off
 // those two implementations.
 
-const LABEL = "font-mono font-medium text-[0.9375rem] leading-[1.6] text-xco-ink";
+const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 const BODY = "font-body text-[24px] text-xco-ink leading-[26px]";
 
 const RULES = [
@@ -69,7 +69,7 @@ export default function AsciiPage() {
         <ul className="space-y-3 max-w-2xl">
           {RULES.map((rule, i) => (
             <li key={i} className="flex items-baseline gap-4">
-              <span className="font-mono font-medium text-[0.9375rem] leading-[1.6] text-xco-dusk-ink shrink-0">
+              <span className="font-mono text-[0.9375rem] leading-[1.6] text-xco-dusk-ink shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className={BODY}>{rule}</span>

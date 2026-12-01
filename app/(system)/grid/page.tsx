@@ -120,7 +120,7 @@ export default function GridPage() {
           {[
             { label: "Social card", w: 1200, h: 630, note: "1200 × 630 — near φ²" },
             { label: "Square",      w: 1200, h: 1200, note: "1200 × 1200 — 1:1" },
-            { label: "Paper Cover", w: 794,  h: 1123, note: "A4 — √2 ratio" },
+            { label: "A4 page",     w: 794,  h: 1123, note: "A4 — √2 ratio" },
           ].map(({ label, w, h, note }) => {
             const ratio = w / h;
             const pct = Math.min(ratio / 2, 1) * 100;

@@ -2,8 +2,6 @@
 // read it, so neither can drop or reorder one on its own.
 
 export const instruments = [
-  { href: "/three-regimes",   label: "Three Regimes" },
-  { href: "/paper-cover",     label: "Paper Cover" },
   { href: "/event-series",    label: "Event Series" },
   { href: "/growth",          label: "Growth" },
   { href: "/chaos",           label: "Chaos" },

@@ -188,71 +188,8 @@ for (const [w, h] of [[1200, 630], [1080, 1080], [794, 1123], [1200, 1200], [108
   const Probe = () => (useMinute() === null ? "none" : "some");
   eq(renderToStaticMarkup(h(Probe)), "none", "no minute on the server, so static pages hydrate cleanly");
 
-  // ── Task 3: social card and paper cover ─────────────────────────────
+  // The event cards and notes carry the print in their spec.
   const prop = { minute: M, words: "Optionality is a public good" };
-  const groundAt = (html: string, w: number, hgt: number) => {
-    const g = new RegExp(`<rect width="${w}" height="${hgt}" fill="[^"]*"(?:/>|></rect>)`).exec(html);
-    assert.ok(g, `ground rect ${w}×${hgt} found`);
-    return g!.index + g![0].length;
-  };
-  const lastText = (html: string) => html.slice(html.lastIndexOf("<text"));
-  function checkArtwork(what: string, html: string, w: number, hgt: number, margin: number, ink: string, gradient: boolean) {
-    eq(html.indexOf('<g opacity="0.06"'), groundAt(html, w, hgt), `${what}: the print sits right after the ground`);
-    const slug = lastText(html);
-    assert.ok(slug.includes("time print ·") && html.endsWith("</text></svg>"), `${what}: the slug is the last thing drawn`);
-    assert.ok(slugX(slug) > w - margin && slugX(slug) < w, `${what}: the slug sits in the right margin (${slugX(slug).toFixed(1)})`);
-    assert.ok(slug.includes(`fill="${ink}"`), `${what}: the slug takes the artwork's text colour`);
-    // The filled paths inside the group: squares, plus the knock-outs on a single-colour ground.
-    const open = html.indexOf(">", html.indexOf('<g opacity="0.06"')) + 1;
-    const layer = html.slice(open, html.indexOf("</g>", open));
-    eq((layer.match(/<path fill=/g) || []).length, gradient ? 1 : 2, `${what}: knock-outs ${gradient ? "skipped on a gradient" : "filled with the ground"}`);
-    return slugX(slug);
-  }
-  const absent = (what: string, html: string) =>
-    assert.ok(!html.includes('opacity="0.06"') && !html.includes("time print ·"), `${what}: no print when it is off`);
-
-  const { PaperCoverDiagram } = await import("@/app/(generators)/paper-cover/PaperCoverDiagram");
-  for (const visual of ["none", "abstract", "mark", "option-field", "territory"] as const) {
-    const props = { paperNumber: "Paper 01", title: "Optionality", subtitle: "A field guide", authors: "Gurden", date: "May 2026", visual };
-    checkArtwork(`paper cover ${visual}`, renderToStaticMarkup(h(PaperCoverDiagram, { ...props, timePrint: prop })), 794, 1123, 56, INK, false);
-    absent(`paper cover ${visual}`, renderToStaticMarkup(h(PaperCoverDiagram, props)));
-  }
-
-  // ── Task 4: three regimes and option field ──────────────────────────
-  const slugFont = (html: string) => Number(/font-size="([\d.]+)"/.exec(lastText(html))![1]);
-  const { ThreeRegimesDiagram } = await import("@/app/(generators)/three-regimes/ThreeRegimesDiagram");
-  const trProps = {
-    labels: { frontier: "Frontier", fortress: "Fortress", field: "Field", fieldSublabel: "the commons" },
-    relationshipStatement: "Field is the precondition for everything else", caption: "Three regimes", showAnnotations: true,
-  };
-  const MARGIN: Record<string, [number, number]> = { classic: [80, 100], orbital: [80, 100], nested: [50, 50], columns: [40, 40] };
-  for (const format of ["hero", "square"] as const) {
-    const hgt = format === "hero" ? 630 : 1200;
-    for (const variant of ["classic", "nested", "columns", "orbital"] as const) {
-      for (const colorScheme of ["standard", "blueprint"] as const) {
-        const margin = MARGIN[variant][format === "hero" ? 0 : 1];
-        const what = `three regimes ${format} ${variant} ${colorScheme}`;
-        const html = renderToStaticMarkup(h(ThreeRegimesDiagram, { ...trProps, format, structuralVariant: variant, colorScheme, timePrint: prop }));
-        checkArtwork(what, html, 1200, hgt, margin, INK, false);
-        assert.ok(slugFont(html) <= margin / 3, `${what}: the slug is at most a third of its margin`);
-      }
-    }
-  }
-  absent("three regimes mark", renderToStaticMarkup(h(ThreeRegimesDiagram, { ...trProps, format: "mark", timePrint: prop })));
-  absent("three regimes off", renderToStaticMarkup(h(ThreeRegimesDiagram, { ...trProps, format: "hero" })));
-
-  const { OptionFieldDiagram } = await import("@/app/(generators)/three-regimes/OptionFieldDiagram");
-  const ofProps = { fieldStr: 0.6, frontierStr: 0.5, fortressStr: 0.4, volatility: 0.5, resolution: 50 };
-  for (const format of ["hero", "square"] as const) {
-    for (const colorMode of ["ink", "spectrum", "inverted", "blueprint", "warmth"] as const) {
-      const what = `option field ${format} ${colorMode}`;
-      const html = renderToStaticMarkup(h(OptionFieldDiagram, { ...ofProps, format, colorMode, timePrint: prop }));
-      checkArtwork(what, html, 1200, format === "hero" ? 630 : 1200, 64, colorMode === "inverted" || colorMode === "blueprint" ? PAPER : INK, false);
-      assert.ok(lastText(html).includes("identity note"), `${what}: no words of its own, so the identity note`);
-      absent(`${what} off`, renderToStaticMarkup(h(OptionFieldDiagram, { ...ofProps, format, colorMode })));
-    }
-  }
-  absent("option field mark", renderToStaticMarkup(h(OptionFieldDiagram, { ...ofProps, format: "mark", colorMode: "ink", timePrint: prop })));
 
   // ── Task 5: event series (canvas) ───────────────────────────────────
   {
@@ -331,24 +268,6 @@ for (const [w, h] of [[1200, 630], [1080, 1080], [794, 1123], [1200, 1200], [108
     const logo = readFileSync("app/(system)/logo/page.tsx", "utf8");
     assert.ok(logo.includes('id="watermark"'), "the logo page's Watermark section has its anchor");
     assert.ok(/c\.id === "CH-11"\)!\} compact/.test(logo), "CH-11 shows compact on the logo page");
-  }
-
-  // The generator owns the minute; a diagram never reads the clock itself (Review Focus 1).
-  for (const f of [
-    "app/(generators)/paper-cover/PaperCoverDiagram.tsx",
-    "app/(generators)/three-regimes/ThreeRegimesDiagram.tsx",
-    "app/(generators)/three-regimes/OptionFieldDiagram.tsx", "app/(generators)/three-regimes/StructureView.tsx",
-    "app/(generators)/three-regimes/FieldView.tsx", "app/(generators)/three-regimes/TerritoryView.tsx",
-  ])
-    assert.ok(!readFileSync(f, "utf8").includes("useMinute"), `${f} takes its minute from the generator`);
-
-  // One Three Regimes instrument: one minute for every view, and none on the Territory view.
-  {
-    const shell = readFileSync("app/(generators)/three-regimes/ThreeRegimesGenerator.tsx", "utf8");
-    eq((shell.match(/useMinute\(\)/g) || []).length, 1, "the Three Regimes instrument reads the minute once, for every view");
-    assert.ok(/words !== null \? \{ minute, words \}/.test(shell), "a view without words gets no time print");
-    const territory = readFileSync("app/(generators)/three-regimes/TerritoryView.tsx", "utf8");
-    assert.ok(territory.includes("words: null") && !territory.includes("timePrint={"), "the Territory view carries no time print");
   }
 
   console.log("time-print: all checks passed");
