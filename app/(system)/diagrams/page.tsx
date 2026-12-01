@@ -1,4 +1,5 @@
 import { WIP } from "@/components/WIP";
+import { UseWhen } from "@/components/doc";
 import { diagram } from "@/lib/design-tokens";
 import { DiagramsDemo } from "./DiagramsDemo";
 
@@ -78,6 +79,12 @@ export default function DiagramsPage() {
           <li>— One scale marker: faint rule, left-margin label</li>
         </ul>
       </section>
+
+      <UseWhen
+        useFor={["Relationships between things", "Quantities and proportions", "Processes, causes and decisions", "Anything a reader should be able to check"]}
+        notFor={["Atmosphere or mood: use a generated field", "Showing what a real place looks like: use a photograph", "Decoration"]}
+        instruments="None: the primitives below are the kit. Event Series embeds the Three Regimes mark, the option field and the territory."
+      />
 
       <DiagramsDemo />
 

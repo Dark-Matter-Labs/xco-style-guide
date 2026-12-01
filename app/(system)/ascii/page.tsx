@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WIP } from "@/components/WIP";
+import { UseWhen } from "@/components/doc";
 import { RAMP } from "@/app/(generators)/event-series/render/ascii";
 import { AsciiSpecimens } from "./AsciiSpecimens";
 
@@ -43,6 +44,12 @@ export default function AsciiPage() {
           generated: it is not a picture of anything.
         </p>
       </section>
+
+      <UseWhen
+        useFor={["A state from the optionality narrative: collapse, storm, eye, arrival", "Listening: a line, ripples, ridges", "Ground behind a card or a page that scrolls"]}
+        notFor={["Information: draw a diagram", "Words, the wordmark or headings set as ASCII art", "Texture with no meaning behind it"]}
+        instruments={[{ href: "/event-series", label: "Event Series — all six fields, moving and exported" }]}
+      />
 
       <section>
         <h2 className={`${LABEL} tracking-widest uppercase mb-4`}>Ramp</h2>

@@ -14,7 +14,7 @@ const nextConfig = {
       { source: "/image-treatment", destination: "/photo", permanent: true },
       { source: "/social-card", destination: "/event-series?template=note-typographic", permanent: true },
       // Retired 1 Dec 2026: no one used them. The regimes mark, option field and territory live on as Event Series embeds.
-      ...["/three-regimes", "/option-field", "/territory", "/paper-cover"].map((source) => ({ source, destination: "/#instruments", permanent: false })),
+      ...["/three-regimes", "/option-field", "/territory", "/paper-cover"].map((source) => ({ source, destination: "/#system", permanent: false })),
     ];
   },
 };
