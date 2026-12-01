@@ -1,5 +1,6 @@
 import { colors, surfaceTokens, semanticMeanings } from "@/lib/design-tokens";
 import { WIP } from "@/components/WIP";
+import { Mark } from "@/components/xco";
 import { contrastRatio, formatRatio } from "@/lib/a11y/contrast";
 import { colorIn } from "@/lib/a11y/css-tokens";
 import { onSwatch, swatchLabel } from "./swatch";
@@ -11,6 +12,15 @@ function hexToRgb(hex: string) {
   const b = parseInt(hex.slice(5, 7), 16);
   return `rgb(${r}, ${g}, ${b})`;
 }
+
+// The four domains, each with its shape. Colour reinforces; shape carries.
+// Moved here from the home page on 1 Dec 2026.
+const DOMAINS = [
+  { id: "bio" as const,     shape: "circle",   role: "Biophysical. Thresholds, cascades, irreversible loss." },
+  { id: "inst" as const,    shape: "square",   role: "Institutional. Mandate, authority, commitment, method." },
+  { id: "tech" as const,    shape: "triangle", role: "Technological. Operation, inference, divergence." },
+  { id: "culture" as const, shape: "diamond",  role: "Cultural. Subject, witness, refusal, affect." },
+];
 
 // Dark mode, read from the shipped CSS rather than restated.
 const INVERSE_PAPER = colorIn("dark", "--xco-paper");
@@ -226,6 +236,37 @@ export default function ColourPage() {
       <Highlights />
 
       <Routes />
+
+      <section id="domains" className="scroll-mt-28">
+        <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase mb-4">
+          Domain Colour
+        </h2>
+        <p className="font-body text-[24px] text-xco-ink leading-[26px] mb-8 max-w-2xl">
+          Four jurisdictions, and a shape apiece. The pale tint is a ground that ink sits on; the
+          saturated value is a stroke, border or fill; and the <code className="font-code text-[0.9375rem]">-ink</code> token
+          is the only form allowed to be text.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          {DOMAINS.map((d) => (
+            <div key={d.id}>
+              <div className="h-24" style={{ background: `var(--domain-${d.id})`, borderBottom: "1px solid var(--rule)" }} />
+              <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink flex items-center gap-2 mt-3">
+                <Mark domain={d.id} size="sm" />
+                {d.id} · {d.shape}
+              </p>
+              <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink-muted mt-1">{d.role}</p>
+            </div>
+          ))}
+        </div>
+        <p
+          className="font-body text-[24px] text-xco-ink leading-[26px] mt-10 max-w-2xl px-6 py-5"
+          style={{ borderLeft: "4px solid var(--domain-inst)", background: "color-mix(in srgb, var(--domain-inst) 9%, transparent)" }}
+        >
+          Colour cannot carry domain alone. Under deuteranopia, institutional and cultural collapse toward
+          each other. So the shape channel is not decoration: it is what survives when hue is gone, in print
+          and under forced colours.
+        </p>
+      </section>
 
       {/* Dark mode */}
       <section className="max-w-2xl pb-8">

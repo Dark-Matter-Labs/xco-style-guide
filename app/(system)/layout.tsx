@@ -1,20 +1,10 @@
-import { SiteNav, ReadingProgress, Grain, type NavLink } from "@/components/doc";
+import { SiteNav, ReadingProgress, Grain } from "@/components/doc";
+import { sectionGroups } from "@/lib/sections";
 
-const sections: NavLink[] = [
-  { href: "/logo", label: "Logo" },
-  { href: "/brand-architecture", label: "Brands" },
-  { href: "/typography", label: "Type" },
-  { href: "/colour", label: "Colour" },
-  { href: "/grid", label: "Grid" },
-  { href: "/diagrams", label: "Diagrams" },
-  { href: "/ascii", label: "ASCII" },
-  { href: "/tone", label: "Tone" },
-  { href: "/components", label: "Components" },
-  { href: "/grammar", label: "Grammar" },
-  { href: "/accessibility", label: "Access" },
-  { href: "/craft", label: "AI" },
-  { href: "/changes", label: "Changes" },
-];
+const groups = sectionGroups.map((g) => ({
+  label: g.label,
+  links: g.sections.map(({ href, label }) => ({ href, label })),
+}));
 
 export default function SystemLayout({
   children,
@@ -25,7 +15,7 @@ export default function SystemLayout({
     <div className="min-h-screen">
       <Grain />
       <ReadingProgress />
-      <SiteNav links={sections} register="system" />
+      <SiteNav groups={groups} register="system" />
       <main id="main" tabIndex={-1}>{children}</main>
     </div>
   );

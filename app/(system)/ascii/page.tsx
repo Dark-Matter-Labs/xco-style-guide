@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WIP } from "@/components/WIP";
+import { UseWhen } from "@/components/doc";
 import { RAMP } from "@/app/(generators)/event-series/render/ascii";
 import { AsciiSpecimens } from "./AsciiSpecimens";
 
@@ -8,7 +9,7 @@ import { AsciiSpecimens } from "./AsciiSpecimens";
 // (app/(generators)/event-series/render/ascii.ts). The rules below are read off
 // those two implementations.
 
-const LABEL = "font-mono font-medium text-[0.9375rem] leading-[1.6] text-xco-ink";
+const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 const BODY = "font-body text-[24px] text-xco-ink leading-[26px]";
 
 const RULES = [
@@ -44,6 +45,12 @@ export default function AsciiPage() {
         </p>
       </section>
 
+      <UseWhen
+        useFor={["A state from the optionality narrative: collapse, storm, eye, arrival", "Listening: a line, ripples, ridges", "Ground behind a card or a page that scrolls"]}
+        notFor={["Information: draw a diagram", "Words, the wordmark or headings set as ASCII art", "Texture with no meaning behind it"]}
+        instruments={[{ href: "/event-series", label: "Event Series — all six fields, moving and exported" }]}
+      />
+
       <section>
         <h2 className={`${LABEL} tracking-widest uppercase mb-4`}>Ramp</h2>
         <p
@@ -69,7 +76,7 @@ export default function AsciiPage() {
         <ul className="space-y-3 max-w-2xl">
           {RULES.map((rule, i) => (
             <li key={i} className="flex items-baseline gap-4">
-              <span className="font-mono font-medium text-[0.9375rem] leading-[1.6] text-xco-dusk-ink shrink-0">
+              <span className="font-mono text-[0.9375rem] leading-[1.6] text-xco-dusk-ink shrink-0">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className={BODY}>{rule}</span>

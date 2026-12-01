@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WIP } from "@/components/WIP";
 
 const H2 = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase mb-8";
@@ -13,7 +14,7 @@ const TELLS: { tell: string; instead: string; inXco?: string }[] = [
   { tell: "Bland hero", instead: "Open with the most telling thing from the subject: a field, a regime, an option." },
   { tell: "Gradients everywhere", instead: "Flat Field, Signal and Matter. Texture from the subject, never a wash." },
   { tell: "Everything in rounded cards", instead: "Rules, columns and space before boxes." },
-  { tell: "Barely any pictures", instead: "Real photographs, treated with the image generators, and real diagrams." },
+  { tell: "Barely any pictures", instead: "Native diagrams, our own photographs treated in Photo, and generated fields that say what they are. See Images." },
   { tell: "Purple and blue accents", instead: "One ember, as a declared hinge. Field blues as structure, never as decoration." },
   { tell: "Italic serif headlines", instead: "One display voice, used straight.", inXco: "The serif display face is xCO's. It is used straight, never as one italic word." },
   { tell: "Monospace labels", instead: "Labels only where they annotate.", inXco: "Labels and annotations are set in Untitled Sans. A monospace appears only for code, and in the PNG export until it can load Untitled Sans." },
@@ -47,6 +48,11 @@ export default function CraftPage() {
           Left to itself, a model picks the most likely choice every time, so what it makes looks like everything
           else it makes. The tells below are its defaults. A pattern this system declares is a choice, not a tell,
           and the notes in ember say where xCO makes one.
+        </p>
+        <p className={BODY}>
+          For pictures, start from{" "}
+          <Link href="/images#choosing" className="underline underline-offset-4">Choosing an image</Link>: a
+          generated picture is never passed off as a record, and a picture that does no work goes.
         </p>
       </section>
 

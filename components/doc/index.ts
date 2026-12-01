@@ -8,3 +8,5 @@ export { ModeSwitch } from "./ModeSwitch";
 export { SiteNav } from "./SiteNav";
 export { SkipLink } from "./SkipLink";
 export type { NavLink } from "./SiteNav";
+export { UseWhen } from "./UseWhen";
+export type { NavGroup } from "./SiteNav";

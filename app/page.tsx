@@ -4,13 +4,13 @@ import { GRAMMAR_SOURCE } from "@/lib/polyphonic";
 import {
   DocSection,
   DocThesis,
-  Cells,
   Grain,
   ReadingProgress,
   ModeSwitch,
 } from "@/components/doc";
-import { Mark, Logo } from "@/components/xco";
+import { Logo } from "@/components/xco";
 import { instruments } from "@/lib/instruments";
+import { allSections, sectionGroups } from "@/lib/sections";
 
 const deckLink = {
   href: "https://claude.ai/artifact/EBDktYpuHA2aGQCdb94VXN",
@@ -18,30 +18,54 @@ const deckLink = {
   meta: "Claude artifact",
 };
 
-// Order matches the section nav in app/(system)/layout.tsx.
-const systemLinks = [
-  { href: "/logo",        label: "Logo",                 blurb: "Wordmark, lockups, clear space, export." },
-  { href: "/brand-architecture", label: "Brand architecture", blurb: "When Options and Studio lead, and what stays strict." },
-  { href: "/typography",  label: "Typography",           blurb: "Display tight and negative, labels wide and positive." },
-  { href: "/colour",      label: "Colour",               blurb: "Field, Signal, Matter. Chalk paper, one ember." },
-  { href: "/grid",        label: "Grid",                 blurb: "Golden ratio, Fibonacci spacing, 12 and 24 columns." },
-  { href: "/diagrams",    label: "Diagrams",             blurb: "Two line weights. Three node types." },
-  { href: "/ascii",       label: "ASCII",                blurb: "Generated fields set in glyphs. Ground, never decoration." },
-  { href: "/tone",        label: "Tone of Voice",        blurb: "Radical conjecture, held with care. Plain where it is acted on." },
-  { href: "/components",  label: "Components",           blurb: "Marks, ports, callouts, epistemic tags." },
-  { href: "/grammar",     label: "Polyphonic Grammar",   blurb: "Licences, operators, relations, release gates." },
-  { href: "/accessibility", label: "Accessibility",      blurb: "WCAG 2.2 AA, measured on every build." },
-  { href: "/craft",       label: "Designing with AI",    blurb: "The tells of generated design, and what xCO does instead." },
-  { href: "/changes",     label: "Changes",              blurb: "Suggested changes stay provisional, and visible, until adopted." },
+type Href = { href: string; label: string };
+
+const section = (href: string): Href => {
+  const s = allSections.find((x) => x.href === href);
+  if (!s) throw new Error(`No section at ${href}: check lib/sections.ts`);
+  return { href, label: s.title };
+};
+const instrument = (href: string): Href => {
+  const i = instruments.find((x) => x.href === href);
+  if (!i) throw new Error(`No instrument at ${href}: check lib/instruments.ts`);
+  return { href, label: i.label };
+};
+
+// Start from the thing being made: each route names the rules and the instrument.
+const TASKS: { making: string; note: string; rules: Href[]; tools: Href[]; open?: boolean }[] = [
+  { making: "A deck or slides", note: "Start from the deck; set slides to the grid and the type scale.", rules: [section("/grid"), section("/typography"), section("/colour")], tools: [{ href: deckLink.href, label: "xCO deck ↗" }], open: true },
+  { making: "A paper or publication", note: "Fixed pages: margins, type and running heads.", rules: [section("/grid"), section("/typography"), section("/tone")], tools: [], open: true },
+  { making: "A diagram", note: "Drawn from the grammar, so it can be checked.", rules: [section("/diagrams"), section("/grammar"), section("/colour")], tools: [] },
+  { making: "An event or social card", note: "One card per format, with the logo, a template and an image.", rules: [section("/images"), section("/ascii"), section("/logo")], tools: [instrument("/event-series")] },
+  { making: "A picture for a page", note: "Choose by what it must do: inform, witness or set a state.", rules: [section("/images"), section("/ascii")], tools: [instrument("/photo"), instrument("/growth"), instrument("/chaos"), instrument("/asemic")] },
+  { making: "Writing", note: "Plain where it is acted on; marked where it is unsure.", rules: [section("/tone"), section("/grammar"), section("/components")], tools: [instrument("/text-highlight")] },
+  { making: "Code that uses the tokens", note: "Colours, type and spacing as files and prompts.", rules: [section("/colour"), section("/typography")], tools: [instrument("/design-export")] },
 ];
 
-// The four domains, each with its shape. Colour reinforces; shape carries.
-const domains = [
-  { id: "bio" as const,     name: "bio",     shape: "circle",   role: "Biophysical. Thresholds, cascades, irreversible loss." },
-  { id: "inst" as const,    name: "inst",    shape: "square",   role: "Institutional. Mandate, authority, commitment, method." },
-  { id: "tech" as const,    name: "tech",    shape: "triangle", role: "Technological. Operation, inference, divergence." },
-  { id: "culture" as const, name: "culture", shape: "diamond",  role: "Cultural. Subject, witness, refusal, affect." },
+// What the next version of the guide has to settle (raised 1 Dec 2026).
+const OPEN: { title: string; note: string; started?: Href }[] = [
+  { title: "Generative motion: when, and when not", note: "Today only the ASCII and AI pages say anything: motion answers the reader, or there is none. It needs its own rules." },
+  { title: "Decks and publications", note: "Margins, type scale and grids for fixed pages. The grid and type pages are written for the web." },
+  { title: "Images and native diagrams", note: "Started: Images now says which picture to use and how each says what it is.", started: section("/images") },
+  { title: "One system across media", note: "Web, decks, papers and cards should read as one thing, not as separate projects." },
 ];
+
+const LINK = "underline underline-offset-4 decoration-[var(--rule)] hover:decoration-current";
+
+function Links({ items }: { items: Href[] }) {
+  return (
+    <>
+      {items.map((l, i) => (
+        <span key={l.href}>
+          {i > 0 && <span className="text-xco-ink-muted"> · </span>}
+          {l.href.startsWith("http")
+            ? <a href={l.href} target="_blank" rel="noopener noreferrer" className={LINK}>{l.label}</a>
+            : <Link href={l.href} className={LINK}>{l.label}</Link>}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export default function Home() {
   return (
@@ -70,20 +94,117 @@ export default function Home() {
         <h1 className="doc-display text-xco-ink">The system is the document.</h1>
 
         <p className="doc-dek mt-[26px]">
-          The living style guide for xCO — every primitive, every rule, and the
-          instruments that compose them into assets. Colour carries meaning here
-          rather than decorating, which is also what makes it testable.
+          The living style guide for xCO. Start from what you are making: each route below names the
+          rules that apply and the instrument that makes it. Or browse the system by group.
         </p>
 
-        <p className="doc-label mt-[30px] !text-[10px]">
-          {SYSTEM_VERSION} · light and dark mode validated · switch them, top right
-        </p>
+        <nav aria-label="On this page" className="doc-label mt-[30px] !text-[10px] flex flex-wrap gap-x-5 gap-y-2">
+          <a href="#making" className={LINK}>What are you making?</a>
+          <a href="#system" className={LINK}>The system</a>
+          <a href="#open" className={LINK}>Open questions</a>
+          <a href="#deck" className={LINK}>Deck</a>
+          <span>{SYSTEM_VERSION} · light and dark mode validated</span>
+        </nav>
       </header>
 
-      {/* ── 00 The move ─────────────────────────────────────────────── */}
+      {/* ── 01 What are you making ─────────────────────────────────── */}
+      <DocSection
+        id="making"
+        kicker="01 / Start here"
+        title="What are you making?"
+        intro={<p className="doc-intro-copy">Each route lists the rules first, then the instrument. A route marked open has rules still to be written.</p>}
+      >
+        <ol className="mt-10">
+          {TASKS.map((t) => (
+            <li key={t.making} className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-x-10 gap-y-2 py-5" style={{ borderTop: "1px solid var(--rule)" }}>
+              <div>
+                <p className="font-display text-[22px] leading-[28px] text-xco-ink">
+                  {t.making}
+                  {t.open && <a href="#open" className="doc-label !text-[9px] ml-3 align-middle">open ↓</a>}
+                </p>
+                <p className="doc-sans mt-1">{t.note}</p>
+              </div>
+              <div className="doc-sans space-y-1">
+                <p><span className="doc-label !text-[9px] mr-2">Rules</span><Links items={t.rules} /></p>
+                {t.tools.length > 0 && <p><span className="doc-label !text-[9px] mr-2">Instrument</span><Links items={t.tools} /></p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </DocSection>
+
+      {/* ── 02 The system ───────────────────────────────────────────── */}
+      <DocSection
+        id="system"
+        kicker="02 / The system"
+        title="Four groups, every piece with a name you can type."
+        intro={<p className="doc-intro-copy">The same four groups run along the top of every system page.</p>}
+      >
+        <div className="mt-10 space-y-12">
+          {sectionGroups.map((g) => {
+            const tools = instruments.filter((i) => i.group === g.id);
+            return (
+              <section key={g.id} aria-labelledby={`group-${g.id}`} className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] gap-x-10 gap-y-4">
+                <div>
+                  <h3 id={`group-${g.id}`} className="doc-label !text-[11px] !text-xco-ink">{g.label}</h3>
+                  <p className="doc-sans mt-2">{g.role}</p>
+                </div>
+                <div>
+                  <ul className="doc-inv">
+                    {g.sections.map(({ href, title, blurb }) => (
+                      <li key={href}>
+                        <Link href={href} className="group flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                          <span className="text-xco-ink group-hover:text-xco-ink-muted transition-colors">{title}</span>
+                          <span className="doc-sans !text-[12px]">{blurb}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  {tools.length > 0 && (
+                    <p className="doc-sans mt-4">
+                      <span className="doc-label !text-[9px] mr-2">Instruments</span>
+                      <Links items={tools.map(({ href, label }) => ({ href, label }))} />
+                    </p>
+                  )}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </DocSection>
+
+      {/* ── 03 Open questions ───────────────────────────────────────── */}
+      <DocSection
+        id="open"
+        kicker="03 / Open questions"
+        title="What the next version has to settle."
+        intro={
+          <p className="doc-intro-copy">
+            These are not rules yet. A proposal for any of them goes on{" "}
+            <Link href="/changes" className={LINK}>Changes</Link>, and stays provisional until someone adopts it.
+          </p>
+        }
+      >
+        <ol className="mt-10">
+          {OPEN.map((o, i) => (
+            <li key={o.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 py-5" style={{ borderTop: "1px solid var(--rule)" }}>
+              <span className="doc-label !text-[10px] pt-1">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <p className="font-display text-[20px] leading-[26px] text-xco-ink">{o.title}</p>
+                <p className="doc-sans mt-1">
+                  {o.note}
+                  {o.started && <> <Link href={o.started.href} className={LINK}>{o.started.label} →</Link></>}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </DocSection>
+
+      {/* ── 04 The move ─────────────────────────────────────────────── */}
       <DocSection
         id="move"
-        kicker="00 / The move"
+        kicker="04 / The move"
         title="Consistency from a grammar, not from sameness."
         intro={
           <>
@@ -93,7 +214,7 @@ export default function Home() {
             </p>
             <p className="doc-intro-copy">
               A palette expresses a brand; an encoding carries information, and
-              can therefore be <em>wrong</em>. Everything below is built to be
+              can therefore be <em>wrong</em>. Everything here is built to be
               checkable.
             </p>
           </>
@@ -102,118 +223,10 @@ export default function Home() {
         <DocThesis>{GRAMMAR_SOURCE.maxim}</DocThesis>
       </DocSection>
 
-      {/* ── 01 Domains ──────────────────────────────────────────────── */}
-      <DocSection
-        id="domains"
-        kicker="01 / Domain colour"
-        title="Four jurisdictions, and a shape apiece."
-        intro={
-          <p className="doc-intro-copy">
-            Each hue names a domain. The pale tint is a ground that ink sits on;
-            the saturated value is a stroke, border or fill; and the{" "}
-            <code className="doc-code">-ink</code> token is the only form allowed
-            to be text.
-          </p>
-        }
-      >
-        <Cells cols={4} className="mt-10">
-          {domains.map((d) => (
-            <div key={d.id}>
-              <div
-                className="h-24"
-                style={{
-                  background: `var(--domain-${d.id})`,
-                  borderBottom: "1px solid var(--rule)",
-                }}
-              />
-              <div className="px-4 pt-4 pb-5">
-                <b className="doc-label !text-[11px] !tracking-[0.06em] flex items-center gap-[7px] !text-xco-ink">
-                  <Mark domain={d.id} size="sm" />
-                  {d.name}
-                </b>
-                <p className="doc-sans mt-[11px]">{d.role}</p>
-                <span
-                  className="inline-block mt-[9px] px-[7px] py-[3px] doc-label !text-[9px] !tracking-[0.06em]"
-                  style={{ border: "1px solid var(--rule)" }}
-                >
-                  {d.shape}
-                </span>
-              </div>
-            </div>
-          ))}
-        </Cells>
-
-        <div
-          className="doc-hang mt-11 px-6 py-[22px]"
-          style={{
-            borderLeft: "4px solid var(--domain-inst)",
-            background: "color-mix(in srgb, var(--domain-inst) 9%, transparent)",
-          }}
-        >
-          <p className="font-display text-[17px] leading-[1.55] text-xco-ink">
-            <strong className="font-normal">Colour cannot carry domain alone.</strong>{" "}
-            Under deuteranopia, institutional and cultural collapse toward each
-            other. So the shape channel is not decoration — it is what survives
-            when hue is gone, in print and under forced colours.
-          </p>
-        </div>
-      </DocSection>
-
-      {/* ── 02 The system ───────────────────────────────────────────── */}
-      <DocSection
-        id="system"
-        kicker="02 / The system"
-        title="Every piece, with a name you can type."
-        intro={
-          <p className="doc-intro-copy">
-            The system has {systemLinks.length} sections. Each one documents its
-            primitives and the rules that govern them.
-          </p>
-        }
-      >
-        <ol className="doc-inv mt-10">
-          {systemLinks.map(({ href, label, blurb }) => (
-            <li key={href}>
-              <Link href={href} className="group flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <span className="text-xco-ink group-hover:text-xco-ink-muted transition-colors">
-                  {label}
-                </span>
-                <span className="doc-sans !text-[12px]">{blurb}</span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </DocSection>
-
-      {/* ── 03 Instruments ──────────────────────────────────────────── */}
-      <DocSection
-        id="instruments"
-        kicker="03 / Instruments"
-        title="Generators, not templates."
-        intro={
-          <p className="doc-intro-copy">
-            Each instrument composes the primitives into an asset you can
-            export — SVG, PNG, video or token file. Text Highlight is the one
-            without an export yet.
-          </p>
-        }
-      >
-        <Cells cols={3} className="mt-10">
-          {instruments.map(({ href, label }) => (
-            <Link key={href} href={href} className="group block px-5 py-6">
-              <b className="block font-display text-[17px] font-normal text-xco-ink group-hover:text-xco-ink-muted transition-colors">
-                {label}
-              </b>
-              <span className="doc-label !text-[9px] mt-2 block">open ↗</span>
-            </Link>
-          ))}
-        </Cells>
-      </DocSection>
-
-      {/* ── 04 Deck — dark section ──────────────────────────────── */}
+      {/* ── 05 Deck — dark section ──────────────────────────────── */}
       <DocSection
         id="deck"
-        kicker="04 / Deck"
+        kicker="05 / Deck"
         title="Where the system leaves the repo."
         register="inverse"
         intro={

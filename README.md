@@ -27,18 +27,16 @@ The list the nav and the home page share is `lib/instruments.ts`.
 
 | Instrument | Path |
 |------------|------|
-| Three Regimes | `/three-regimes` (Structure, Field and Territory views) |
-| Paper Cover | `/paper-cover` |
 | Event Series | `/event-series` (Medulla event cards and xCO notes) |
 | Growth | `/growth` |
 | Chaos | `/chaos` |
 | Asemic | `/asemic` |
 | Notion | `/notion` |
-| Image Treatment | `/image-treatment` (halftone and tritone sources) |
+| Photo | `/photo` (upload up to four photos; halftone or tritone) |
 | Text Highlight | `/text-highlight` |
 | Token Export | `/design-export` |
 
-Align folded into Image Treatment as its Tritone source, Social Card into Event Series as the xCO note templates, and Option Field and Territory into Three Regimes as its Field and Territory views. The old routes redirect (`next.config.mjs`).
+Align folded into Image Treatment as its Tritone source, and Image Treatment became Photo (its diagram sources retired with Three Regimes); Social Card into Event Series as the xCO note templates, and Option Field and Territory into Three Regimes as its Field and Territory views. Three Regimes and Paper Cover were retired on 1 December 2026; the regimes mark, option field and territory survive as Event Series embeds. The old routes redirect (`next.config.mjs`).
 
 ### Token system
 
@@ -66,17 +64,6 @@ Annotation        — Untitled Sans italic marginalia, word-wrapped
 ```
 
 Jitter uses a seeded LCG so server and client render identically. Default amplitude: 1.8. Adjustable on `/diagrams`.
-
-### Three Regimes generator (`/three-regimes`)
-
-Inputs: node labels (Frontier / Fortress / Field), relationship statement, caption, annotation toggle, jitter amplitude.
-
-Exports:
-- SVG hero (1200×630) — embedded Google Fonts @import, detachable
-- PNG hero (1200×630) — canvas rasterisation, system font fallback
-- SVG square (1200×1200)
-- PNG square (1200×1200)
-- SVG mark (400×200) — geometric only, no labels
 
 ### Tone of voice (`/tone`)
 
@@ -116,9 +103,6 @@ These are unresolved. They need team input, not unilateral decisions.
 ## Phase 2 — what comes next
 
 After the team has used Phase 1 for at least one real publication (Robyn's substack), Phase 2 should address:
-
-**Paper cover generator** (`/paper-cover`)
-Cover images for xCO papers and briefings. Needs: paper number, title, date, optional subtitle. Output: A4 portrait PDF-ready SVG + web-optimised PNG.
 
 **Claude-mediated text draft generation** (`/api/generate`)
 An API route that takes a brief and a register (A/B/C), sends it to Claude with the appropriate prompt template from `lib/tone-templates.ts`, and returns a draft. Requires Anthropic API key in Vercel env. No hallucinated facts — the caller must supply the factual grounding.

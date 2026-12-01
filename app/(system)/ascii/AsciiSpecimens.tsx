@@ -17,7 +17,7 @@ const FIELDS: { mode: AsciiMode; label: string; meaning: string }[] = [
 
 const W = 360;
 const H = 240;
-const SMALL = "font-mono font-medium text-[0.9375rem] leading-[1.6] text-xco-ink";
+const SMALL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 
 function Field({ mode }: { mode: AsciiMode }) {
   const ref = useRef<HTMLCanvasElement>(null);

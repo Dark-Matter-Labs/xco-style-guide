@@ -60,6 +60,32 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-20",
+    title: "An Imagery group, and a home page that starts from the task",
+    target: "Home page / navigation / Images, Diagrams, ASCII, Designing with AI",
+    href: "/images",
+    status: "adopted",
+    proposedBy: "Gurden",
+    date: "2026-12-01",
+    why: "Diagrams, ASCII and Designing with AI each said something about pictures, but not the same thing or in the same way. The home page listed fourteen sections and ten instruments with no way in from the job at hand, and the nav ran off narrow screens.",
+    previous: "A flat nav of thirteen sections. A home page of domain colour, a flat section list and a separate instrument grid. No page for photographs or for choosing a picture.",
+    proposed: "Four groups (Foundations, Imagery, Voice, Practice) in the nav and on the home page, each with its instruments. The home page opens with “What are you making?” and lists the open questions for the next version. A new Images page holds “Choosing an image”, image status and seven rules. Images, Diagrams and ASCII open the same way: use it for, not for, instrument. Domain colour moves to the Colour page.",
+    decision: "Adopted by Gurden, 1 Dec 2026. The wording of the seven Images rules is a first draft, read off the event cards' image status and the existing pages. Reply on the pull request to change it.",
+  },
+  {
+    id: "CH-19",
+    title: "Three instruments retired; Image Treatment becomes Photo",
+    target: "Instruments",
+    href: "/photo",
+    status: "adopted",
+    proposedBy: "Gurden",
+    date: "2026-12-01",
+    why: "Three Regimes, Paper Cover and Image Treatment were no longer used. Only Image Treatment's photo upload still earned its place.",
+    previous: "Ten instruments, including Three Regimes (Structure, Field, Territory), Paper Cover, and Image Treatment with diagram and photo sources.",
+    proposed: "Eight instruments. Photo keeps the upload (up to four images, each at its own aspect ratio) with halftone and tritone. The regimes mark, option field and territory stay as Event Series embeds. Old links redirect.",
+    decision: "Adopted by Gurden, 1 Dec 2026.",
+  },
+  {
     id: "CH-18",
     title: "Logo lockups, clear space in x units, and light and dark modes",
     target: "Logo / clear space, variants, lockups; every page that names a mode",
