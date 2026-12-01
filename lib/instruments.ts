@@ -7,7 +7,7 @@ export const instruments = [
   { href: "/chaos",           label: "Chaos" },
   { href: "/asemic",          label: "Asemic" },
   { href: "/notion",          label: "Notion" },
-  { href: "/image-treatment", label: "Image Treatment" },
+  { href: "/photo",           label: "Photo" },
   { href: "/text-highlight",  label: "Text Highlight" },
   { href: "/design-export",   label: "Token Export" },
 ] as const;

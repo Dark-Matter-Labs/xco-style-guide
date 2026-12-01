@@ -32,11 +32,11 @@ The list the nav and the home page share is `lib/instruments.ts`.
 | Chaos | `/chaos` |
 | Asemic | `/asemic` |
 | Notion | `/notion` |
-| Image Treatment | `/image-treatment` (halftone and tritone sources) |
+| Photo | `/photo` (upload up to four photos; halftone or tritone) |
 | Text Highlight | `/text-highlight` |
 | Token Export | `/design-export` |
 
-Align folded into Image Treatment as its Tritone source, Social Card into Event Series as the xCO note templates, and Option Field and Territory into Three Regimes as its Field and Territory views. Three Regimes and Paper Cover were retired on 1 December 2026; the regimes mark, option field and territory survive as Event Series embeds. The old routes redirect (`next.config.mjs`).
+Align folded into Image Treatment as its Tritone source, and Image Treatment became Photo (its diagram sources retired with Three Regimes); Social Card into Event Series as the xCO note templates, and Option Field and Territory into Three Regimes as its Field and Territory views. Three Regimes and Paper Cover were retired on 1 December 2026; the regimes mark, option field and territory survive as Event Series embeds. The old routes redirect (`next.config.mjs`).
 
 ### Token system
 

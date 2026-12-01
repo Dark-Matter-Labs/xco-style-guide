@@ -5,7 +5,7 @@
 
 import { paletteHex } from "@/lib/design-tokens";
 import { addGrain, clamp, getImageData, sampleLum } from "./pixels";
-import type { CellShape } from "./ImageTreatmentDiagram";
+import type { CellShape } from "./pixels";
 
 const { ink: INK, paper: PAPER, navy: NAVY, ocean: OCEAN, teal: TEAL, sand: SAND, dusk: DUSK, inkMuted: MUTED } = paletteHex;
 

@@ -1,4 +1,12 @@
-// Pixel helpers for image treatment's photo sources (halftone and tritone).
+// Pixel helpers for the Photo instrument's two treatments (halftone and tritone).
+
+/** The halftone cell: equal sides, full-width bars, or full-height bars. */
+export type CellShape = "square" | "hbars" | "vbars";
+
+/** Resolution 0–100 → the raster's pitch in px (coarse → fine). */
+export function spacingFromResolution(r: number): number {
+  return Math.round(36 - (r / 100) * 33);
+}
 
 export function clamp(v: number, lo: number, hi: number) { return Math.max(lo, Math.min(hi, v)); }
 
