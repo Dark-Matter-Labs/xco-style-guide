@@ -143,10 +143,9 @@ export default function LogoPage() {
       {/* The logo and its alternatives */}
       <section className="space-y-8">
         <div className="space-y-2">
-          <h2 className={H2}>Logo and alternatives</h2>
+          <h2 className={H2}>Logo</h2>
           <p className={LEDE}>
-            The primary logo is the logotype and the extended logo. The x knocked out of a
-            disc or a square is an alternative exploration, not yet adopted.
+            The primary logo is the logotype and the extended logo, each in light and dark.
           </p>
         </div>
 
@@ -159,13 +158,6 @@ export default function LogoPage() {
               rows: [
                 { lockup: "mark", holder: "none" },
                 { lockup: "horizontal", holder: "none" },
-              ],
-            },
-            {
-              title: "Alternative explorations",
-              rows: [
-                { lockup: "mark", holder: "disc" },
-                { lockup: "mark", holder: "square" },
               ],
             },
           ] as const
