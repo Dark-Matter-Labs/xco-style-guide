@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { drawAscii, type AsciiMode } from "@/app/(generators)/event-series/render/ascii";
 
 // Still frames of each field, drawn by the same renderer the event cards use.
@@ -19,50 +19,56 @@ const W = 360;
 const H = 240;
 const SMALL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 
-function Field({ mode }: { mode: AsciiMode }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+/** Paints one field at one phase, sized to the canvas's CSS box, in the current register's ink. */
+export function paintField(canvas: HTMLCanvasElement, mode: AsciiMode, phase: number) {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  const css = getComputedStyle(canvas);
+  drawAscii(ctx, { x: 0, y: 0, w: W, h: H }, {
+    mode,
+    cx: W / 2,
+    cy: H / 2,
+    radius: H / 2,
+    cell: 13, // the site's desktop cell
+    color: css.getPropertyValue("--xco-ink").trim(),
+    beacon: css.getPropertyValue("--xco-dusk").trim(),
+    font: '"Untitled Sans", system-ui, sans-serif',
+    phase,
+    seed: 7,
+  });
+}
 
+/** Calls draw once fonts are in, and again whenever the register (light/dark) flips the ink. */
+export function useRedrawOnRegister(draw: () => void) {
   useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
     let cancelled = false;
-
-    const draw = () => {
-      if (cancelled) return;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, W, H);
-      const css = getComputedStyle(canvas);
-      drawAscii(ctx, { x: 0, y: 0, w: W, h: H }, {
-        mode,
-        cx: W / 2,
-        cy: H / 2,
-        radius: H / 2,
-        cell: 13, // the site's desktop cell
-        color: css.getPropertyValue("--xco-ink").trim(),
-        beacon: css.getPropertyValue("--xco-dusk").trim(),
-        font: '"Untitled Sans", system-ui, sans-serif',
-        phase: 0.15,
-        seed: 7,
-      });
-    };
-
-    // Wait for Untitled Sans, and redraw when the register (light/dark) flips the ink.
-    document.fonts.ready.then(draw);
-    const observer = new MutationObserver(draw);
+    const run = () => { if (!cancelled) draw(); };
+    document.fonts.ready.then(run);
+    const observer = new MutationObserver(run);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "data-register"] });
     const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    scheme.addEventListener("change", draw);
+    scheme.addEventListener("change", run);
     return () => {
       cancelled = true;
       observer.disconnect();
-      scheme.removeEventListener("change", draw);
+      scheme.removeEventListener("change", run);
     };
-  }, [mode]);
+  }, [draw]);
+}
 
+export const FIELD_SIZE = { w: W, h: H };
+/** The still every specimen shows: the frame the ASCII page and the Motion page both rest on. */
+export const STILL_PHASE = 0.15;
+
+function Field({ mode }: { mode: AsciiMode }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const draw = useCallback(() => { if (ref.current) paintField(ref.current, mode, STILL_PHASE); }, [mode]);
+  useRedrawOnRegister(draw);
   return <canvas ref={ref} aria-hidden="true" className="block w-full h-auto" style={{ aspectRatio: `${W} / ${H}` }} />;
 }
 

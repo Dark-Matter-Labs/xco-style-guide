@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WIP } from "@/components/WIP";
 import { UseWhen } from "@/components/doc";
+import { MotionDemo } from "./MotionDemo";
 
 // Generative motion: when a generated field moves, and when it stays still.
 // Gathers what the ASCII page, the x's rules, the motion accessibility rule and
@@ -75,6 +76,11 @@ export default function MotionPage() {
         notFor={["Fixed pages: summaries, knowledge books, papers", "Diagrams and data", "Filling space, or making something look alive"]}
         instruments={[{ href: "/event-series", label: "Event Series — looping cards" }, { href: "/growth", label: "Growth" }, { href: "/chaos", label: "Chaos" }]}
       />
+
+      <section id="demo" className="scroll-mt-28">
+        <h2 className={`${LABEL} tracking-widest uppercase mb-6`}>A field and its still</h2>
+        <MotionDemo />
+      </section>
 
       <section id="surfaces" className="scroll-mt-28">
         <h2 className={`${LABEL} tracking-widest uppercase mb-6`}>Surface by surface</h2>
