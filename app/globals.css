@@ -372,6 +372,19 @@
   --border-strong:  rgba(246, 241, 229, 0.28);
 }
 
+/* The page itself in dark mode is a near-black grey, not the brand's deep
+   blue: blue is kept for brand assets (dark logo grounds, patterns, sections
+   authored with data-mode="dark"). */
+.dark,
+[data-theme="dark"] {
+  --page-bg:              #141414;
+  --card-bg:              #1C1C1C;  /* a step up from the page */
+  --xco-paper:            #141414;
+  --xco-paper-raised:     #1C1C1C;
+  --xco-paper-quiet:      #181818;
+  --xco-paper-structural: #2A2A2A;
+}
+
 /* ── Base layer ───────────────────────────────────────────────────── */
 
 @layer base {
