@@ -107,10 +107,7 @@ const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0) && arrive.has(key(n.i, n.j)))
   .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
 
-// ── The mark, in layers: the strokes' depth, then the face on top ──
-const DEPTH_LAYERS = 9;
-/** Depth between layers, in px. */
-const DEPTH_STEP = 1.4;
+// ── The mark: flat, lying on the ground ──
 const PAD = g.stroke;
 const MARK = { l: inkBounds.left - PAD, t: inkBounds.top - PAD, w: inkBounds.right - inkBounds.left + PAD * 2, h: inkBounds.bottom - inkBounds.top + PAD * 2 };
 
@@ -123,7 +120,7 @@ const CSS = `
 .hi-side { opacity: 0; transition: opacity 0.3s ease; }
 .hi-e { transition: stroke-dashoffset 0.25s ease; }
 .hi-n { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
-.hi:hover .hi-plane, .hi:focus-visible .hi-plane { transform: rotateX(56deg); }
+.hi:hover .hi-plane, .hi:focus-visible .hi-plane { transform: rotateX(60deg) rotateZ(-45deg); }
 .hi:hover .hi-side, .hi:focus-visible .hi-side { opacity: 1; transition-delay: 0.1s; }
 .hi:hover .hi-e, .hi:focus-visible .hi-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
 .hi:hover .hi-n, .hi:focus-visible .hi-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
@@ -162,7 +159,7 @@ export function HeroIso() {
         className="hi"
         role="img"
         tabIndex={0}
-        aria-label="xCO. Hover or focus to see the mark lie down into an isometric view while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
+        aria-label="xCO. Hover or focus to see the mark turn 45 degrees and lie down into an isometric view while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
       >
         <div className="hi-plane">
           <svg className="hi-ground" viewBox={`${G.l} ${G.t} ${GW} ${GW}`} aria-hidden="true">
@@ -189,10 +186,7 @@ export function HeroIso() {
               ))}
             </g>
           </svg>
-          {Array.from({ length: DEPTH_LAYERS }, (_, k) => (
-            <MarkLayer key={k} z={k * DEPTH_STEP} side />
-          ))}
-          <MarkLayer z={DEPTH_LAYERS * DEPTH_STEP} side={false} />
+          <MarkLayer z={0} side={false} />
         </div>
       </div>
     </div>
