@@ -214,37 +214,37 @@ export default function LogoPage() {
             </li>
           ))}
         </ul>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <p className={NOTE}>White, deep blue and red. On red, the x&apos;s and lines are the deep blue (#101F2D) and the CO is white.</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <PatternFigure variant="light" />
           <PatternFigure variant="dark" />
-        </div>
-        <p className={NOTE}>Red bricks: the cells in red, the x&apos;s and lines in the deep blue (#101F2D), the CO in white.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <PatternFigure brick />
-          <PatternFigure brick withCO={false} />
         </div>
         <p className={NOTE}>The grid alone: the x&apos;s and their lines, the cells left open.</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <PatternFigure variant="light" withCO={false} />
           <PatternFigure variant="dark" withCO={false} />
+          <PatternFigure brick withCO={false} />
         </div>
         <p className={NOTE}>
           The grid as an ASCII field, for backgrounds: the ramp from /ascii, glyphs in the
           surface&apos;s own colour, densest where the lines cross. The field only, never the
           wordmark.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <AsciiPatternFigure variant="light" />
           <AsciiPatternFigure variant="dark" />
+          <AsciiPatternFigure brick />
         </div>
         <p className={NOTE}>
           The same field drawn only from the name: the letters of Expanding Civilizational
           Optionality in lower and upper case, and punctuation, ordered light to dense by
           how much ink each carries in Untitled Sans.
         </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <AsciiPatternFigure variant="light" ramp={NAME_RAMP} />
           <AsciiPatternFigure variant="dark" ramp={NAME_RAMP} />
+          <AsciiPatternFigure brick ramp={NAME_RAMP} />
         </div>
         <p className={`${RULE} max-w-2xl`}>
           [proposal] Not adopted. For grounds, covers and wraps, never behind the logo itself.

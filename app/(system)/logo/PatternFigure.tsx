@@ -142,16 +142,20 @@ export function AsciiPatternFigure({
   rows = 2,
   cellsAcross = 48,
   ramp = RAMP,
+  brick = false,
 }: {
   /** The glyphs, light to dense. */
   ramp?: string;
+  /** Red ground, glyphs in the deep blue. */
+  brick?: boolean;
   variant?: LogoVariant;
   cols?: number;
   rows?: number;
   /** How many glyph cells across the figure. */
   cellsAcross?: number;
 }) {
-  const v = logoVariants.find((x) => x.id === variant)!;
+  const base = logoVariants.find((x) => x.id === variant)!;
+  const v = brick ? { ...base, bg: base.xFg, fg: "#101F2D", label: "Red brick" } : base;
   const glyph = (t: number) => ramp[Math.min(ramp.length - 1, Math.max(0, Math.floor(t * (ramp.length - 1))))];
   const W = cols * PERIOD;
   const H = rows * ROW;
