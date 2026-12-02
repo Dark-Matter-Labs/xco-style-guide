@@ -124,9 +124,6 @@ export function LogoDownloads() {
                 <span className="block font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
                   {v.label}
                 </span>
-                <span className="block font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
-                  {v.usage}
-                </span>
               </span>
             </label>
           ))}
@@ -146,9 +143,6 @@ export function LogoDownloads() {
             <span className="space-y-0.5">
               <span className="block font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
                 Painted background
-              </span>
-              <span className="block font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
-                Off by default — logo files should ship transparent.
               </span>
             </span>
           </label>
@@ -183,11 +177,6 @@ export function LogoDownloads() {
             {error}
           </p>
         )}
-        <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-          SVG is the master. The letterforms are geometry, so the file renders identically
-          with no fonts installed. PNG is rasterised server-side at the size you pick — use
-          it only where SVG is not accepted.
-        </p>
       </div>
 
       {/* Source */}

@@ -121,12 +121,6 @@ export function IntroBoard() {
           </p>
         </div>
       </div>
-      <figcaption className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted max-w-2xl">
-        The logo in use, every format at one scale so their sizes are true to each other.
-        The logo sits top right, its file flush in the corner, so it is exactly one x from the
-        edges: the x&apos;s width from the side, its height from the top. Nothing else comes
-        closer.
-      </figcaption>
     </figure>
   );
 }
