@@ -11,12 +11,28 @@ import { patternGeometry } from "./PatternFigure";
 // computed here, once), so it also runs where scripts do not.
 
 const layout = lockupLayout("horizontal", "light");
-const lines = layout.parts.filter((p) => p.name.startsWith("Name, line"));
 const [x1, x2] = xPaths();
 const { period: P, row: R } = patternGeometry;
 
 /** The x's centre: where the lattice grows from. */
 const XC = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 };
+
+const X_SCALE = 0.42;
+/** Half the x's ink, from its centre: half its width plus the butt-cap overhang. */
+const X_HALF = XC.x - inkBounds.left;
+/** The least space between a shrunk x and the name. */
+const X_GAP = 3;
+
+/**
+ * In this animation only, the name sits a little closer to the CO, so the
+ * lattice crossing just past the "L" of CIVILIZATIONAL takes a full-size x
+ * with clear space around it, like every other crossing.
+ */
+const NAME_CLEAR = 6;
+const nameLines = layout.parts.filter((p) => p.name.startsWith("Name, line"));
+const CROSSING_X = XC.x + 4 * (P / 2);
+const NAME_SHIFT = Math.max(0, Math.max(...nameLines.map((p) => p.ink.r)) + NAME_CLEAR - (CROSSING_X - X_HALF * X_SCALE));
+const lines = nameLines.map((p) => ({ ...p, ink: { ...p.ink, l: p.ink.l - NAME_SHIFT, r: p.ink.r - NAME_SHIFT } }));
 
 
 /**
@@ -158,11 +174,7 @@ const drawn = edges
   );
 
 /** The x's that appear at each crossing as the lines reach it (not the logo's own). */
-const X_SCALE = 0.42;
-/** Half the x's ink, from its centre: half its width plus the butt-cap overhang. */
-const X_HALF = XC.x - inkBounds.left;
-/** The least space between a shrunk x and the name. */
-const X_GAP = 3;
+
 const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0))
   .filter((n) => arrive.has(key(n.i, n.j)))
@@ -243,6 +255,7 @@ export function HeroMark() {
           {lines.map((l, i) => (
             <g
               key={l.name}
+              transform={`translate(${-NAME_SHIFT} 0)`}
               className={`hm-line hm-line-${i + 1}`}
               fill="currentColor"
               dangerouslySetInnerHTML={{ __html: l.markup.replace(/fill="[^"]*"/, 'fill="currentColor"') }}
