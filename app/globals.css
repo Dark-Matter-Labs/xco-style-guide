@@ -200,7 +200,7 @@
   /* The page itself. White in light mode since 30 November 2026 (CH-18,
      proposed); paper, the warm chalk, stays the ground of logo canvases,
      cards and figures. */
-  --page-bg:              #FFFFFF;
+  --page-bg:              #FAFAFA;  /* a very light grey, 2 Dec 2026 */
 
   /* xCO surface — warm paper system */
   --xco-paper:            #F6F1E5;  /* MATTER 50 — chalk */

@@ -10,6 +10,7 @@ import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
+import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure, NAME_RAMP } from "./PatternFigure";
 import { logoVariants } from "@/lib/logo";
 import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
@@ -313,27 +314,13 @@ export default function LogoPage() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-end gap-10">
-          {[120, 72, 48, 32, 24].map((h) => (
-            <div key={h} className="space-y-3">
-              {/* The tint is the file: the logo with its clear space. The size is the logo's own height. */}
-              <div style={{ background: "var(--xco-paper)", lineHeight: 0 }}>
-                <Logo height={h * FRAME_PER_INK} color="currentColor" className="text-xco-ink" />
-              </div>
-              <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
-                {h}px
-              </p>
-            </div>
-          ))}
-          <div className="space-y-3 opacity-40">
-            <div style={{ background: "var(--xco-paper)", lineHeight: 0 }}>
-              <Logo height={16 * FRAME_PER_INK} color="currentColor" className="text-xco-ink" />
-            </div>
-            <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-dusk-ink">
-              16px — too small
-            </p>
-          </div>
+        <div className="max-w-4xl text-xco-ink">
+          <GoldenScale />
         </div>
+        <p className={NOTE}>
+          Each square is the next one&apos;s φ (1.618) times: one square&apos;s height is the
+          next one&apos;s width. The logo steps down by φ with it, from 120px to 18px.
+        </p>
       </section>
 
       {/* Clear space */}
