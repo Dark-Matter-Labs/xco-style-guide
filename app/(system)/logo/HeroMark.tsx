@@ -37,7 +37,9 @@ const HAIRLINE = SW / 860;
 const nameBox = (() => {
   const l = Math.min(...lines.map((p) => p.ink.l)) - HALF_X;
   const t = Math.min(...lines.map((p) => p.ink.t)) - HALF_X;
-  const r = Math.max(...lines.map((p) => p.ink.r)) + HALF_X;
+  // On the right the box hugs the name, so the lattice crossing just past the
+  // "L" of CIVILIZATIONAL stays outside it and gets its x.
+  const r = Math.max(...lines.map((p) => p.ink.r)) + 2;
   const b = Math.max(...lines.map((p) => p.ink.b)) + HALF_X;
   return { l, t, r, b };
 })();
@@ -157,11 +159,26 @@ const drawn = edges
 
 /** The x's that appear at each crossing as the lines reach it (not the logo's own). */
 const X_SCALE = 0.42;
+/** Half the x's ink, from its centre: half its width plus the butt-cap overhang. */
+const X_HALF = XC.x - inkBounds.left;
+/** The least space between a shrunk x and the name. */
+const X_GAP = 3;
 const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0))
   .filter((n) => arrive.has(key(n.i, n.j)))
-  .filter((n) => !(n.x > nameBox.l - 20 && n.x < nameBox.r + 20 && n.y > nameBox.t - 20 && n.y < nameBox.b + 20))
-  .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
+  .map((n) => {
+    // Each x is as big as the others unless it sits close to the name; then it
+    // shrinks to clear the nearest line of the name by a small gap.
+    const room = Math.min(
+      ...lines.map((p) => {
+        const dx = Math.max(p.ink.l - n.x, 0, n.x - p.ink.r);
+        const dy = Math.max(p.ink.t - n.y, 0, n.y - p.ink.b);
+        return Math.max(dx, dy);
+      }),
+    ) - X_GAP;
+    return { ...n, scale: Math.min(X_SCALE, room / X_HALF), delay: arrive.get(key(n.i, n.j))! };
+  })
+  .filter((n) => n.scale >= 0.25 && !(n.x > nameBox.l && n.x < nameBox.r && n.y > nameBox.t && n.y < nameBox.b));
 
 const CSS = `
 .hm { display: block; width: 100%; margin: 0 auto; outline: none; cursor: default; }
@@ -207,7 +224,7 @@ export function HeroMark() {
           </g>
           <g fill="none" stroke={X_COLOUR} strokeWidth={g.stroke} strokeLinecap="butt" aria-hidden="true">
             {crossings.map((n, i) => (
-              <g key={i} transform={`translate(${n.x} ${n.y}) scale(${X_SCALE}) translate(${-XC.x} ${-XC.y})`}>
+              <g key={i} transform={`translate(${n.x} ${n.y}) scale(${n.scale}) translate(${-XC.x} ${-XC.y})`}>
                 <g className="hm-n" style={{ ["--d" as string]: `${n.delay.toFixed(2)}s` }}>
                   <path d={x1} />
                   <path d={x2} />
