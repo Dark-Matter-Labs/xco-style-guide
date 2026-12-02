@@ -81,12 +81,35 @@ const segHits = (a: Node, b: Node) => {
 };
 
 type Edge = { a: Node; b: Node; dur: number };
+type Pt = { x: number; y: number };
+const lerp = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+/** Where a line enters and leaves the name's box, as fractions along it (Liang-Barsky). */
+const clipToBox = (a: Pt, b: Pt): [number, number] => {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  let t0 = 0, t1 = 1;
+  for (const [p, q] of [[-dx, a.x - nameBox.l], [dx, nameBox.r - a.x], [-dy, a.y - nameBox.t], [dy, nameBox.b - a.y]]) {
+    if (p === 0) continue;
+    const t = q / p;
+    if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+  }
+  return [t0, t1];
+};
+/** Part-lines that stop at the name's box: they grow from their crossing, and go no further. */
+const stubs: { from: Node; to: Pt; dur: number }[] = [];
 const edges: Edge[] = [];
 const adj = new Map<string, { to: string; e: Edge }[]>();
 for (const n of Array.from(nodes.values())) {
   for (const [di, dj] of [[1, 1], [1, -1]] as const) {
     const m = nodes.get(key(n.i + di, n.j + dj));
-    if (!m || segHits(n, m)) continue;
+    if (!m) continue;
+    if (segHits(n, m)) {
+      // Close the lattice against the name: keep the parts of the line outside its box.
+      const [t0, t1] = clipToBox(n, m);
+      const dur = 0.22 + rand() * 0.38;
+      if (t0 > 0.02) stubs.push({ from: n, to: lerp(n, m, t0), dur: dur * t0 });
+      if (t1 < 0.98) stubs.push({ from: m, to: lerp(n, m, t1), dur: dur * (1 - t1) });
+      continue;
+    }
     const e: Edge = { a: n, b: m, dur: 0.22 + rand() * 0.38 };
     edges.push(e);
     const ka = key(n.i, n.j), kb = key(m.i, m.j);
@@ -120,7 +143,17 @@ const drawn = edges
     const [from, to, t] = (ta ?? Infinity) <= (tb ?? Infinity) ? [e.a, e.b, ta!] : [e.b, e.a, tb!];
     return { d: `M ${from.x} ${from.y} L ${to.x} ${to.y}`, len: Math.hypot(to.x - from.x, to.y - from.y), delay: t, dur: e.dur };
   })
-  .filter((x): x is NonNullable<typeof x> => x !== null);
+  .filter((x): x is NonNullable<typeof x> => x !== null)
+  .concat(
+    stubs
+      .filter((st) => arrive.has(key(st.from.i, st.from.j)))
+      .map((st) => ({
+        d: `M ${st.from.x} ${st.from.y} L ${st.to.x} ${st.to.y}`,
+        len: Math.hypot(st.to.x - st.from.x, st.to.y - st.from.y),
+        delay: arrive.get(key(st.from.i, st.from.j))!,
+        dur: st.dur,
+      })),
+  );
 
 /** The x's that appear at each crossing as the lines reach it (not the logo's own). */
 const X_SCALE = 0.42;
