@@ -1,5 +1,4 @@
 import { logoGeometry as g, inkBounds, cPath, oPath, xPaths, X_COLOUR } from "@/lib/logo";
-import { lockupLayout } from "@/lib/logo-lockups";
 import { patternGeometry } from "./PatternFigure";
 
 // PROPOSAL (2 December 2026): the second landing animation.
@@ -12,7 +11,6 @@ import { patternGeometry } from "./PatternFigure";
 // The lattice is the pattern's own (period and row from the logotype), so the
 // C and O sit in a diamond of it. Plain CSS 3D; timings computed here, once.
 
-const frame = lockupLayout("horizontal", "light").frame;
 const [x1, x2] = xPaths();
 const { period: P, row: R } = patternGeometry;
 
@@ -21,11 +19,11 @@ const XC = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 };
 /** The mark's ink centre: the pivot it lies down around. */
 const MC = { x: (inkBounds.left + inkBounds.right) / 2, y: (inkBounds.top + inkBounds.bottom) / 2 };
 
-/** The window: the same proportions as the first animation's stage. */
-const SW = frame.r - frame.l + P * 0.95;
-const SH = frame.b - frame.t + R * 0.9;
-/** The ground: a square plane, SCALE times the window's width, centred on the mark. */
-const SCALE = 3;
+/** The window: the first animation's stage, ten lattice steps by four, so both boxes are the same size. */
+const SW = 10 * (P / 2);
+const SH = 4 * (R / 2);
+/** The ground: a square plane, SCALE times the window's width, centred on the mark; big enough to fill the window when tilted. */
+const SCALE = 4;
 const GW = SW * SCALE;
 const G = { l: MC.x - GW / 2, t: MC.y - GW / 2 };
 /** About 1 pt at the window's usual on-screen width. */
@@ -44,8 +42,8 @@ type Node = { i: number; j: number; x: number; y: number };
 const key = (i: number, j: number) => `${i},${j}`;
 const nodes = new Map<string, Node>();
 const reach = GW / 2;
-for (let j = -20; j <= 20; j++) {
-  for (let i = -20; i <= 20; i++) {
+for (let j = -24; j <= 24; j++) {
+  for (let i = -24; i <= 24; i++) {
     if ((i + j) % 2 !== 0) continue;
     const x = XC.x + (i * P) / 2;
     const y = XC.y + (j * R) / 2;
@@ -115,7 +113,7 @@ const CSS = `
 .hi { position: relative; display: block; width: 100%; aspect-ratio: ${SW.toFixed(1)} / ${SH.toFixed(1)}; overflow: hidden; outline: none; perspective: 2200px; perspective-origin: 50% 0%; }
 .hi:focus-visible { outline: 2px solid var(--focus-ring, #335D76); outline-offset: 8px; }
 .hi-plane { position: absolute; left: ${50 - SCALE * 50}%; top: 50%; width: ${SCALE * 100}%; aspect-ratio: 1; translate: 0 -50%; transform-style: preserve-3d; transform: rotateX(0deg) rotateZ(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
-.hi-ground { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%); mask-image: radial-gradient(closest-side, #000 35%, transparent 100%); }
+.hi-ground { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
 .hi-layer { position: absolute; display: block; }
 .hi-side { opacity: 0; transition: opacity 0.3s ease; }
 .hi-e { transition: stroke-dashoffset 0.25s ease; }
@@ -153,7 +151,7 @@ function MarkLayer({ z, side }: { z: number; side: boolean }) {
 
 export function HeroIso() {
   return (
-    <div className="py-8 text-xco-ink">
+    <div className="text-xco-ink">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div
         className="hi"
