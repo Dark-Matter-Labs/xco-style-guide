@@ -216,7 +216,7 @@ export const logoVariants: {
     mode: "light",
     fg: INK,
     xFg: X_COLOUR,
-    bg: PAPER,
+    bg: WHITE, // light grounds are white since 2 Dec 2026 (were paper)
     dmFg: "#000000",
     usage: "Default. Deep blue C and O, deep orange x, on a light ground.",
   },
