@@ -107,9 +107,15 @@ export default function LogoPage() {
 
   return (
     <>
-    <div className="doc-wrap lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
+    {/* Wide screens: a narrow left margin for the contents column; the right edge stays on the site's content edge. */}
+    <div className="doc-wrap lg:w-auto lg:ml-6 lg:mr-[calc((100vw-var(--content))/2)]">
+      <header className="flex items-baseline justify-between pt-12 pb-10">
+        <h1 className="doc-display text-xco-ink" style={{ fontFamily: "var(--font-body)", letterSpacing: "-0.03em" }}>×CO Brand Guide</h1>
+        <WIP variant="version" />
+      </header>
+    <div className="lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8">
         {/* Brand guide contents: a column on the left that stays in view while the page scrolls (wide screens); at the top on narrow ones. Typography and Colours live on their own pages; image treatment is still to be written. */}
-        <nav aria-label="Brand guide contents" className="pt-12 lg:sticky lg:top-8 lg:self-start">
+        <nav aria-label="Brand guide contents" className="pb-8 lg:pb-0 lg:sticky lg:top-8 lg:self-start">
           <ul className="font-body text-[0.9375rem] leading-[1.7] text-xco-ink">
             {BRAND_NAV.map((item) => (
               <li key={item.label}>
@@ -127,11 +133,7 @@ export default function LogoPage() {
           </ul>
         </nav>
     <div className="min-w-0">
-    <div className="py-12 space-y-12">
-      <header className="flex items-baseline justify-between pb-6">
-        <h1 className="doc-display text-xco-ink" style={{ fontFamily: "var(--font-body)", letterSpacing: "-0.03em" }}>×CO Brand Guide</h1>
-        <WIP variant="version" />
-      </header>
+    <div className="pb-12 space-y-12">
       {/* The two landing animations, each in its own white rectangle on the page grey. */}
       <div style={{ background: "var(--card-bg)" }}>
         <HeroMark />
@@ -541,6 +543,7 @@ export default function LogoPage() {
           <ProvisionalChange change={changeLog.find((c) => c.id === "CH-10")!} compact />
         </div>
       </section>
+    </div>
     </div>
     </div>
     </div>
