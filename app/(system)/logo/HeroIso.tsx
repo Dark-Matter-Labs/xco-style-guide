@@ -134,10 +134,12 @@ const crossings = Array.from(nodes.values())
 
 // ── The mark: the x lies on the ground, the CO stands up from it ──
 // On hover the x lies flat with the lattice (the ground, the x axis) while the
-// C and O rise to stand upright on their baseline, perpendicular to it (the y axis).
+// C and O rise to stand upright on their baseline, perpendicular to it (the y axis), their base on the x's centre line.
 const PAD = g.stroke;
 const X_BOX = { l: inkBounds.left - PAD, t: inkBounds.top - PAD, r: g.xLeft + g.xWidth + (g.xLeft - inkBounds.left) + PAD, b: inkBounds.bottom + PAD };
 const CO_BOX = { l: g.cCx - g.radius - g.stroke / 2 - PAD, t: g.capTop - PAD, r: inkBounds.right + PAD, b: g.baseline };
+/** The C and O stand on the x's centre line, not their own baseline: slide their base up to it, as a share of the box height. */
+const CO_RISE = (g.baseline - XC.y) / (CO_BOX.b - CO_BOX.t);
 
 const CSS = `
 .hi { position: relative; display: block; width: 100%; aspect-ratio: ${SW.toFixed(1)} / ${SH.toFixed(1)}; overflow: hidden; outline: none; perspective: 2200px; perspective-origin: 50% 0%; }
@@ -146,7 +148,7 @@ const CSS = `
 .hi-ground { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
 .hi-layer { position: absolute; display: block; overflow: visible; }
 .hi-co { transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
-.hi:hover .hi-co, .hi:focus-visible .hi-co { transform: rotateX(-90deg); }
+.hi:hover .hi-co, .hi:focus-visible .hi-co { transform: translateY(${(-CO_RISE * 100).toFixed(3)}%) rotateX(-90deg); }
 .hi-side { opacity: 0; transition: opacity 0.3s ease; }
 .hi-e { transition: stroke-dashoffset 0.25s ease; }
 .hi-n { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
