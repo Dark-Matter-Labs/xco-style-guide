@@ -66,7 +66,7 @@ function LockupSet({ ids, logic = true }: { ids: Lockup[]; logic?: boolean }) {
         return (
           <figure key={id} className="space-y-4 max-w-3xl">
             {logic && (
-              <div style={{ border: "1px solid var(--border-default)" }}>
+              <div>
                 <LockupFigure lockup={id} />
               </div>
             )}
@@ -323,11 +323,11 @@ export default function LogoPage() {
           </p>
         </div>
 
-        <div className="max-w-3xl" style={{ border: "1px solid var(--border-default)" }}>
+        <div className="max-w-3xl">
           <LockupFigure lockup="mark" />
         </div>
         <p className={NOTE}>
-          Shaded: the clear space. Solid line: the file edge. Dashed line: the ink. The grey
+          Shaded: the clear space. Hover to send the x round it. Solid line: the file edge. Dashed line: the ink. The grey
           shadow on each side is the logotype&apos;s own x at full size: its width is the
           clear space at the sides ({Math.round(g.clearX * 10) / 10} units), its height the
           clear space above and below ({Math.round(g.clearY * 10) / 10}), at a cap height of {g.cap}.
@@ -411,12 +411,11 @@ export default function LogoPage() {
             co-hosts the event series, is the worked example.
           </p>
         </div>
-        <LockupSet ids={["dml-partner", "with-project", "with-partner", "with-project-endorsed"]} />
+        <LockupSet ids={["dml-partner", "with-project", "with-partner"]} />
         <ul className={`${RULE} max-w-2xl space-y-2`}>
           <li>[rule] The partner&apos;s mark fits the cap band and is at most {coHost.partnerMaxWidth} caps wide. Scale it down until both are true.</li>
           <li>[rule] A round mark is drawn at {Math.round(coHost.discScale * 100)}% of the cap height, because round forms overshoot optically.</li>
           <li>[rule] Partner marks keep their own colours, drawn as supplied: no added rings, outlines or fills.</li>
-          <li>[rule] When Dark Matter Labs must be named too, add the endorsement below the row, flush left. Never put three marks in one row.</li>
         </ul>
       </section>
 

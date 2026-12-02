@@ -51,14 +51,42 @@ export function LockupFigure({
   // Parts whose own clear space is larger than 1x (Dark Matter Labs' logo).
   const ownRule = layout.parts.filter((p) => p.clear.x > CLEAR.x);
 
+  // The x shadows travel round the clear space on hover: a loop along the
+  // margin's centreline, each shadow starting from its own resting place.
+  const L = f.l + CLEAR.x / 2, Rr = f.r - CLEAR.x / 2, T = f.t + CLEAR.y / 2, B = f.b - CLEAR.y / 2;
+  const midX = (ink.l + ink.r) / 2, midY = (ink.t + ink.b) / 2;
+  // Clockwise: left-mid, top-left, top-mid, top-right, right-mid, bottom-right, bottom-mid, bottom-left.
+  const ring = [
+    { x: L, y: midY }, { x: L, y: T }, { x: midX, y: T }, { x: Rr, y: T },
+    { x: Rr, y: midY }, { x: Rr, y: B }, { x: midX, y: B }, { x: L, y: B },
+  ];
+  const figId = `lf-${lockup}-${variant}-${holder}-${xStyle}`;
+  /** CSS keyframes taking a shadow round the loop from its own place, at an even speed. */
+  const orbit = (start: number, n: number) => {
+    const pts = [...ring.slice(start), ...ring.slice(0, start), ring[start]];
+    const o = pts[0];
+    const seg = pts.slice(1).map((q, i) => Math.hypot(q.x - pts[i].x, q.y - pts[i].y));
+    const total = seg.reduce((a, b) => a + b, 0);
+    let run = 0;
+    const frames = pts.map((q, i) => {
+      if (i) run += seg[i - 1];
+      return `${((run / total) * 100).toFixed(2)}% { transform: translate(${(q.x - o.x).toFixed(2)}px, ${(q.y - o.y).toFixed(2)}px); }`;
+    });
+    return `@keyframes ${figId}-o${n} { ${frames.join(" ")} } #${figId}:hover .${figId}-o${n} { animation: ${figId}-o${n} 8s linear infinite; }`;
+  };
+  const orbitCss = [0, 2, 4, 6].map((st, n) => orbit(st, n)).join("\n") + `\n@media (prefers-reduced-motion: reduce) { #${figId}:hover g { animation: none !important; } }`;
+
   return (
     <svg
+      id={figId}
       viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`}
       className={`w-full h-auto ${className}`}
       role="img"
       aria-label={`${layout.label}, ${v.label.toLowerCase()} mode${logic ? ", with its clear space and spacing guides" : ""}`}
     >
-      <rect x={vb.x} y={vb.y} width={vb.w} height={vb.h} fill={v.bg} />
+      {logic && <style dangerouslySetInnerHTML={{ __html: orbitCss }} />}
+      {/* With the logic drawn, the ground is the file alone, its clear space; without, the whole canvas. */}
+      <rect x={logic ? f.l : vb.x} y={logic ? f.t : vb.y} width={logic ? f.r - f.l : vb.w} height={logic ? f.b - f.t : vb.h} fill={v.bg} />
       {logic && (
         <g>
           <path d={margin} fill={zone} fillRule="evenodd" />
@@ -100,18 +128,20 @@ export function LockupFigure({
           ))}
           {/* The unit made visible: a shadow of the logotype's own x on every side,
               at full size, so its width fills the sides and its height the top and bottom. */}
-          {[
-            { cx: f.l + CLEAR.x / 2, cy: (ink.t + ink.b) / 2 },
-            { cx: f.r - CLEAR.x / 2, cy: (ink.t + ink.b) / 2 },
-            { cx: (ink.l + ink.r) / 2, cy: f.t + CLEAR.y / 2 },
-            { cx: (ink.l + ink.r) / 2, cy: f.b - CLEAR.y / 2 },
-          ].map((c, i) => (
-            <g key={i} transform={`translate(${c.cx - X_MID.x} ${c.cy - X_MID.y})`} opacity={0.22}>
-              {xPaths().map((d) => (
-                <path key={d} d={d} fill="none" stroke={v.fg} strokeWidth={g.stroke} strokeLinecap="butt" />
-              ))}
-            </g>
-          ))}
+          {[0, 2, 4, 6].map((start, i) => {
+            const c = ring[start];
+            return (
+              <g key={i} transform={`translate(${c.x} ${c.y})`} opacity={0.22}>
+                <g className={`${figId}-o${i}`}>
+                  <g transform={`translate(${-X_MID.x} ${-X_MID.y})`}>
+                    {xPaths().map((d) => (
+                      <path key={d} d={d} fill="none" stroke={v.fg} strokeWidth={g.stroke} strokeLinecap="butt" />
+                    ))}
+                  </g>
+                </g>
+              </g>
+            );
+          })}
           <text {...text} x={f.l + CLEAR.x / 2} y={(ink.t + ink.b) / 2 - CLEAR.y / 2 - 4} textAnchor="middle">
             1x
           </text>

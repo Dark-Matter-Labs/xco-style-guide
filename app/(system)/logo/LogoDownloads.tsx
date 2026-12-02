@@ -76,20 +76,33 @@ export function LogoDownloads() {
 
   return (
     <div className="space-y-8">
-      {/* Preview */}
-      <div
-        className="flex items-center justify-center py-16 px-8"
-        style={{
-          background: active.bg,
-          border: "1px solid var(--border-default)",
-        }}
-      >
-        <Logo
-          variant={variant}
-          lockup={lockup}
-          height={lockup === "endorsed" ? 200 : lockup === "mark" ? 96 : 130}
-          className="max-w-full h-auto"
-        />
+      {/* One thumbnail per downloadable lockup, in the chosen variant. Pick one, then take the file. */}
+      <div role="radiogroup" aria-label="Lockup" className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {LOCKUPS.map((l) => {
+          const on = lockup === l.id;
+          return (
+            <button
+              key={l.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => setLockup(l.id)}
+              className="text-left space-y-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              <span
+                className="flex items-center justify-center p-3 aspect-[3/2]"
+                style={{
+                  background: active.bg,
+                  outline: on ? "2px solid var(--xco-ink)" : "1px solid var(--border-default)",
+                  outlineOffset: on ? 2 : 0,
+                }}
+              >
+                <Logo variant={variant} lockup={l.id} height={80} className="max-w-full h-auto" />
+              </span>
+              <span className="block font-mono text-[0.75rem] leading-[1.4] text-xco-ink">{l.label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Controls */}
@@ -121,27 +134,8 @@ export function LogoDownloads() {
 
         <fieldset className="space-y-3">
           <legend className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink uppercase tracking-widest mb-3">
-            Lockup
+            File
           </legend>
-          {LOCKUPS.map((l) => (
-            <label key={l.id} className="flex items-start gap-3 cursor-pointer">
-              <input
-                type="radio"
-                name="logo-lockup"
-                checked={lockup === l.id}
-                onChange={() => setLockup(l.id)}
-                className="mt-1.5 accent-xco-ink"
-              />
-              <span className="space-y-0.5">
-                <span className="block font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
-                  {l.label}
-                </span>
-                <span className="block font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted">
-                  {l.note}
-                </span>
-              </span>
-            </label>
-          ))}
           <label className="flex items-start gap-3 cursor-pointer">
             <input
               type="checkbox"
