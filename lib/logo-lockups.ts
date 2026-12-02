@@ -69,6 +69,11 @@ export interface Clear {
 export const CLEAR: Clear = { x: g.clearX, y: g.clearY };
 /** ½x: the small gap inside a lockup. */
 export const HALF_X = g.xHeight / 2;
+/**
+ * The logotype's own gap: the ink space from the x to the C. The extended logo
+ * repeats it from the O to the name, so x–C and O–name read as one rhythm.
+ */
+export const LOGO_GAP = g.cCx - g.radius - g.stroke / 2 - (g.xLeft + g.xWidth + (g.xLeft - inkBounds.left));
 /** 1x: the large gap, and the height Dark Matter Labs' stamp takes beside the mark. */
 export const ONE_X = g.xHeight;
 
@@ -372,10 +377,10 @@ function endorsement(p: Paint, labelBaseline: number, left: number = inkBounds.l
   return [label, dmLogo(p, left, labelBaseline + stamp, stamp)];
 }
 
-// The horizontal lockup: three lines in the cap band, ½x right of the O.
+// The horizontal lockup: three lines in the cap band, right of the O by the x–C gap.
 const H_SIZE = 34;
 const H_TRACKING = 1.6;
-const H_GAP = HALF_X;
+const H_GAP = LOGO_GAP;
 // Untracked advance width, left and right side bearings, in em (canvas measureText).
 // `overshoot`, in em: how far a round first letter (C, O) reaches past the flat
 // stem of the E, so the three line starts look aligned rather than measure
@@ -532,7 +537,7 @@ export function lockupLayout(
       parts.push(...lines);
       const right = Math.max(...lines.map((l) => l.ink.r));
       guides.push(
-        { kind: "gapX", from: ink.right, to: left, y: g.capTop - 10, label: "½x" },
+        { kind: "gapX", from: ink.right, to: left, y: g.capTop - 10, label: "x–C" },
         { kind: "lineY", y: g.capTop, from: ink.left - 8, to: right + 8, label: "cap" },
         { kind: "lineY", y: g.baseline, from: ink.left - 8, to: right + 8, label: "baseline" },
       );

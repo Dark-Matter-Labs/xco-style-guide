@@ -11,10 +11,11 @@ import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
 import { HeroIso } from "./HeroIso";
+import { ExtendedConstruction } from "./ExtendedConstruction";
 import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants, X_COLOUR } from "@/lib/logo";
-import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
+import { lockups, coHost, lockupLayout, type Lockup, LOGO_GAP } from "@/lib/logo-lockups";
 
 const MISUSE = [
   { label: "Don't retype it", note: "The mark is drawn geometry, not set type. Never rebuild it in a font." },
@@ -371,6 +372,15 @@ export default function LogoPage() {
               </p>
             </div>
             <LockupSet ids={["horizontal"]} />
+            <div className="space-y-3 max-w-3xl">
+              <p className={LABEL}>Spacing</p>
+              <ExtendedConstruction />
+              <p className={NOTE}>
+                One gap sets the spacing: the space from the x to the C, {Math.round(LOGO_GAP * 10) / 10} units, is
+                repeated from the O to the name. The name&apos;s three lines fill the C and O&apos;s height, cap line to
+                baseline, at equal steps.
+              </p>
+            </div>
             <p className={`${RULE} max-w-2xl`}>
               [rule] Use the logotype alone where the name is already spelled out nearby, and
               the extended logo where it is not. Never set the full name under the logotype.
