@@ -97,7 +97,7 @@ export default function LogoPage() {
   return (
     <>
     {/* The landing: a full-width white band for the title and the opening marks; the page below stays light grey. */}
-    <div style={{ background: "var(--card-bg)" }}>
+    <div style={{ background: "var(--card-bg)", borderBottom: "1px solid var(--border-default)" }}>
       <div className="doc-wrap py-12 space-y-12">
         <header className="flex items-baseline justify-between pb-6">
           <h1 className="doc-display text-xco-ink">Brand Guide</h1>
