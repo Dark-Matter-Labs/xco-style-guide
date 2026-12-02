@@ -33,6 +33,7 @@ The list the nav and the home page share is `lib/instruments.ts`.
 | Asemic | `/asemic` |
 | Notion | `/notion` |
 | Photo | `/photo` (upload up to four photos; halftone or tritone) |
+| Summary | `/summary` (the one-to-three-page summary, to the Publications rules; saves an A4 PDF) |
 | Text Highlight | `/text-highlight` |
 | Token Export | `/design-export` |
 

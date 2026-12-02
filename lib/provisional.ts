@@ -60,6 +60,19 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-26",
+    title: "A Summary instrument that lays the summary out to the Publications rules",
+    target: "Instruments / Summary, home page",
+    href: "/summary",
+    status: "proposed",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "The team's input on xCO's core external assets named the summary the biggest gap. CH-23 gives its rules, but nobody can make one from the guide yet.",
+    previous: "The home page's summary route listed rules and no instrument.",
+    proposed: "A Summary instrument. It fills the CH-23 page in its order: masthead, claim, why now, what we do, proof so far, next step, footer. It adds word budgets for each part. Page two holds what we do not know yet and terms in plain words. Page three holds sources and about. Every field is checked against the plain register, the banned words and US spelling, and each A4 page is checked to fit. The page says draft until it names an owner and a sign-off. It saves an A4 PDF, or copies Markdown.",
+    decision: "Waiting for a named adopter. It depends on CH-23, and reads CH-21 and CH-22 while those are still proposed. The word budgets and pages two and three are first guesses.",
+  },
+  {
     id: "CH-25",
     title: "Papers: one shape for long arguments",
     target: "Foundations / Publications",
