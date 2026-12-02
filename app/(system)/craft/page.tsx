@@ -25,8 +25,20 @@ const TELLS: { tell: string; instead: string; inXco?: string }[] = [
   { tell: "Random 3D (the bonus)", instead: "Motion that answers what a person did, or none." },
 ];
 
+// Named by the team at the brand check-in, 2 December 2026 (proposed in CH-33).
+// These are the ones that cost the most time in xCO's own decks and two-pagers.
+const TEAM_TELLS: { tell: string; instead: string }[] = [
+  { tell: "Labels on labels", instead: "One label above a title, at most. If the title says it, drop the label." },
+  { tell: "Clever names for plain things", instead: "“Contents”, not “Seven parts and an annex”. “The team”, not “Who holds this”. Say what a person would say." },
+  { tell: "Diagrams that fill space", instead: "A diagram adds meaning the words do not, as the frontier diagram does. If it only fills the page, cut it." },
+  { tell: "The same idea drawn a new way each time", instead: "A stack, a logic chain and a cascade each have one drawing. A reader learns it once." },
+  { tell: "Colour with no logic", instead: "The same thing keeps the same colour all the way through, so colour works as a breadcrumb." },
+  { tell: "Everything in a line", instead: "Use the whole page. Think about how the eye moves across and down it." },
+  { tell: "Saying the same thing again", instead: "A contents slide once. A divider only where a reader needs to find a part: a book may need them, a talk rarely does." },
+];
+
 const PROCESS = [
-  "Find the guide. In xCO it is this one, unless an option or position has its own.",
+  "Find the guide. In xCO it is this one, unless an option or position has its own. Paste /rules.txt into the chat or project before you start.",
   "Go wide first. Ask for three directions in two lines each, and choose one.",
   "Write a short brief before building: palette from Field, Signal and Matter, the type scale, the layout, the one bold thing, and the real content with its sources.",
   "Build it, then take a screenshot at laptop and phone width.",
@@ -69,6 +81,26 @@ export default function CraftPage() {
                 <p className={`${SMALL} text-xco-ink`}>{t.instead}</p>
                 {t.inXco ? <p className={`${SMALL} text-xco-dusk-ink`}>{t.inXco}</p> : null}
               </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="team-tells">
+        <h2 id="team-tells" className={H2}>Tells the team named</h2>
+        <p className={`${BODY} max-w-2xl mb-8`}>
+          From the brand check-in of 2 December 2026, where cleaning up drafts was named as the main
+          cost of working with AI. The rules for these are on{" "}
+          <Link href="/rules" className="underline underline-offset-4">Rules</Link>.
+        </p>
+        <ol className="space-y-8 max-w-4xl">
+          {TEAM_TELLS.map((t, i) => (
+            <li key={t.tell} className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 pt-4" style={{ borderTop: "1px solid var(--rule)" }}>
+              <div className="space-y-1">
+                <p className={`${SMALL} text-xco-ink-muted`}>{String(i + 1).padStart(2, "0")}</p>
+                <h3 className={`${SMALL} text-xco-ink uppercase tracking-widest`}>{t.tell}</h3>
+              </div>
+              <p className={`${SMALL} text-xco-ink`}>{t.instead}</p>
             </li>
           ))}
         </ol>

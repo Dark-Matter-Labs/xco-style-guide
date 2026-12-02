@@ -12,20 +12,25 @@ const BODY = "font-body text-[24px] text-xco-ink leading-[26px]";
 const CELL = "font-body text-[18px] leading-[24px] text-xco-ink align-top py-4 pr-6";
 const ROW = { borderTop: "1px solid var(--rule)" };
 
-type Status = "information" | "transformed" | "generated";
+type Status = "information" | "record" | "transformed" | "generated";
 
+// Proposed in CH-31 (brand check-in, 2 December 2026): real photographs in their
+// own colour come first when the point is the world as it is; halftone and
+// tritone become choices; illustrations are drawn by a person.
 const CHOOSING: { need: string; use: string; href: string; tool: { href: string; label: string } | null; status: Status }[] = [
   { need: "A relationship, a quantity, a process or a decision", use: "A native diagram", href: "/diagrams", tool: null, status: "information" },
-  { need: "A real place, person, object or event, in our own photograph", use: "A photograph, halftoned", href: "#photographs", tool: { href: "/photo", label: "Photo · Halftone" }, status: "transformed" },
+  { need: "The world as it is: a place, people at work, an event, the planet", use: "A real photograph, in its own colour", href: "#photographs", tool: null, status: "record" },
+  { need: "Photographs of mixed quality that have to sit together, or texture over meaning", use: "A photograph, halftoned", href: "#photographs", tool: { href: "/photo", label: "Photo · Halftone" }, status: "transformed" },
   { need: "An outside image, an AI output or a moodboard", use: "A tritone, in three palette stops", href: "#photographs", tool: { href: "/photo", label: "Photo · Tritone" }, status: "transformed" },
-  { need: "The planet, or scale", use: "The halftone globe", href: "#photographs", tool: { href: "/event-series", label: "Event Series" }, status: "transformed" },
-  { need: "A state: collapse, storm, arrival, listening", use: "An ASCII field", href: "/ascii", tool: { href: "/event-series", label: "Event Series" }, status: "generated" },
+  { need: "A state: collapse, storm, arrival, listening", use: "An ASCII field, xCO’s main generated texture", href: "/ascii", tool: { href: "/event-series", label: "Event Series" }, status: "generated" },
   { need: "Growth, emergence or turbulence as a process", use: "A grown line or a chaotic system", href: "#fields", tool: { href: "/growth", label: "Growth, Chaos" }, status: "generated" },
   { need: "Language as texture, or the minute a thing was made", use: "Asemic writing", href: "#fields", tool: { href: "/asemic", label: "Asemic" }, status: "generated" },
+  { need: "A scene or a metaphor that no photograph or diagram can show", use: "An illustration, drawn by a person", href: "#illustration", tool: null, status: "information" },
 ];
 
 const STATUS_TEXT: Record<Status, string> = {
-  information: "None: it is information. Its key and source say what it shows.",
+  information: "None: it is information or an illustration. Its key, source or credit says what it shows.",
+  record: "Credit and date: who took it, and when. Name what it shows.",
   transformed: "“Image: a photograph, transformed.” Name what it shows.",
   generated: "“Image: a generated pattern, not a record.”",
 };
@@ -34,7 +39,10 @@ const RULES = [
   "Choose by what the picture must do. To inform, draw a diagram. To witness, use a photograph. To set a state, use a generated field. If it does none of these, use no picture.",
   "Every picture says what it is. Put its status, transformed or generated, in the alt text. Where a reader could mistake one for the other, put it in a caption too.",
   "Never present a generated picture as a record. No AI-generated photorealism of people, places or events.",
-  "Treat every photograph before it goes out. Halftone our own photographs. Tritone outside images and AI outputs, so they sit in the palette. Never place an untreated stock photograph.",
+  "When the point is the world as it is, show it: a real photograph, in its own colour, credited and dated. Real pictures carry life that a field or a diagram cannot.",
+  "Never turn a photograph of living things grey. Black and white reads as loss. Halftone and tritone are choices, for texture or to make mixed photographs sit together, not a step every photograph needs.",
+  "Never place stock photography. Tritone outside images and AI outputs, so they sit in the palette.",
+  "Draw diagrams with AI if you like; draw illustrations with a person. AI can follow the diagram rules. It cannot make an illustration that means something.",
   "One picture leads on a surface. A diagram, a photograph and a field never sit side by side as equals: one leads, and the others step back or go.",
   "Draw diagrams natively, as SVG from the primitives, with their text set as text. Never paste in a screenshot of a diagram.",
   "Keep text off the busy part of a picture. A field quiets behind text; a photograph gives text a calm area or a solid ground.",
@@ -51,8 +59,8 @@ export default function ImagesPage() {
       <section className="max-w-2xl space-y-4">
         <p className={BODY}>
           xCO uses three kinds of picture. A diagram informs: it is drawn from the grammar and can be
-          wrong. A photograph witnesses: it shows something that happened, treated so it sits in the
-          palette. A generated field sets a state: it is made, and it says so.
+          wrong. A photograph witnesses: it shows something that happened, in its own colour or
+          treated so it sits in the palette. A generated field sets a state: it is made, and it says so.
         </p>
         <p className={BODY}>
           This page is where to start. Diagrams and ASCII have their own pages, in the same shape.
@@ -105,10 +113,31 @@ export default function ImagesPage() {
       <section id="photographs" className="max-w-2xl space-y-4 scroll-mt-28">
         <h2 className={`${LABEL} tracking-widest uppercase mb-2`}>Photographs</h2>
         <p className={BODY}>
-          Halftone is for our own photographs: a raster of cells sized by darkness, in ink, ember, ocean,
-          or ocean and dusk overprinted. Tritone is for anything from outside: three palette stops map
-          shadow, midtone and highlight. Both keep the photograph&apos;s own aspect ratio. Crop on purpose,
-          never by stretching.
+          A real photograph, in its own colour, is the first choice when a page or slide is about the
+          world as it is: a place we work in, people doing the work, an event, the planet. Earthrise
+          (Apollo 8, 1968) on the core deck is one. Credit it, date it, and give text a calm area or a
+          solid ground beside it.
+        </p>
+        <p className={BODY}>
+          Halftone and tritone are choices, not steps. Halftone is a raster of cells sized by darkness, in
+          ink, ember, ocean, or ocean and dusk overprinted: use it for texture, or to make photographs of
+          mixed quality sit together. Tritone maps shadow, midtone and highlight to three palette stops:
+          use it for outside images and AI outputs. All keep the photograph&apos;s own aspect ratio. Crop
+          on purpose, never by stretching.
+        </p>
+        <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
+          <span className="text-xco-dusk-ink">[draft]</span> Proposed in{" "}
+          <Link href="/changes" className="underline underline-offset-4">CH-31</Link>. Before it,
+          every photograph had to be halftoned or tritoned.
+        </p>
+      </section>
+
+      <section id="illustration" className="max-w-2xl space-y-4 scroll-mt-28">
+        <h2 className={`${LABEL} tracking-widest uppercase mb-2`}>Illustrations</h2>
+        <p className={BODY}>
+          A diagram follows rules, so AI can draw one well. An illustration is a picture someone means:
+          a scene or a metaphor, such as the field, the fortress and the frontier. AI cannot make one
+          that holds up. Ask a designer, and keep the brief to what the picture must say.
         </p>
       </section>
 

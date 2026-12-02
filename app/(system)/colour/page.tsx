@@ -55,6 +55,37 @@ export default function ColourPage() {
         </p>
       </section>
 
+      {/* Choosing colour. Draft rules from the brand check-in of 2 December 2026,
+          proposed in CH-32 as input to Anahat's colour audit: how to choose, not which hexes. */}
+      <section id="choosing" className="max-w-2xl space-y-4 scroll-mt-28">
+        <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase mb-4">
+          Choosing colour
+        </h2>
+        <p className="font-body text-[24px] text-xco-ink leading-[26px]">
+          The scales below are a spectrum, so xCO can work across many contexts. Most work needs a
+          handful of them. Start small, and reach further only for a job you can name.
+        </p>
+        <ol className="space-y-3">
+          {[
+            "Start from four: paper, ink, one Field blue and the Signal ember. Blues and oranges are what already work.",
+            "The same thing keeps the same colour through the whole piece. If the option foundry is ember on slide two, it is ember on slide twenty. A key says what each colour means.",
+            "Do not give each part of xCO its own colour. The parts change and overlap, and the code would break with them.",
+            "Lead with light grounds. Dark is for a moment, such as a cover, a pause or a statement, not the whole piece. Light, space and colour read as possibility. A dark piece reads as warning.",
+            "The thing to look at gets the strongest colour on the page. Never give the most important item the palest one.",
+            "Life comes from real photographs in their own colour, not from adding swatches.",
+          ].map((rule, i) => (
+            <li key={rule} className="flex items-baseline gap-4">
+              <span className="font-mono text-[0.9375rem] leading-[1.6] text-xco-dusk-ink shrink-0">{String(i + 1).padStart(2, "0")}</span>
+              <span className="font-body text-[24px] text-xco-ink leading-[26px]">{rule}</span>
+            </li>
+          ))}
+        </ol>
+        <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
+          <span className="text-xco-dusk-ink">[draft]</span> Proposed in CH-32 as input to the colour
+          audit Anahat is leading. The palette itself, and a light mode beyond orange and blue, are hers.
+        </p>
+      </section>
+
       <IdentityScales />
 
       {/* Surfaces */}
