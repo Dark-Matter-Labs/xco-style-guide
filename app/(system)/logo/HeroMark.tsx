@@ -12,15 +12,20 @@ import { patternGeometry } from "./PatternFigure";
 
 const layout = lockupLayout("horizontal", "light");
 const lines = layout.parts.filter((p) => p.name.startsWith("Name, line"));
-const frame = layout.frame;
 const [x1, x2] = xPaths();
 const { period: P, row: R } = patternGeometry;
 
 /** The x's centre: where the lattice grows from. */
 const XC = { x: g.xLeft + g.xWidth / 2, y: g.xBase - g.xHeight / 2 };
 
-/** The stage: the lockup with room around it for the lattice to spread into. */
-const STAGE = { l: frame.l - P * 0.6, t: frame.t - R * 0.45, r: frame.r + P * 0.35, b: frame.b + R * 0.45 };
+
+/**
+ * The stage: whole lattice steps (half a period) out from the x, so every edge of
+ * the box lies on the lattice and the lines meet the edges at crossings. Three
+ * steps left of the x, seven right (room for the name), two above and below.
+ */
+const STEP = { x: P / 2, y: R / 2 };
+const STAGE = { l: XC.x - 3 * STEP.x, t: XC.y - 2 * STEP.y, r: XC.x + 7 * STEP.x, b: XC.y + 2 * STEP.y };
 const SW = STAGE.r - STAGE.l;
 const SH = STAGE.b - STAGE.t;
 /** Shift that centres xCO alone on the stage while the name is hidden. */
@@ -145,7 +150,7 @@ const CSS = `
 
 export function HeroMark() {
   return (
-    <div className="py-8 text-xco-ink">
+    <div className="text-xco-ink">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <svg
         className="hm"
