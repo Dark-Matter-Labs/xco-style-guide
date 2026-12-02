@@ -36,7 +36,7 @@ const TASKS: { making: string; note: string; rules: Href[]; tools: Href[]; open?
   { making: "A deck to be read", note: "A knowledge book: the whole argument, with sources, read alone.", rules: [{ href: "/publications#decks", label: "Publications: decks" }, section("/diagrams"), section("/tone")], tools: [{ href: deckLink.href, label: "xCO deck ↗" }] },
   { making: "A keynote for a stage", note: "One idea per slide; the speaker carries the argument.", rules: [{ href: "/publications#decks", label: "Publications: decks" }, section("/images"), section("/ascii")], tools: [] },
   { making: "A summary or one-pager", note: "One to three pages that stand on their own and invite a follow-up.", rules: [section("/publications"), section("/tone"), section("/diagrams")], tools: [] },
-  { making: "A paper or publication", note: "Fixed pages: margins, type and running heads.", rules: [section("/grid"), section("/typography"), section("/tone")], tools: [], open: true },
+  { making: "A paper", note: "A long argument with its evidence: a web page that prints to A4.", rules: [{ href: "/publications#papers", label: "Publications: papers" }, section("/grammar"), section("/components")], tools: [] },
   { making: "A diagram", note: "Drawn from the grammar, so it can be checked.", rules: [section("/diagrams"), section("/grammar"), section("/colour")], tools: [] },
   { making: "An event or social card", note: "One card per format, with the logo, a template and an image.", rules: [section("/images"), section("/ascii"), section("/logo")], tools: [instrument("/event-series")] },
   { making: "A picture for a page", note: "Choose by what it must do: inform, witness or set a state.", rules: [section("/images"), section("/ascii")], tools: [instrument("/photo"), instrument("/growth"), instrument("/chaos"), instrument("/asemic")] },
@@ -47,7 +47,7 @@ const TASKS: { making: string; note: string; rules: Href[]; tools: Href[]; open?
 // What the next version of the guide has to settle (raised 1 Dec 2026).
 const OPEN: { title: string; note: string; started?: Href }[] = [
   { title: "Generative motion: when, and when not", note: "Today only the ASCII and AI pages say anything: motion answers the reader, or there is none. It needs its own rules." },
-  { title: "Decks and publications", note: "Margins, type scale and grids for fixed pages. The grid and type pages are written for the web. Started: Publications has draft rules for the summary and for both kinds of deck, the knowledge book and the keynote. Papers come next.", started: section("/publications") },
+  { title: "Decks and publications", note: "Margins, type scale and grids for fixed pages. The grid and type pages are written for the web. Drafted: Publications has rules for the summary, both kinds of deck, and papers, waiting to be adopted.", started: section("/publications") },
   { title: "Images and native diagrams", note: "Started: Images now says which picture to use and how each says what it is.", started: section("/images") },
   { title: "One system across media", note: "Web, decks, papers and cards should read as one thing, not as separate projects. Much of it is first opened on a phone, from a link in WhatsApp or Signal: the link preview, the PDF and the smallest text have to work there." },
 ];

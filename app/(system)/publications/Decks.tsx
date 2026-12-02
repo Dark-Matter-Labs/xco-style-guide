@@ -1,13 +1,9 @@
 import Link from "next/link";
+import { BODY, CELL, LABEL, LINK, ROW, RuleList, SpecList, SUBHEAD, type Rule } from "./shared";
 
 // Two kinds of deck, because a deck is either read alone or spoken over, and
 // the two fail in opposite ways. Draft rules, proposed in CH-24.
 
-const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
-const BODY = "font-body text-[24px] text-xco-ink leading-[26px]";
-const CELL = "font-body text-[18px] leading-[24px] text-xco-ink align-top py-4 pr-6";
-const ROW = { borderTop: "1px solid var(--rule)" };
-const LINK = "underline underline-offset-4";
 
 // The 16:9 canvas in px. Margins and gutter are Fibonacci; the text column is
 // the golden split of the width inside the margins (1076 / 1742 ≈ 0.618).
@@ -75,7 +71,7 @@ const SHARED: { what: string; value: string }[] = [
   { what: "Colour", value: "One ember accent per slide, at most." },
 ];
 
-const RULES: { text: string; change?: string }[] = [
+const RULES: Rule[] = [
   { text: "Decide first which deck you are making. A deck is read alone or spoken over, never both: a keynote sent as a PDF says too little, and a knowledge book on stage says too much." },
   { text: "Both come from one master: the same canvas, margins, type and colour. A version for one audience swaps sections, not styles." },
   { text: "In a knowledge book, every title is a sentence that states the slide's point. Read only the titles and the argument still holds." },
@@ -117,7 +113,7 @@ export function Decks() {
       </div>
 
       <div>
-        <h3 className={`${LABEL} tracking-widest uppercase mb-6`}>Two kinds, side by side</h3>
+        <h3 className={SUBHEAD}>Two kinds, side by side</h3>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
@@ -142,30 +138,13 @@ export function Decks() {
       </div>
 
       <div className="max-w-3xl">
-        <h3 className={`${LABEL} tracking-widest uppercase mb-6`}>Shared measurements</h3>
-        <dl className="space-y-4">
-          {SHARED.map((s) => (
-            <div key={s.what} className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-6">
-              <dt className={LABEL}>{s.what}</dt>
-              <dd className="font-body text-[20px] leading-[26px] text-xco-ink">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <h3 className={SUBHEAD}>Shared measurements</h3>
+        <SpecList specs={SHARED} />
       </div>
 
       <div className="pb-12">
-        <h3 className={`${LABEL} tracking-widest uppercase mb-6`}>Deck rules</h3>
-        <ul className="space-y-3 max-w-2xl">
-          {RULES.map((rule, i) => (
-            <li key={rule.text} className="flex items-baseline gap-4">
-              <span className={`${LABEL} text-xco-dusk-ink shrink-0`}>{String(i + 1).padStart(2, "0")}</span>
-              <span className={BODY}>
-                {rule.text}
-                {rule.change && <> <Link href="/changes" className={`${LABEL} ${LINK}`}>{rule.change}, proposed</Link></>}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <h3 className={SUBHEAD}>Deck rules</h3>
+        <RuleList rules={RULES} />
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink-muted mt-8 max-w-2xl">
           Motion in keynotes beyond cuts and builds waits for its own rules: see{" "}
           <Link href="/#open" className={LINK}>open questions</Link>.
