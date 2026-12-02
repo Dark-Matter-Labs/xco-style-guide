@@ -33,14 +33,18 @@ export function PatternFigure({
   cols = 3,
   rows = 2,
   withCO = true,
+  brick = false,
 }: {
   variant?: LogoVariant;
   cols?: number;
   rows?: number;
   /** Off: the grid alone, the x's and their lines, with the cells left open. */
   withCO?: boolean;
+  /** Red bricks: the cells filled in the x's red, the x's and lines in ink, the CO in white. */
+  brick?: boolean;
 }) {
-  const v = logoVariants.find((x) => x.id === variant)!;
+  const base = logoVariants.find((x) => x.id === variant)!;
+  const v = brick ? { ...base, bg: base.xFg, xFg: "#101F2D", fg: "#FFFFFF", label: "Red brick" } : base;
   const W = cols * PERIOD;
   const H = rows * ROW;
   // Nodes (x crossings) sit at (k·P, j·R) and (k·P + P/2, j·R + R/2).
