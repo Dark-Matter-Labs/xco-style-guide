@@ -60,6 +60,30 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-22",
+    title: "Every public asset has one home, one owner and one named sign-off",
+    target: "Practice / Changes",
+    href: "/changes",
+    status: "proposed",
+    proposedBy: "Dino",
+    date: "2026-12-02",
+    why: "Raised in the team's input on xCO's core external assets, logged by Gurden. The website, decks and papers are in four or five styles, partly because each exists in several copies with no owner.",
+    proposed: "The guide keeps a short register of public assets: the website, the deck, the summary, the papers. Each has one home, one owner, and one named person who signs it off before it goes out. Everything else is a working draft. The same rule this page already applies to the guide: nothing is adopted without a name.",
+    decision: "Waiting for a named adopter.",
+  },
+  {
+    id: "CH-21",
+    title: "Every risk is paired with the future it protects",
+    target: "Voice / Tone",
+    href: "/tone",
+    status: "proposed",
+    proposedBy: "Robyn",
+    date: "2026-12-02",
+    why: "Raised in the team's input on xCO's core external assets, logged by Gurden. Material that dwells on cascading risk and volatility, with no picture of what xCO works towards, reads as alarm, not as a case for action.",
+    proposed: "Where a page, slide or paper names a risk, it also names the future that acting on it keeps open, as concretely as the risk itself. Coined terms get a plain explanation the first time they appear.",
+    decision: "Waiting for a named adopter.",
+  },
+  {
     id: "CH-20",
     title: "An Imagery group, and a home page that starts from the task",
     target: "Home page / navigation / Images, Diagrams, ASCII, Designing with AI",
