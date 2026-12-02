@@ -92,12 +92,40 @@ function LockupSet({ ids, logic = true }: { ids: Lockup[]; logic?: boolean }) {
   );
 }
 
+/** The brand guide's own contents, shown top left. */
+const BRAND_NAV: { label: string; href?: string }[] = [
+  { label: "Logo", href: "#logo" },
+  { label: "Partnerships", href: "#with-dml" },
+  { label: "Typography", href: "/typography" },
+  { label: "Colours", href: "/colour" },
+  { label: "Patterns", href: "#pattern" },
+  { label: "Image treatment" },
+];
+
 export default function LogoPage() {
   const g = logoGeometry;
 
   return (
     <>
     <div className="doc-wrap py-12 space-y-12">
+      {/* Brand guide contents, top left. Typography and Colours live on their own pages; image treatment is still to be written. */}
+      <nav aria-label="Brand guide contents">
+        <ul className="font-body text-[0.9375rem] leading-[1.7] text-xco-ink">
+          {BRAND_NAV.map((item) => (
+            <li key={item.label}>
+              {item.href ? (
+                <a href={item.href} className="underline-offset-4 hover:underline">
+                  {item.label}
+                </a>
+              ) : (
+                <span className="text-xco-ink-muted">
+                  {item.label} <span className="font-mono text-xs">[to come]</span>
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
       <header className="flex items-baseline justify-between pb-6">
         <h1 className="doc-display text-xco-ink" style={{ fontFamily: "var(--font-body)", letterSpacing: "-0.03em" }}>×CO Brand Guide</h1>
         <WIP variant="version" />
@@ -138,7 +166,7 @@ export default function LogoPage() {
       </section>
 
       {/* The logo and its alternatives */}
-      <section className="space-y-8">
+      <section id="logo" className="space-y-8">
         <div className="space-y-2">
           <h2 className={H2}>Logo</h2>
           <p className={LEDE}>
