@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { WIP } from "@/components/WIP";
+import { Decks } from "./Decks";
 
 // Fixed pages: the summary first, because the team named it the biggest gap
-// (core external assets input, Nov 2026). Decks and papers join this page later.
-// Every rule here is a draft until CH-23 is adopted.
+// (core external assets input, Nov 2026). Then the two kinds of deck, in Decks.tsx.
+// Papers join later. Every rule here is a draft until CH-23 and CH-24 are adopted.
 
 const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 const BODY = "font-body text-[24px] text-xco-ink leading-[26px]";
@@ -101,17 +102,22 @@ export default function PublicationsPage() {
 
       <section className="max-w-2xl space-y-4">
         <p className={BODY}>
-          Fixed pages: things sent as a file and read as a whole. This page starts with the summary,
-          the one to three pages that introduce xCO on their own. Decks and papers follow.
+          Fixed pages: things sent as a file and read as a whole. This page covers the summary, the
+          one to three pages that introduce xCO on their own, and the two kinds of deck. Papers follow.
         </p>
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
           <span className="text-xco-dusk-ink">[draft]</span> Every rule here is proposed in{" "}
-          <Link href="/changes" className={LINK}>CH-23</Link> and stays provisional until someone adopts it.
+          <Link href="/changes" className={LINK}>CH-23</Link> and{" "}
+          <Link href="/changes" className={LINK}>CH-24</Link>, and stays provisional until someone adopts it.
         </p>
+        <nav aria-label="On this page" className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink flex gap-6">
+          <a href="#summary" className={LINK}>The summary</a>
+          <a href="#decks" className={LINK}>Decks</a>
+        </nav>
       </section>
 
       <section id="summary" className="scroll-mt-28 space-y-10">
-        <h2 className={`${LABEL} tracking-widest uppercase`}>The summary</h2>
+        <h2 className="font-display text-[36px] leading-[40px] text-xco-ink">The summary</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-10 items-start">
           <div className="space-y-4 max-w-xl">
@@ -121,7 +127,7 @@ export default function PublicationsPage() {
               next step, and asks for nothing it does not explain.
             </p>
             <p className={BODY}>
-              It is not the deck, and it is not the investor annex, which is sent on request.
+              It is not a deck, and it is not the investor annex, which is sent on request.
             </p>
           </div>
           <PageSchematic />
@@ -129,7 +135,7 @@ export default function PublicationsPage() {
       </section>
 
       <section id="order" className="scroll-mt-28">
-        <h2 className={`${LABEL} tracking-widest uppercase mb-6`}>What goes where</h2>
+        <h3 className={`${LABEL} tracking-widest uppercase mb-6`}>What goes where</h3>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
@@ -153,7 +159,7 @@ export default function PublicationsPage() {
       </section>
 
       <section id="specs" className="max-w-3xl scroll-mt-28">
-        <h2 className={`${LABEL} tracking-widest uppercase mb-6`}>Measurements</h2>
+        <h3 className={`${LABEL} tracking-widest uppercase mb-6`}>Summary measurements</h3>
         <dl className="space-y-4">
           {SPECS.map((s) => (
             <div key={s.what} className="grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-6">
@@ -164,8 +170,8 @@ export default function PublicationsPage() {
         </dl>
       </section>
 
-      <section id="rules" className="pb-12 scroll-mt-28">
-        <h2 className={`${LABEL} tracking-widest uppercase mb-6`}>Rules</h2>
+      <section id="rules" className="scroll-mt-28">
+        <h3 className={`${LABEL} tracking-widest uppercase mb-6`}>Summary rules</h3>
         <ul className="space-y-3 max-w-2xl">
           {RULES.map((rule, i) => (
             <li key={rule.text} className="flex items-baseline gap-4">
@@ -178,6 +184,8 @@ export default function PublicationsPage() {
           ))}
         </ul>
       </section>
+
+      <Decks />
     </div>
   );
 }

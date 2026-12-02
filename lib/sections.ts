@@ -29,7 +29,7 @@ export const sectionGroups: SectionGroup[] = [
       { href: "/typography", label: "Type", title: "Typography", blurb: "Display tight and negative, labels wide and positive." },
       { href: "/colour", label: "Colour", title: "Colour", blurb: "Field, Signal, Matter. Chalk paper, one ember." },
       { href: "/grid", label: "Grid", title: "Grid", blurb: "Golden ratio, Fibonacci spacing, 12 and 24 columns." },
-      { href: "/publications", label: "PDFs", title: "Publications", blurb: "Fixed pages, starting with the one-to-three-page summary." },
+      { href: "/publications", label: "Decks", title: "Publications", blurb: "The one-to-three-page summary, and decks to read or to present." },
     ],
   },
   {
