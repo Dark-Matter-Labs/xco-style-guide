@@ -96,26 +96,27 @@ export default function LogoPage() {
   const g = logoGeometry;
 
   return (
-    <div className="doc-wrap py-12 space-y-24">
-      <header className="flex items-baseline justify-between pb-6">
-        <h1 className="doc-display text-xco-ink">Brand Guide</h1>
-        <WIP variant="version" />
-      </header>
-
-      {/* Hero */}
-      <section className="space-y-12">
+    <>
+    {/* The landing: a full-width white band for the title and the opening marks; the page below stays light grey. */}
+    <div style={{ background: "var(--card-bg)" }}>
+      <div className="doc-wrap py-12 space-y-12">
+        <header className="flex items-baseline justify-between pb-6">
+          <h1 className="doc-display text-xco-ink">Brand Guide</h1>
+          <WIP variant="version" />
+        </header>
         <div className="space-y-2">
           <p className={NOTE}>Option A — hover: the lines grow out of the x into a grid</p>
-          <div style={{ background: "var(--card-bg)" }}>
-            <HeroMark />
-          </div>
+          <HeroMark />
         </div>
         <div className="space-y-2">
           <p className={NOTE}>Option B — hover: the x turns into a + and back</p>
-          <div style={{ background: "var(--card-bg)" }}>
-            <HeroMarkPlus />
-          </div>
+          <HeroMarkPlus />
         </div>
+      </div>
+    </div>
+    <div className="doc-wrap py-12 space-y-24">
+      {/* Hero */}
+      <section className="space-y-12">
         <IntroBoard />
 
         <div className="max-w-2xl space-y-4">
@@ -517,5 +518,6 @@ export default function LogoPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }
