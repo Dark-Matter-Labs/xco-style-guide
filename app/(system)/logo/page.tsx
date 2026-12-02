@@ -10,6 +10,7 @@ import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
+import { HeroMarkPlus } from "./HeroMarkPlus";
 import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure, NAME_RAMP } from "./PatternFigure";
 import { logoVariants } from "@/lib/logo";
@@ -103,7 +104,14 @@ export default function LogoPage() {
 
       {/* Hero */}
       <section className="space-y-12">
-        <HeroMark />
+        <div className="space-y-2">
+          <p className={NOTE}>Option A — hover: the lines grow out of the x into a grid</p>
+          <HeroMark />
+        </div>
+        <div className="space-y-2">
+          <p className={NOTE}>Option B — hover: the x turns into a + and back</p>
+          <HeroMarkPlus />
+        </div>
         <IntroBoard />
 
         <div className="max-w-2xl space-y-4">
