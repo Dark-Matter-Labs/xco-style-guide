@@ -13,7 +13,7 @@ import { HeroMark } from "./HeroMark";
 import { HeroMarkPlus } from "./HeroMarkPlus";
 import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure, NAME_RAMP } from "./PatternFigure";
-import { logoVariants } from "@/lib/logo";
+import { logoVariants, X_COLOUR } from "@/lib/logo";
 import { lockups, coHost, lockupLayout, type Lockup } from "@/lib/logo-lockups";
 
 const MISUSE = [
@@ -199,6 +199,21 @@ export default function LogoPage() {
             and every crossing is the logo&apos;s own x, its centrelines running on as a 1 pt line. Slope and spacing come from the logotype.
           </p>
         </div>
+        {/* The pattern's three colours. */}
+        <ul className="flex flex-wrap gap-6">
+          {[
+            { name: "White", hex: "#FFFFFF" },
+            { name: "Deep blue", hex: "#101F2D" },
+            { name: "Red", hex: X_COLOUR },
+          ].map((c) => (
+            <li key={c.name} className="space-y-2">
+              <div className="w-28 h-28" style={{ background: c.hex, border: "1px solid var(--border-default)" }} />
+              <p className={NOTE}>
+                {c.name} · {c.hex}
+              </p>
+            </li>
+          ))}
+        </ul>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <PatternFigure variant="light" />
           <PatternFigure variant="dark" />
