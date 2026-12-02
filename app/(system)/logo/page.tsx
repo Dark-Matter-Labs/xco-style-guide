@@ -106,11 +106,15 @@ export default function LogoPage() {
       <section className="space-y-12">
         <div className="space-y-2">
           <p className={NOTE}>Option A — hover: the lines grow out of the x into a grid</p>
-          <HeroMark />
+          <div style={{ background: "var(--card-bg)" }}>
+            <HeroMark />
+          </div>
         </div>
         <div className="space-y-2">
           <p className={NOTE}>Option B — hover: the x turns into a + and back</p>
-          <HeroMarkPlus />
+          <div style={{ background: "var(--card-bg)" }}>
+            <HeroMarkPlus />
+          </div>
         </div>
         <IntroBoard />
 

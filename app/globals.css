@@ -201,6 +201,7 @@
      proposed); paper, the warm chalk, stays the ground of logo canvases,
      cards and figures. */
   --page-bg:              #FAFAFA;  /* a very light grey, 2 Dec 2026 */
+  --card-bg:              #FFFFFF;  /* white panels on the light grey page */
 
   /* xCO surface — warm paper system */
   --xco-paper:            #F6F1E5;  /* MATTER 50 — chalk */
@@ -324,6 +325,7 @@
 [data-mode="dark"] {
   /* Surface */
   --page-bg:              #101F2D;  /* the page follows dark paper */
+  --card-bg:              #152939;  /* FIELD 900, a step up from the page */
   --xco-paper:            #101F2D;  /* FIELD 950 — 8.1 dark editorial */
   --xco-paper-raised:     #152939;  /* FIELD 900 */
   --xco-paper-quiet:      #101F24;  /* MATTER 950 */
