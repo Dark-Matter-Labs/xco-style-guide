@@ -5,13 +5,16 @@ import { BODY, CELL, LABEL, LINK, ROW, RuleList, SpecList, SUBHEAD, type Rule } 
 // the two fail in opposite ways. Draft rules, proposed in CH-24.
 
 
-// The 16:9 canvas in px. Margins and gutter are Fibonacci; the text column is
-// the golden split of the width inside the margins (1076 / 1742 ≈ 0.618).
+// The 16:9 canvas in px. Margins match the core deck (CH-34); the page number
+// sits in the bottom margin, FOOT px from the edge. The gutter is Fibonacci and
+// the text column is the golden split of the width inside the margins
+// (1107 / 1792 ≈ 0.618).
 const SLIDE = { w: 1920, h: 1080 };
-const MX = 89;
-const MY = 55;
+const MX = 64;
+const MY = 64;
+const FOOT = 24;
 const GUTTER = 34;
-const TEXT_W = 1076;
+const TEXT_W = 1107;
 const SIDE_X = MX + TEXT_W + GUTTER;
 const SIDE_W = SLIDE.w - MX - SIDE_X;
 
@@ -21,12 +24,12 @@ const BOOK: Zone[] = [
   { x: MX, y: MY, w: SLIDE.w - 2 * MX, h: 110, name: "Title: the slide's point, as a sentence" },
   { x: MX, y: 200, w: TEXT_W, h: 760, name: "Argument, diagram or table" },
   { x: SIDE_X, y: 200, w: SIDE_W, h: 760, name: "Sources and notes" },
-  { x: MX, y: 990, w: SLIDE.w - 2 * MX, h: 35, name: "" },
+  { x: MX, y: SLIDE.h - FOOT - 35, w: SLIDE.w - 2 * MX, h: 35, name: "" },
 ];
 
 const KEYNOTE: Zone[] = [
   { x: MX, y: 380, w: TEXT_W, h: 260, name: "One statement, 15 words at most" },
-  { x: MX, y: 990, w: 160, h: 35, name: "" },
+  { x: MX, y: SLIDE.h - FOOT - 35, w: 160, h: 35, name: "" },
 ];
 
 function SlideSchematic({ zones, dark, label }: { zones: Zone[]; dark?: boolean; label: string }) {
@@ -53,7 +56,7 @@ const COMPARE: { aspect: string; book: string; keynote: string }[] = [
   { aspect: "Words per slide", book: "Up to about 120.", keynote: "15 at most, and never a bullet list." },
   { aspect: "Title", book: "A sentence that states the slide's point. Serif, 56 px.", keynote: "The slide is the statement. Serif, 100 px, tracked tight." },
   { aspect: "Text", book: "Sans, 28 px. Nothing below 18 px.", keynote: "Sans, 40 px, for one supporting line. Nothing the room must read below 40 px." },
-  { aspect: "Columns", book: "Text column 1076 px, side column 632 px for sources and notes.", keynote: "One column on the left. The rest of the slide stays empty." },
+  { aspect: "Columns", book: "Text column 1107 px, side column 651 px for sources and notes.", keynote: "One column on the left. The rest of the slide stays empty." },
   { aspect: "Pictures", book: "Diagrams and tables in full detail. One leads per slide.", keynote: "One picture or one simplified diagram. A generated field may fill the slide as ground." },
   { aspect: "Ground", book: "Light.", keynote: "Light or dark. Dark suits a dark room." },
   { aspect: "Sources", book: "On the slide, beside the claim.", keynote: "In the speaker notes, and in what is sent afterwards." },
@@ -65,7 +68,7 @@ const COMPARE: { aspect: string; book: string; keynote: string }[] = [
 
 const SHARED: { what: string; value: string }[] = [
   { what: "Canvas", value: "16:9, 1920 × 1080 px." },
-  { what: "Margins", value: "89 px left and right, 55 px top and bottom." },
+  { what: "Margins", value: "64 px on every side. The page number sits in the bottom margin, 24 px from the edge, aligned to the right margin." },
   { what: "Gutter", value: "34 px." },
   { what: "Faces", value: "Serif for titles and statements, sans for everything else." },
   { what: "Colour", value: "One ember accent per slide, at most." },
