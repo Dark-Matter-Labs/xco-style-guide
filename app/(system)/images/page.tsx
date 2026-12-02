@@ -117,7 +117,8 @@ export default function ImagesPage() {
         <p className={BODY}>
           A field is made by a rule, not taken from the world. The ASCII fields, grown lines, chaotic
           systems and asemic writing all follow the ASCII page&apos;s rules: one accent, quiet behind
-          text, ground and not content, and motion only where it answers the reader.
+          text, ground and not content. When one may move is on{" "}
+          <Link href="/motion" className="underline underline-offset-4">Motion</Link>.
         </p>
       </section>
 

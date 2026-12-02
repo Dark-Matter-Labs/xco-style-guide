@@ -60,6 +60,18 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-27",
+    title: "Generative motion: when a field moves, and when it stays still",
+    target: "Imagery / Motion",
+    href: "/motion",
+    status: "proposed",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "What the guide said about motion was spread across the ASCII page, the x's rules, the motion accessibility rule and the deck rules, and none of it said when a generated field should not move at all.",
+    proposed: "A Motion page in the Imagery group. Motion answers the reader, the speaker, or a feed that moves anyway; otherwise a field is a chosen still. Surface by surface: web fields follow scroll and settle under text; cards loop for 8 seconds at 30 fps; keynotes move only behind hold slides; diagrams, summaries, knowledge books, papers, email and chat do not move. Nothing unprompted runs past five seconds without a pause, nothing flashes more than three times a second, and one thing moves at a time.",
+    decision: "Waiting for a named adopter.",
+  },
+  {
     id: "CH-26",
     title: "A Summary instrument that lays the summary out to the Publications rules",
     target: "Instruments / Summary, home page",
