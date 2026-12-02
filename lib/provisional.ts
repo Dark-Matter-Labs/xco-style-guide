@@ -60,6 +60,18 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-23",
+    title: "Rules for the one-to-three-page summary",
+    target: "Foundations / Publications",
+    href: "/publications",
+    status: "proposed",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "The team named the short summary the biggest gap among xCO's public materials, and most readers open it on a phone from a chat. The guide's grid and type pages were written for the web and said nothing about fixed pages.",
+    proposed: "A new Publications page. The summary is A4, one to three pages, with 21 mm margins, a 55 mm side column and a 105 mm text column. Body at 11 pt and nothing below 8 pt. A fixed order: masthead, claim, why now, what we do, proof so far, next step, footer. Ten rules, two of which depend on CH-21 and CH-22.",
+    decision: "Waiting for a named adopter.",
+  },
+  {
     id: "CH-22",
     title: "Every public asset has one home, one owner and one named sign-off",
     target: "Practice / Changes",

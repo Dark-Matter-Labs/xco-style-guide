@@ -34,7 +34,7 @@ const instrument = (href: string): Href => {
 // Start from the thing being made: each route names the rules and the instrument.
 const TASKS: { making: string; note: string; rules: Href[]; tools: Href[]; open?: boolean }[] = [
   { making: "A deck or slides", note: "Start from the deck; set slides to the grid and the type scale.", rules: [section("/grid"), section("/typography"), section("/colour")], tools: [{ href: deckLink.href, label: "xCO deck ↗" }], open: true },
-  { making: "A summary or one-pager", note: "One to three pages that stand on their own and invite a follow-up.", rules: [section("/typography"), section("/tone"), section("/diagrams")], tools: [], open: true },
+  { making: "A summary or one-pager", note: "One to three pages that stand on their own and invite a follow-up.", rules: [section("/publications"), section("/tone"), section("/diagrams")], tools: [] },
   { making: "A paper or publication", note: "Fixed pages: margins, type and running heads.", rules: [section("/grid"), section("/typography"), section("/tone")], tools: [], open: true },
   { making: "A diagram", note: "Drawn from the grammar, so it can be checked.", rules: [section("/diagrams"), section("/grammar"), section("/colour")], tools: [] },
   { making: "An event or social card", note: "One card per format, with the logo, a template and an image.", rules: [section("/images"), section("/ascii"), section("/logo")], tools: [instrument("/event-series")] },
@@ -46,7 +46,7 @@ const TASKS: { making: string; note: string; rules: Href[]; tools: Href[]; open?
 // What the next version of the guide has to settle (raised 1 Dec 2026).
 const OPEN: { title: string; note: string; started?: Href }[] = [
   { title: "Generative motion: when, and when not", note: "Today only the ASCII and AI pages say anything: motion answers the reader, or there is none. It needs its own rules." },
-  { title: "Decks and publications", note: "Margins, type scale and grids for fixed pages. The grid and type pages are written for the web. First the one-to-three-page summary, then one core deck with variants for each audience." },
+  { title: "Decks and publications", note: "Margins, type scale and grids for fixed pages. The grid and type pages are written for the web. Started: Publications has draft rules for the summary. One core deck with variants for each audience comes next.", started: section("/publications") },
   { title: "Images and native diagrams", note: "Started: Images now says which picture to use and how each says what it is.", started: section("/images") },
   { title: "One system across media", note: "Web, decks, papers and cards should read as one thing, not as separate projects. Much of it is first opened on a phone, from a link in WhatsApp or Signal: the link preview, the PDF and the smallest text have to work there." },
 ];
