@@ -97,19 +97,20 @@ export default function LogoPage() {
 
   return (
     <>
-    {/* The landing: a full-width white band for the title and the opening marks; the page below stays light grey. */}
-    <div style={{ background: "var(--card-bg)", borderBottom: "1px solid var(--border-default)" }}>
-      <div className="doc-wrap py-12 space-y-12">
-        <header className="flex items-baseline justify-between pb-6">
-          <h1 className="doc-display text-xco-ink">Brand Guide</h1>
-          <WIP variant="version" />
-        </header>
+    <div className="doc-wrap py-12 space-y-12">
+      <header className="flex items-baseline justify-between pb-6">
+        <h1 className="doc-display text-xco-ink">Brand Guide</h1>
+        <WIP variant="version" />
+      </header>
+      {/* The two landing animations, each in its own white rectangle on the page grey. */}
+      <div style={{ background: "var(--card-bg)" }}>
         <HeroMark />
       </div>
+      <div style={{ background: "var(--card-bg)" }}>
+        <HeroIso />
+      </div>
     </div>
-    <div className="doc-wrap py-12 space-y-24">
-      {/* The second landing animation, on the page grey: xCO lies down and the ground is drawn beneath it. */}
-      <HeroIso />
+    <div className="doc-wrap pb-12 space-y-24">
 
       {/* Hero */}
       <section className="space-y-12">
