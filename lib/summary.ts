@@ -14,7 +14,7 @@
 //   - CH-22: one owner and one named sign-off (proposed, Dino).
 //
 // What this file adds, and the team has not agreed: the word budgets, and
-// what pages two and three hold (CH-25, proposed).
+// what pages two and three hold (CH-26, proposed).
 
 import { bannedWords, spellingCorrections, uncertaintyMarkers } from "@/lib/design-tokens";
 import { steLint } from "@/lib/ste";
@@ -61,7 +61,7 @@ export interface Summary {
   about: string;
 }
 
-/** Word budgets: the page fits because each part has one. First guesses (CH-25). */
+/** Word budgets: the page fits because each part has one. First guesses (CH-26). */
 export const limits = {
   title: 10,
   claim: 30,

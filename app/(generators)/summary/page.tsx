@@ -19,7 +19,7 @@ export default function SummaryPage() {
           the banned words and US spelling. The diagram is drawn from the <Link href="/diagrams" className="underline underline-offset-4">diagram grammar</Link>.
         </p>
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink-muted max-w-[70ch]">
-          The measurements are CH-23 and the word budgets and pages two and three are CH-25. Both are proposed, so this is a first draft for the
+          The measurements are CH-23 and the word budgets and pages two and three are CH-26. Both are proposed, so this is a first draft for the
           team to change: <Link href="/changes" className="underline underline-offset-4">Changes</Link>.
         </p>
         <details>
