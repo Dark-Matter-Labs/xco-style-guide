@@ -60,6 +60,20 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-29",
+    title: "Link previews: the guide shows a card when shared",
+    target: "Site / link previews",
+    href: "/",
+    status: "adopted",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "The team's asset input asked for things that work when shared on phones. A link to the guide in WhatsApp, Signal, Slack or LinkedIn showed only a title and description, with no image.",
+    previous: "Title and description only. No Open Graph or Twitter card image.",
+    proposed: "A 1200 × 630 preview card: the xCO mark with the orange x, “Living style guide” in Untitled Serif, the address and the Dark Matter Labs endorsement strip. npm run og redraws it from the logo geometry, and fails above 250 KB, because WhatsApp drops preview images over about 300 KB.",
+    decision: "Adopted by Gurden, 2 Dec 2026 (merged in PR #80). Logged afterwards.",
+    respond: PR(80),
+  },
+  {
     id: "CH-28",
     title: "One system across media: constants, a side-by-side table and a check",
     target: "Practice / One system across media",
@@ -70,6 +84,7 @@ export const changeLog: ChangeRecord[] = [
     why: "The website, decks and papers are in four or five styles. The rules for each medium now exist, but on separate pages, so nobody could see them side by side or check a new asset against all of them.",
     proposed: "A page in Practice. It lists what never changes (the logo, two faces and their jobs, type behaviour, colour and one ember, proportion, pictures, motion, voice, epistemic marks). It sets every medium side by side: canvas, margin, title, text, smallest text, ground and motion. It ends with an eight-point check to run before anything goes out, including opening the link on a phone from a chat. It names three gaps it does not settle.",
     decision: "Waiting for a named adopter. It restates the figures of CH-23, CH-24, CH-25 and CH-27, and reads CH-21 and CH-22, all still proposed.",
+    respond: PR(86),
   },
   {
     id: "CH-27",
@@ -82,6 +97,7 @@ export const changeLog: ChangeRecord[] = [
     why: "What the guide said about motion was spread across the ASCII page, the x's rules, the motion accessibility rule and the deck rules, and none of it said when a generated field should not move at all.",
     proposed: "A Motion page in the Imagery group. Motion answers the reader, the speaker, or a feed that moves anyway; otherwise a field is a chosen still. Surface by surface: web fields follow scroll and settle under text; cards loop for 8 seconds at 30 fps; keynotes move only behind hold slides; diagrams, summaries, knowledge books, papers, email and chat do not move. Nothing unprompted runs past five seconds without a pause, nothing flashes more than three times a second, and one thing moves at a time.",
     decision: "Waiting for a named adopter.",
+    respond: PR(85),
   },
   {
     id: "CH-26",
@@ -95,6 +111,7 @@ export const changeLog: ChangeRecord[] = [
     previous: "The home page's summary route listed rules and no instrument.",
     proposed: "A Summary instrument. It fills the CH-23 page in its order: masthead, claim, why now, what we do, proof so far, next step, footer. It adds word budgets for each part. Page two holds what we do not know yet and terms in plain words. Page three holds sources and about. Every field is checked against the plain register, the banned words and US spelling, and each A4 page is checked to fit. The page says draft until it names an owner and a sign-off. It saves an A4 PDF, or copies Markdown.",
     decision: "Waiting for a named adopter. It depends on CH-23, and reads CH-21 and CH-22 while those are still proposed. The word budgets and pages two and three are first guesses.",
+    respond: PR(82),
   },
   {
     id: "CH-25",
@@ -107,6 +124,7 @@ export const changeLog: ChangeRecord[] = [
     why: "The three papers published so far are web pages built three ways. They label versions as “reading v1”, “v8” and “Draft v0.3”; one has a numbered reference list; none names its authors, says how to cite it, or prints cleanly.",
     proposed: "A paper is a web page first and prints to A4 on the summary's grid. Every paper carries a header with status, version, date and named authors; the claim in one sentence and an abstract of 150 words at most; numbered sections, two levels deep; numbered references linked both ways; epistemic tags beside claims; numbered, captioned figures; and back matter with changes, how to cite, licence and owner.",
     decision: "Waiting for a named adopter.",
+    respond: PR(84),
   },
   {
     id: "CH-24",
@@ -119,6 +137,7 @@ export const changeLog: ChangeRecord[] = [
     why: "A deck read alone and a deck presented on stage need opposite things: one must stand without a speaker, the other must not compete with one. The guide had no rules for slides beyond a 16:9 canvas on the Grid page.",
     proposed: "Decide first which deck you are making. A knowledge book is read alone: sentence titles, up to about 120 words a slide, sources beside each claim, body at 28 px. A keynote is spoken over: one idea per slide, 15 words at most, nothing the room must read below 40 px, light or dark ground. Both share one 1920 × 1080 master with 89 px and 55 px margins. A keynote is never sent on its own.",
     decision: "Waiting for a named adopter.",
+    respond: PR(83),
   },
   {
     id: "CH-23",
@@ -131,6 +150,7 @@ export const changeLog: ChangeRecord[] = [
     why: "The team named the short summary the biggest gap among xCO's public materials, and most readers open it on a phone from a chat. The guide's grid and type pages were written for the web and said nothing about fixed pages.",
     proposed: "A new Publications page. The summary is A4, one to three pages, with 21 mm margins, a 55 mm side column and a 105 mm text column. Body at 11 pt and nothing below 8 pt. A fixed order: masthead, claim, why now, what we do, proof so far, next step, footer. Ten rules, two of which depend on CH-21 and CH-22.",
     decision: "Waiting for a named adopter.",
+    respond: PR(81),
   },
   {
     id: "CH-22",
@@ -143,6 +163,7 @@ export const changeLog: ChangeRecord[] = [
     why: "Raised in the team's input on xCO's core external assets, logged by Gurden. The website, decks and papers are in four or five styles, partly because each exists in several copies with no owner.",
     proposed: "The guide keeps a short register of public assets: the website, the deck, the summary, the papers. Each has one home, one owner, and one named person who signs it off before it goes out. Everything else is a working draft. The same rule this page already applies to the guide: nothing is adopted without a name.",
     decision: "Waiting for a named adopter.",
+    respond: PR(79),
   },
   {
     id: "CH-21",
@@ -155,6 +176,7 @@ export const changeLog: ChangeRecord[] = [
     why: "Raised in the team's input on xCO's core external assets, logged by Gurden. Material that dwells on cascading risk and volatility, with no picture of what xCO works towards, reads as alarm, not as a case for action.",
     proposed: "Where a page, slide or paper names a risk, it also names the future that acting on it keeps open, as concretely as the risk itself. Coined terms get a plain explanation the first time they appear.",
     decision: "Waiting for a named adopter.",
+    respond: PR(79),
   },
   {
     id: "CH-20",
@@ -168,6 +190,7 @@ export const changeLog: ChangeRecord[] = [
     previous: "A flat nav of thirteen sections. A home page of domain colour, a flat section list and a separate instrument grid. No page for photographs or for choosing a picture.",
     proposed: "Four groups (Foundations, Imagery, Voice, Practice) in the nav and on the home page, each with its instruments. The home page opens with “What are you making?” and lists the open questions for the next version. A new Images page holds “Choosing an image”, image status and seven rules. Images, Diagrams and ASCII open the same way: use it for, not for, instrument. Domain colour moves to the Colour page.",
     decision: "Adopted by Gurden, 1 Dec 2026. The wording of the seven Images rules is a first draft, read off the event cards' image status and the existing pages. Reply on the pull request to change it.",
+    respond: PR(77),
   },
   {
     id: "CH-19",
@@ -181,6 +204,7 @@ export const changeLog: ChangeRecord[] = [
     previous: "Ten instruments, including Three Regimes (Structure, Field, Territory), Paper Cover, and Image Treatment with diagram and photo sources.",
     proposed: "Eight instruments. Photo keeps the upload (up to four images, each at its own aspect ratio) with halftone and tritone. The regimes mark, option field and territory stay as Event Series embeds. Old links redirect.",
     decision: "Adopted by Gurden, 1 Dec 2026.",
+    respond: PR(77),
   },
   {
     id: "CH-18",
