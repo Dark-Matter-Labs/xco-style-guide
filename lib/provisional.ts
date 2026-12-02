@@ -70,7 +70,8 @@ export const changeLog: ChangeRecord[] = [
     why: "CH-24 drew a 1920 × 1080 master with 89 px side and 55 px top and bottom margins, but the core deck, the deck people actually use, keeps its text 64 px from every edge. Robyn asked for narrow borders at the brand check-in. Two numbers for one thing meant every new deck had to pick one.",
     previous: "89 px left and right, 55 px top and bottom. Text column 1076 px, side column 632 px.",
     proposed: "64 px on every side, as in the core deck. The page number sits in the bottom margin, 24 px from the edge, on the right margin. The text column stays the golden split of the width inside the margins: 1107 px, with a 651 px side column and the same 34 px gutter.",
-    decision: "Adopted by Gurden, 2 Dec 2026, to match the core deck. The rest of CH-24 stays proposed.",
+    decision: "Adopted by Gurden, 2 Dec 2026, to match the core deck (PR #94). The rest of CH-24 stays proposed.",
+    respond: PR(94),
   },
   {
     id: "CH-33",
