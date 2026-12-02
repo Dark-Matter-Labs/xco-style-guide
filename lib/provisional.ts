@@ -60,6 +60,19 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-34",
+    title: "Deck margins follow the core deck: 64 px on every side",
+    target: "Foundations / Publications",
+    href: "/publications#decks",
+    status: "adopted",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "CH-24 drew a 1920 × 1080 master with 89 px side and 55 px top and bottom margins, but the core deck, the deck people actually use, keeps its text 64 px from every edge. Robyn asked for narrow borders at the brand check-in. Two numbers for one thing meant every new deck had to pick one.",
+    previous: "89 px left and right, 55 px top and bottom. Text column 1076 px, side column 632 px.",
+    proposed: "64 px on every side, as in the core deck. The page number sits in the bottom margin, 24 px from the edge, on the right margin. The text column stays the golden split of the width inside the margins: 1107 px, with a 651 px side column and the same 34 px gutter.",
+    decision: "Adopted by Gurden, 2 Dec 2026, to match the core deck. The rest of CH-24 stays proposed.",
+  },
+  {
     id: "CH-33",
     title: "Rules and recommendations, and the house style as plain text for AI",
     target: "Practice / Rules",

@@ -21,8 +21,8 @@ const CONSTANTS: { what: string; holds: string; href: string }[] = [
 const MEDIA: { medium: string; href: string; canvas: string; margin: string; title: string; text: string; smallest: string; ground: string; motion: string }[] = [
   { medium: "Web page", href: "/grid", canvas: "Responsive", margin: "Grid page", title: "Serif, 60–100 px", text: "Sans, 24 px", smallest: "15 px", ground: "Light or dark, the reader's choice", motion: "Answers the reader" },
   { medium: "Summary", href: "/publications#summary", canvas: "A4 portrait, 1–3 pages", margin: "21 mm", title: "Serif, 28 pt", text: "Sans, 11 pt", smallest: "8 pt", ground: "Light", motion: "None" },
-  { medium: "Knowledge book", href: "/publications#decks", canvas: "1920 × 1080", margin: "89 × 55 px", title: "Serif, 56 px", text: "Sans, 28 px", smallest: "18 px", ground: "Light", motion: "None" },
-  { medium: "Keynote", href: "/publications#decks", canvas: "1920 × 1080", margin: "89 × 55 px", title: "Serif, 100 px", text: "Sans, 40 px", smallest: "40 px", ground: "Light or dark", motion: "Cuts, builds, hold slides" },
+  { medium: "Knowledge book", href: "/publications#decks", canvas: "1920 × 1080", margin: "64 px", title: "Serif, 56 px", text: "Sans, 28 px", smallest: "18 px", ground: "Light", motion: "None" },
+  { medium: "Keynote", href: "/publications#decks", canvas: "1920 × 1080", margin: "64 px", title: "Serif, 100 px", text: "Sans, 40 px", smallest: "40 px", ground: "Light or dark", motion: "Cuts, builds, hold slides" },
   { medium: "Paper", href: "/publications#papers", canvas: "Web page; prints A4", margin: "As the summary, in print", title: "Serif", text: "Sans, 20 px; 11 pt in print", smallest: "8 pt in print", ground: "Light", motion: "None" },
   { medium: "Card", href: "/event-series", canvas: "1080², 1080 × 1350, 1080 × 1920, 1200 × 630", margin: "6.4% of the short side", title: "Set by the template", text: "Set by the template", smallest: "Set by the template", ground: "Set by the template", motion: "One 8 s loop" },
 ];
