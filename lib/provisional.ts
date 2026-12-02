@@ -70,7 +70,8 @@ export const changeLog: ChangeRecord[] = [
     why: "At the brand check-in (Robyn, Gurden, Anahat, Prateek), cleaning up AI drafts was named as the main cost of the work. The guide is open on purpose, so a model has nothing firm to hold to, and nobody could say which rules must hold and which are advice.",
     previous: "Rules spread across pages, all worded alike. Nothing said which were strict, who checks them, or how to hand them to an AI tool.",
     proposed: "A Rules page in Practice. Each rule is marked as a rule (must hold, and breaking it needs a named person to agree) or a recommendation, and as gated, audited or reviewed. The same list is served as plain text at /rules.txt to paste into a Claude project, a skill or a chat. Designing with AI gains seven tells the team named, such as labels on labels, diagrams that fill space and colour with no logic.",
-    decision: "Waiting for a named adopter. The meeting gave Gurden small rules for diagrams and layouts; which items are rules is his call, and colour and logo items follow Anahat's audit.",
+    decision: "Waiting for a named adopter. The meeting gave Gurden small rules for diagrams and layouts; which items are rules is Gurden's call, and colour and logo items follow Anahat's audit.",
+    respond: PR(93),
   },
   {
     id: "CH-32",
@@ -84,6 +85,7 @@ export const changeLog: ChangeRecord[] = [
     previous: "Scales, surfaces, semantic meanings and domain colours, with no guidance on which to reach for first.",
     proposed: "Six draft rules at the top of the Colour page: start from paper, ink, one Field blue and the Signal ember; the same thing keeps the same colour through a piece, with a key; no colour per part of xCO; lead with light grounds and keep dark for a moment; the most important thing gets the strongest colour; life comes from real photographs, not more swatches.",
     decision: "Waiting for a named adopter. Input to the colour audit Anahat is leading; the palette and a light mode beyond orange and blue are hers, and these rules change with them.",
+    respond: PR(93),
   },
   {
     id: "CH-31",
@@ -97,6 +99,7 @@ export const changeLog: ChangeRecord[] = [
     previous: "Every photograph had to be halftoned (our own) or tritoned (outside ones). The planet was the halftone globe. Illustrations were not mentioned.",
     proposed: "A real photograph in its own colour, credited and dated, is the first choice when the point is the world as it is. Halftone and tritone become choices, for texture or to make mixed photographs sit together. Never turn a photograph of living things grey. Stock photography stays out. Illustrations are drawn by a person; AI draws diagrams. ASCII is named as xCO's main generated texture.",
     decision: "Waiting for a named adopter.",
+    respond: PR(93),
   },
   {
     id: "CH-30",
