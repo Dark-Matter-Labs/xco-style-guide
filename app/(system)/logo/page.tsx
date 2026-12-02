@@ -107,25 +107,27 @@ export default function LogoPage() {
 
   return (
     <>
-    <div className="doc-wrap py-12 space-y-12">
-      {/* Brand guide contents, top left. Typography and Colours live on their own pages; image treatment is still to be written. */}
-      <nav aria-label="Brand guide contents">
-        <ul className="font-body text-[0.9375rem] leading-[1.7] text-xco-ink">
-          {BRAND_NAV.map((item) => (
-            <li key={item.label}>
-              {item.href ? (
-                <a href={item.href} className="underline-offset-4 hover:underline">
-                  {item.label}
-                </a>
-              ) : (
-                <span className="text-xco-ink-muted">
-                  {item.label} <span className="font-mono text-xs">[to come]</span>
-                </span>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
+    <div className="doc-wrap lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-10">
+        {/* Brand guide contents: a column on the left that stays in view while the page scrolls (wide screens); at the top on narrow ones. Typography and Colours live on their own pages; image treatment is still to be written. */}
+        <nav aria-label="Brand guide contents" className="pt-12 lg:sticky lg:top-8 lg:self-start">
+          <ul className="font-body text-[0.9375rem] leading-[1.7] text-xco-ink">
+            {BRAND_NAV.map((item) => (
+              <li key={item.label}>
+                {item.href ? (
+                  <a href={item.href} className="underline-offset-4 hover:underline">
+                    {item.label}
+                  </a>
+                ) : (
+                  <span className="text-xco-ink-muted whitespace-nowrap">
+                    {item.label} <span className="font-mono text-xs">[to come]</span>
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+    <div className="min-w-0">
+    <div className="py-12 space-y-12">
       <header className="flex items-baseline justify-between pb-6">
         <h1 className="doc-display text-xco-ink" style={{ fontFamily: "var(--font-body)", letterSpacing: "-0.03em" }}>×CO Brand Guide</h1>
         <WIP variant="version" />
@@ -138,7 +140,7 @@ export default function LogoPage() {
         <HeroIso />
       </div>
     </div>
-    <div className="doc-wrap pb-12 space-y-24">
+    <div className="pb-12 space-y-24">
 
       {/* Hero */}
       <section className="space-y-12">
@@ -539,6 +541,8 @@ export default function LogoPage() {
           <ProvisionalChange change={changeLog.find((c) => c.id === "CH-10")!} compact />
         </div>
       </section>
+    </div>
+    </div>
     </div>
     </>
   );
