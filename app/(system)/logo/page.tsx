@@ -99,7 +99,7 @@ export default function LogoPage() {
     <>
     <div className="doc-wrap py-12 space-y-12">
       <header className="flex items-baseline justify-between pb-6">
-        <h1 className="doc-display text-xco-ink" style={{ fontFamily: "var(--font-body)", letterSpacing: "-0.03em" }}>xCO Brand Guide</h1>
+        <h1 className="doc-display text-xco-ink" style={{ fontFamily: "var(--font-body)", letterSpacing: "-0.03em" }}>×CO Brand Guide</h1>
         <WIP variant="version" />
       </header>
       {/* The two landing animations, each in its own white rectangle on the page grey. */}
