@@ -60,6 +60,20 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-30",
+    title: "Motion shows a live field beside its chosen still",
+    target: "Imagery / Motion",
+    href: "/motion#demo",
+    status: "adopted",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "The Motion page described its rules but did not show one working. A reader had to imagine what a chosen still is, or a loop that ends where it began.",
+    previous: "Rules, a surface-by-surface table and measurements, with no moving example.",
+    proposed: "A storm ASCII field beside its chosen still. At rest they are the same frame. Play runs one 8-second loop, which can be stopped and ends on the frame it began. Under reduced motion it does not move. The ASCII page and the demo share one painter and one still phase, so the two cannot drift apart.",
+    decision: "Adopted by Gurden, 2 Dec 2026 (merged in PR #89). It illustrates CH-27, which is still proposed: if those rules change, the demo changes with them.",
+    respond: PR(89),
+  },
+  {
     id: "CH-29",
     title: "Link previews: the guide shows a card when shared",
     target: "Site / link previews",
