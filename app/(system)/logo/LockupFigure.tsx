@@ -40,7 +40,8 @@ export function LockupFigure({
   const f = { ...layout.frame, l: layout.frame.l - extra, r: layout.frame.r + extra };
   const ink = layout.ink;
   const pad = logic ? MARGIN : 0;
-  const vb = { x: f.l - pad, y: f.t - pad, w: f.r - f.l + pad * 2, h: f.b - f.t + pad * 2 };
+  // Flush left and right: the frame is the figure's full width; guide labels sit inside it.
+  const vb = { x: f.l - 1, y: f.t - pad, w: f.r - f.l + 2, h: f.b - f.t + pad * 2 };
 
   const guide = v.mode === "light" ? "#335D76" : "#9EC3D6";
   const zone = v.mode === "light" ? "rgba(51, 93, 118, 0.12)" : "rgba(158, 195, 214, 0.16)";
@@ -185,7 +186,7 @@ function GuideMark({ g, color }: { g: Guide; color: string }) {
       return (
         <g>
           <line x1={g.from} y1={g.y} x2={g.to} y2={g.y} {...s} strokeDasharray="2 2" />
-          <text {...t} x={g.to + 3} y={g.y + 3}>
+          <text {...t} x={g.to} y={g.y - 3} textAnchor="end">
             {g.label}
           </text>
         </g>
