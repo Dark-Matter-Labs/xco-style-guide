@@ -8,6 +8,7 @@ import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
 import { HeroIso } from "./HeroIso";
+import { BrandNav } from "./BrandNav";
 import { ExtendedConstruction } from "./ExtendedConstruction";
 import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
@@ -89,32 +90,6 @@ function LockupSet({ ids, logic = true }: { ids: Lockup[]; logic?: boolean }) {
 }
 
 /** The brand guide's own contents, shown top left. */
-type NavItem = { label: string; href?: string; todo?: boolean; children?: NavItem[] };
-const BRAND_NAV: NavItem[] = [
-  {
-    label: "Logo",
-    href: "#logo",
-    children: [
-      { label: "Lock up", href: "#lockups" },
-      { label: "Placements", href: "#placements" },
-      { label: "Partnerships", href: "#partnerships" },
-    ],
-  },
-  { label: "Typography", href: "#typography" },
-  { label: "Colours", href: "#colours" },
-  { label: "Patterns", href: "#patterns" },
-  { label: "Image treatment", href: "#image-treatment", todo: true },
-];
-
-function NavLink({ item }: { item: NavItem }) {
-  return (
-    <a href={item.href} className={`underline-offset-4 hover:underline whitespace-nowrap${item.todo ? " text-xco-ink-muted" : ""}`}>
-      {item.label}
-      {item.todo && <span className="font-mono text-xs"> [to come]</span>}
-    </a>
-  );
-}
-
 export default function LogoPage() {
   const g = logoGeometry;
 
@@ -128,24 +103,7 @@ export default function LogoPage() {
       </header>
     <div className="lg:grid lg:grid-cols-[11rem_minmax(0,1fr)] lg:gap-8">
         {/* Brand guide contents: a column on the left that stays in view while the page scrolls (wide screens); at the top on narrow ones. Typography and Colours live on their own pages; image treatment is still to be written. */}
-        <nav aria-label="Brand guide contents" className="pb-8 lg:pb-0 lg:sticky lg:top-8 lg:self-start">
-          <ul className="font-body text-[0.9375rem] leading-[1.7] text-xco-ink">
-            {BRAND_NAV.map((item) => (
-              <li key={item.label}>
-                <NavLink item={item} />
-                {item.children && (
-                  <ul className="pl-4 pb-1">
-                    {item.children.map((c) => (
-                      <li key={c.label}>
-                        <NavLink item={c} />
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <BrandNav className="pb-8 lg:pb-0 lg:sticky lg:top-8 lg:self-start" />
     <div className="min-w-0">
     <div className="pb-12 space-y-12">
       {/* The two landing animations, each in its own white rectangle on the page grey. The isometric ground opens the guide. */}
