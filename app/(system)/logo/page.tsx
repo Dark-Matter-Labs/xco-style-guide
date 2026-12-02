@@ -10,6 +10,7 @@ import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
+import { HeroIso } from "./HeroIso";
 import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants, X_COLOUR } from "@/lib/logo";
@@ -107,6 +108,9 @@ export default function LogoPage() {
       </div>
     </div>
     <div className="doc-wrap py-12 space-y-24">
+      {/* The second landing animation, on the page grey: xCO lies down and the ground is drawn beneath it. */}
+      <HeroIso />
+
       {/* Hero */}
       <section className="space-y-12">
         <IntroBoard />
