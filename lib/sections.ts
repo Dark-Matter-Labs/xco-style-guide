@@ -58,6 +58,7 @@ export const sectionGroups: SectionGroup[] = [
     label: "Practice",
     role: "How the work gets made, checked and changed.",
     sections: [
+      { href: "/across-media", label: "Media", title: "One system across media", blurb: "What holds on every surface, and what changes with the medium." },
       { href: "/accessibility", label: "Access", title: "Accessibility", blurb: "WCAG 2.2 AA, measured on every build." },
       { href: "/craft", label: "AI", title: "Designing with AI", blurb: "The tells of generated design, and what xCO does instead." },
       { href: "/changes", label: "Changes", title: "Changes", blurb: "Suggested changes stay provisional, and visible, until adopted." },

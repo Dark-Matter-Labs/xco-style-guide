@@ -49,7 +49,7 @@ const OPEN: { title: string; note: string; started?: Href }[] = [
   { title: "Generative motion: when, and when not", note: "Drafted: Motion says, surface by surface, when a generated field moves and when it stays still, waiting to be adopted.", started: section("/motion") },
   { title: "Decks and publications", note: "Margins, type scale and grids for fixed pages. The grid and type pages are written for the web. Drafted: Publications has rules for the summary, both kinds of deck, and papers, waiting to be adopted. The Summary instrument lays a summary out.", started: section("/publications") },
   { title: "Images and native diagrams", note: "Started: Images now says which picture to use and how each says what it is.", started: section("/images") },
-  { title: "One system across media", note: "Web, decks, papers and cards should read as one thing, not as separate projects. Much of it is first opened on a phone, from a link in WhatsApp or Signal: the link preview, the PDF and the smallest text have to work there." },
+  { title: "One system across media", note: "Web, decks, papers and cards should read as one thing, not as separate projects. Much of it is first opened on a phone, from a link in WhatsApp or Signal: the link preview, the PDF and the smallest text have to work there. Drafted: one page sets the media side by side, with a check to run before anything goes out.", started: section("/across-media") },
 ];
 
 const LINK = "underline underline-offset-4 decoration-[var(--rule)] hover:decoration-current";

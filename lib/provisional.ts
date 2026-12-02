@@ -60,6 +60,18 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-28",
+    title: "One system across media: constants, a side-by-side table and a check",
+    target: "Practice / One system across media",
+    href: "/across-media",
+    status: "proposed",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "The website, decks and papers are in four or five styles. The rules for each medium now exist, but on separate pages, so nobody could see them side by side or check a new asset against all of them.",
+    proposed: "A page in Practice. It lists what never changes (the logo, two faces and their jobs, type behaviour, colour and one ember, proportion, pictures, motion, voice, epistemic marks). It sets every medium side by side: canvas, margin, title, text, smallest text, ground and motion. It ends with an eight-point check to run before anything goes out, including opening the link on a phone from a chat. It names three gaps it does not settle.",
+    decision: "Waiting for a named adopter. It restates the figures of CH-23, CH-24, CH-25 and CH-27, and reads CH-21 and CH-22, all still proposed.",
+  },
+  {
     id: "CH-27",
     title: "Generative motion: when a field moves, and when it stays still",
     target: "Imagery / Motion",
