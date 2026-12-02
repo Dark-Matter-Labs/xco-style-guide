@@ -156,12 +156,12 @@ export default function LogoPage() {
         </nav>
     <div className="min-w-0">
     <div className="pb-12 space-y-12">
-      {/* The two landing animations, each in its own white rectangle on the page grey. */}
-      <div style={{ background: "var(--card-bg)" }}>
-        <HeroMark />
-      </div>
+      {/* The two landing animations, each in its own white rectangle on the page grey. The isometric ground opens the guide. */}
       <div style={{ background: "var(--card-bg)" }}>
         <HeroIso />
+      </div>
+      <div style={{ background: "var(--card-bg)" }}>
+        <HeroMark />
       </div>
     </div>
     <div className="pb-24 space-y-32">
