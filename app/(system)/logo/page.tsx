@@ -218,7 +218,7 @@ export default function LogoPage() {
           <PatternFigure variant="light" />
           <PatternFigure variant="dark" />
         </div>
-        <p className={NOTE}>Red bricks: the cells in the x&apos;s red, the x&apos;s and lines in ink, the CO in white.</p>
+        <p className={NOTE}>Red bricks: the cells in red, the x&apos;s and lines in the deep blue (#101F2D), the CO in white.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <PatternFigure brick />
           <PatternFigure brick withCO={false} />
