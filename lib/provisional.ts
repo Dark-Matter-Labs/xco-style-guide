@@ -60,6 +60,18 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-25",
+    title: "Papers: one shape for long arguments",
+    target: "Foundations / Publications",
+    href: "/publications#papers",
+    status: "proposed",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "The three papers published so far are web pages built three ways. They label versions as “reading v1”, “v8” and “Draft v0.3”; one has a numbered reference list; none names its authors, says how to cite it, or prints cleanly.",
+    proposed: "A paper is a web page first and prints to A4 on the summary's grid. Every paper carries a header with status, version, date and named authors; the claim in one sentence and an abstract of 150 words at most; numbered sections, two levels deep; numbered references linked both ways; epistemic tags beside claims; numbered, captioned figures; and back matter with changes, how to cite, licence and owner.",
+    decision: "Waiting for a named adopter.",
+  },
+  {
     id: "CH-24",
     title: "Two kinds of deck: the knowledge book and the keynote",
     target: "Foundations / Publications",
