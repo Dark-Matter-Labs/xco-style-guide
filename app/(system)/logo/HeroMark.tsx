@@ -54,7 +54,7 @@ const HAIRLINE = SW / 860;
  * lattice line runs on unless it would cross a line of the name; then it stops
  * at that line's box. So the lines that meet just past the "L" are drawn whole.
  */
-const LINE_PAD = 4;
+const LINE_PAD = 2;
 const nameBoxes = lines.map((p) => ({ l: p.ink.l - LINE_PAD, t: p.ink.t - LINE_PAD, r: p.ink.r + LINE_PAD, b: p.ink.b + LINE_PAD }));
 type Box = (typeof nameBoxes)[number];
 const inBox = (x: number, y: number, k: Box) => x > k.l && x < k.r && y > k.t && y < k.b;
