@@ -1,7 +1,7 @@
 import { SiteNav, ReadingProgress, Grain, type NavLink } from "@/components/doc";
 
 const sections: NavLink[] = [
-  { href: "/logo", label: "Logo" },
+  { href: "/logo", label: "Brand Guide" },
   { href: "/brand-architecture", label: "Brands" },
   { href: "/typography", label: "Type" },
   { href: "/colour", label: "Colour" },
