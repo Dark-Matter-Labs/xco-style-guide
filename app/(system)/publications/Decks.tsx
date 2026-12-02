@@ -59,7 +59,7 @@ const COMPARE: { aspect: string; book: string; keynote: string }[] = [
   { aspect: "Sources", book: "On the slide, beside the claim.", keynote: "In the speaker notes, and in what is sent afterwards." },
   { aspect: "Finding your place", book: "Contents, section dividers, and the section and page in every footer.", keynote: "Slide number only." },
   { aspect: "Logo", book: "Cover and back cover, and small in the footer.", keynote: "Cover and close only." },
-  { aspect: "Motion", book: "None.", keynote: "Cut between slides. Build a slide only to reveal it in the order you speak." },
+  { aspect: "Motion", book: "None.", keynote: "Cut between slides. Build a slide only to reveal it in the order you speak. A field may move behind a hold slide." },
   { aspect: "Sent afterwards", book: "Itself, as a PDF.", keynote: "The knowledge book or the summary. Never its own slides." },
 ];
 
@@ -146,8 +146,8 @@ export function Decks() {
         <h3 className={SUBHEAD}>Deck rules</h3>
         <RuleList rules={RULES} />
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink-muted mt-8 max-w-2xl">
-          Motion in keynotes beyond cuts and builds waits for its own rules: see{" "}
-          <Link href="/#open" className={LINK}>open questions</Link>.
+          When a generated field may move behind a slide, and when it stays still:{" "}
+          <Link href="/motion" className={LINK}>Motion</Link>.
         </p>
       </div>
     </section>

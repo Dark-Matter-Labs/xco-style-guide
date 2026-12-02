@@ -40,6 +40,7 @@ export const sectionGroups: SectionGroup[] = [
       { href: "/images", label: "Images", title: "Images", blurb: "Choosing an image: diagram, photograph or generated field." },
       { href: "/diagrams", label: "Diagrams", title: "Diagrams", blurb: "Two line weights. Three node types." },
       { href: "/ascii", label: "ASCII", title: "ASCII", blurb: "Generated fields set in glyphs. Ground, never decoration." },
+      { href: "/motion", label: "Motion", title: "Motion", blurb: "When a generated field moves, and when it stays still." },
     ],
   },
   {
