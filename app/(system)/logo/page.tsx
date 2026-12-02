@@ -93,14 +93,34 @@ function LockupSet({ ids, logic = true }: { ids: Lockup[]; logic?: boolean }) {
 }
 
 /** The brand guide's own contents, shown top left. */
-const BRAND_NAV: { label: string; href?: string }[] = [
-  { label: "Logo", href: "#logo" },
-  { label: "Partnerships", href: "#with-dml" },
+type NavItem = { label: string; href?: string; children?: NavItem[] };
+const BRAND_NAV: NavItem[] = [
+  {
+    label: "Logo",
+    href: "#logo",
+    children: [
+      { label: "Lock up", href: "#lockups" },
+      { label: "Placements", href: "#placements" },
+      { label: "Partnerships", href: "#with-dml" },
+    ],
+  },
   { label: "Typography", href: "/typography" },
   { label: "Colours", href: "/colour" },
   { label: "Patterns", href: "#pattern" },
   { label: "Image treatment" },
 ];
+
+function NavLink({ item }: { item: NavItem }) {
+  return item.href ? (
+    <a href={item.href} className="underline-offset-4 hover:underline">
+      {item.label}
+    </a>
+  ) : (
+    <span className="text-xco-ink-muted whitespace-nowrap">
+      {item.label} <span className="font-mono text-xs">[to come]</span>
+    </span>
+  );
+}
 
 export default function LogoPage() {
   const g = logoGeometry;
@@ -119,14 +139,15 @@ export default function LogoPage() {
           <ul className="font-body text-[0.9375rem] leading-[1.7] text-xco-ink">
             {BRAND_NAV.map((item) => (
               <li key={item.label}>
-                {item.href ? (
-                  <a href={item.href} className="underline-offset-4 hover:underline">
-                    {item.label}
-                  </a>
-                ) : (
-                  <span className="text-xco-ink-muted whitespace-nowrap">
-                    {item.label} <span className="font-mono text-xs">[to come]</span>
-                  </span>
+                <NavLink item={item} />
+                {item.children && (
+                  <ul className="pl-4 pb-1">
+                    {item.children.map((c) => (
+                      <li key={c.label}>
+                        <NavLink item={c} />
+                      </li>
+                    ))}
+                  </ul>
                 )}
               </li>
             ))}
@@ -145,7 +166,7 @@ export default function LogoPage() {
     <div className="pb-12 space-y-24">
 
       {/* Hero */}
-      <section className="space-y-12">
+      <section id="placements" className="space-y-12">
         <IntroBoard />
 
         <div className="max-w-2xl space-y-4">
