@@ -34,7 +34,7 @@ export function ExtendedConstruction() {
     <svg
       viewBox={`${VB.l} ${VB.t} ${VB.r - VB.l} ${VB.b - VB.t}`}
       className="block w-full h-auto"
-      style={{ background: "var(--card-bg)" }}
+      style={{ background: "#FFFFFF" }}
       role="img"
       aria-label={`Extended logo spacing. The name starts ${fmt(LOGO_GAP)} units right of the O, the same as the gap from the x to the C. Its three lines run from the C and O's cap line to their baseline, ${fmt(LEAD)} units apart.`}
     >

@@ -107,8 +107,8 @@ const drawn = edges
   })
   .filter((x): x is NonNullable<typeof x> => x !== null);
 
-/** Light brick: the x's red, lightened toward white. */
-const TILE_COLOUR = "#F6CDBE";
+/** Light brick: the x's red, lightened toward the ground (a CSS variable, so dark mode can darken it). */
+const TILE_COLOUR = "var(--hi-tile)";
 const X_SCALE = 0.42;
 
 // -- Tiles blink as they are built --
@@ -146,6 +146,8 @@ const CO_RISE = (g.baseline - XC.y) / (CO_BOX.b - CO_BOX.t);
 
 const CSS = `
 .hi { position: relative; display: block; width: 100%; height: 100svh; min-height: 480px; overflow: hidden; outline: none; perspective: 2200px; perspective-origin: 50% 0%; }
+.hi { --hi-tile: #F6CDBE; }
+.dark .hi, [data-mode="dark"] .hi { --hi-tile: #6E3423; }
 .hi:focus-visible { outline: 2px solid var(--focus-ring, #335D76); outline-offset: 8px; }
 .hi-plane { position: absolute; left: ${50 - SCALE * 50}%; top: 50%; width: ${SCALE * 100}%; aspect-ratio: 1; translate: 0 -50%; transform-style: preserve-3d; transform: rotateX(0deg) rotateZ(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
 .hi-ground { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
