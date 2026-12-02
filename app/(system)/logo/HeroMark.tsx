@@ -49,16 +49,15 @@ const CENTRE_SHIFT = (STAGE.l + STAGE.r) / 2 - (inkBounds.left + inkBounds.right
 /** About 1 pt at the stage's usual on-screen width. */
 const HAIRLINE = SW / 860;
 
-/** The name's block, with ½x around it: no line or x enters it. */
-const nameBox = (() => {
-  const l = Math.min(...lines.map((p) => p.ink.l)) - HALF_X;
-  const t = Math.min(...lines.map((p) => p.ink.t)) - HALF_X;
-  // On the right the box hugs the name, so the lattice crossing just past the
-  // "L" of CIVILIZATIONAL stays outside it and gets its x.
-  const r = Math.max(...lines.map((p) => p.ink.r)) + 2;
-  const b = Math.max(...lines.map((p) => p.ink.b)) + HALF_X;
-  return { l, t, r, b };
-})();
+/**
+ * The name's three lines, each its own box with a little room around it. A
+ * lattice line runs on unless it would cross a line of the name; then it stops
+ * at that line's box. So the lines that meet just past the "L" are drawn whole.
+ */
+const LINE_PAD = 4;
+const nameBoxes = lines.map((p) => ({ l: p.ink.l - LINE_PAD, t: p.ink.t - LINE_PAD, r: p.ink.r + LINE_PAD, b: p.ink.b + LINE_PAD }));
+type Box = (typeof nameBoxes)[number];
+const inBox = (x: number, y: number, k: Box) => x > k.l && x < k.r && y > k.t && y < k.b;
 
 // ── The growth: a lattice graph, timed outward from the x ─────────────
 // Nodes are the lattice's crossings, (i·P/2, j·R/2) from the x with i + j even.
@@ -89,11 +88,11 @@ const rand = () => {
 };
 
 const segHits = (a: Node, b: Node) => {
-  // Does the segment touch the name's box? Sample along it.
-  for (let t = 0; t <= 1; t += 0.05) {
+  // Does the segment touch a line of the name? Sample along it.
+  for (let t = 0; t <= 1; t += 0.01) {
     const x = a.x + (b.x - a.x) * t;
     const y = a.y + (b.y - a.y) * t;
-    if (x > nameBox.l && x < nameBox.r && y > nameBox.t && y < nameBox.b) return true;
+    if (nameBoxes.some((k) => inBox(x, y, k))) return true;
   }
   return false;
 };
@@ -101,16 +100,20 @@ const segHits = (a: Node, b: Node) => {
 type Edge = { a: Node; b: Node; dur: number };
 type Pt = { x: number; y: number };
 const lerp = (a: Pt, b: Pt, t: number): Pt => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
-/** Where a line enters and leaves the name's box, as fractions along it (Liang-Barsky). */
+/** Where a line first enters and last leaves the name's boxes, as fractions along it (Liang-Barsky per box). */
 const clipToBox = (a: Pt, b: Pt): [number, number] => {
   const dx = b.x - a.x, dy = b.y - a.y;
-  let t0 = 0, t1 = 1;
-  for (const [p, q] of [[-dx, a.x - nameBox.l], [dx, nameBox.r - a.x], [-dy, a.y - nameBox.t], [dy, nameBox.b - a.y]]) {
-    if (p === 0) continue;
-    const t = q / p;
-    if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+  let first = 1, last = 0;
+  for (const k of nameBoxes) {
+    let t0 = 0, t1 = 1;
+    for (const [p, q] of [[-dx, a.x - k.l], [dx, k.r - a.x], [-dy, a.y - k.t], [dy, k.b - a.y]]) {
+      if (p === 0) { if (q < 0) { t0 = 1; t1 = 0; } continue; }
+      const t = q / p;
+      if (p < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+    }
+    if (t0 < t1) { first = Math.min(first, t0); last = Math.max(last, t1); }
   }
-  return [t0, t1];
+  return [first, last];
 };
 /** Part-lines that stop at the name's box: they grow from their crossing, and go no further. */
 const stubs: { from: Node; to: Pt; dur: number }[] = [];
@@ -190,7 +193,7 @@ const crossings = Array.from(nodes.values())
     ) - X_GAP;
     return { ...n, scale: Math.min(X_SCALE, room / X_HALF), delay: arrive.get(key(n.i, n.j))! };
   })
-  .filter((n) => n.scale >= 0.25 && !(n.x > nameBox.l && n.x < nameBox.r && n.y > nameBox.t && n.y < nameBox.b));
+  .filter((n) => n.scale >= 0.25 && !nameBoxes.some((k) => inBox(n.x, n.y, k)));
 
 const CSS = `
 .hm { display: block; width: 100%; margin: 0 auto; outline: none; cursor: default; }

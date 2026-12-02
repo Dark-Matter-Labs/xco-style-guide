@@ -376,6 +376,31 @@ export default function LogoPage() {
               the extended logo where it is not. Never set the full name under the logotype.
             </p>
           </section>
+
+          {/* Downloads */}
+          <section className="space-y-8">
+            <div className="space-y-2">
+              <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
+                Downloads
+              </h2>
+              <p className="font-body text-[24px] text-xco-ink leading-[26px] max-w-2xl">
+                Pick a variant and a lockup, then take the file. SVG is the master format.
+              </p>
+            </div>
+
+            <LogoDownloads />
+
+            <div className="max-w-2xl space-y-3 pt-2">
+              <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
+                [note] The name lines and the &ldquo;An initiative of&rdquo; label are the one part
+                that is live text, set in Untitled Sans, like every label. Dark Matter Labs&apos; logo is DM&apos;s own
+                master artwork, drawn as paths: never retype it, and keep its clear space of one
+                stamp height. An SVG lockup opened on a machine without Untitled Sans will
+                substitute those lines; the glyphs themselves are unaffected. PNG lockups carry
+                Untitled Sans in the image itself, so for third parties without the font, send the PNG.
+              </p>
+            </div>
+          </section>
         </section>
 
         <section id="placements" className="space-y-16 scroll-mt-8">
@@ -447,31 +472,6 @@ export default function LogoPage() {
               <li>[rule] Partner marks keep their own colours, drawn as supplied: no added rings, outlines or fills.</li>
             </ul>
           </section>
-        </section>
-
-        {/* Downloads */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
-              Downloads
-            </h2>
-            <p className="font-body text-[24px] text-xco-ink leading-[26px] max-w-2xl">
-              Pick a variant and a lockup, then take the file. SVG is the master format.
-            </p>
-          </div>
-
-          <LogoDownloads />
-
-          <div className="max-w-2xl space-y-3 pt-2">
-            <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink">
-              [note] The name lines and the &ldquo;An initiative of&rdquo; label are the one part
-              that is live text, set in Untitled Sans, like every label. Dark Matter Labs&apos; logo is DM&apos;s own
-              master artwork, drawn as paths: never retype it, and keep its clear space of one
-              stamp height. An SVG lockup opened on a machine without Untitled Sans will
-              substitute those lines; the glyphs themselves are unaffected. PNG lockups carry
-              Untitled Sans in the image itself, so for third parties without the font, send the PNG.
-            </p>
-          </div>
         </section>
 
         <section className="space-y-8">
