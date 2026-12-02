@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import { logoGeometry as g, inkBounds, cPath, oPath, xPaths, X_COLOUR } from "@/lib/logo";
 import { patternGeometry } from "./PatternFigure";
 
@@ -142,23 +145,23 @@ const CO_BOX = { l: g.cCx - g.radius - g.stroke / 2 - PAD, t: g.capTop - PAD, r:
 const CO_RISE = (g.baseline - XC.y) / (CO_BOX.b - CO_BOX.t);
 
 const CSS = `
-.hi { position: relative; display: block; width: 100%; aspect-ratio: ${SW.toFixed(1)} / ${SH.toFixed(1)}; overflow: hidden; outline: none; perspective: 2200px; perspective-origin: 50% 0%; }
+.hi { position: relative; display: block; width: 100%; height: 100svh; min-height: 480px; overflow: hidden; outline: none; perspective: 2200px; perspective-origin: 50% 0%; }
 .hi:focus-visible { outline: 2px solid var(--focus-ring, #335D76); outline-offset: 8px; }
 .hi-plane { position: absolute; left: ${50 - SCALE * 50}%; top: 50%; width: ${SCALE * 100}%; aspect-ratio: 1; translate: 0 -50%; transform-style: preserve-3d; transform: rotateX(0deg) rotateZ(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
 .hi-ground { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
 .hi-layer { position: absolute; display: block; overflow: visible; }
 .hi-co { transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
-.hi:hover .hi-co, .hi:focus-visible .hi-co { transform: translateY(${(-CO_RISE * 100).toFixed(3)}%) rotateX(-90deg); }
+.hi.is-on .hi-co, .hi:focus-visible .hi-co { transform: translateY(${(-CO_RISE * 100).toFixed(3)}%) rotateX(-90deg); }
 .hi-side { opacity: 0; transition: opacity 0.3s ease; }
 .hi-e { transition: stroke-dashoffset 0.25s ease; }
 .hi-n { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
-.hi:hover .hi-plane, .hi:focus-visible .hi-plane { transform: rotateX(60deg) rotateZ(-22.5deg); }
-.hi:hover .hi-side, .hi:focus-visible .hi-side { opacity: 1; transition-delay: 0.1s; }
-.hi:hover .hi-e, .hi:focus-visible .hi-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
-.hi:hover .hi-n, .hi:focus-visible .hi-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
+.hi.is-on .hi-plane, .hi:focus-visible .hi-plane { transform: rotateX(calc(60deg + var(--rx, 0deg))) rotateZ(calc(-22.5deg + var(--rz, 0deg))); }
+.hi.is-on .hi-side, .hi:focus-visible .hi-side { opacity: 1; transition-delay: 0.1s; }
+.hi.is-on .hi-e, .hi:focus-visible .hi-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
+.hi.is-on .hi-n, .hi:focus-visible .hi-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
 .hi-t { opacity: 0; }
 @keyframes hi-blink { 0%, 100% { opacity: 0; } 20%, 40% { opacity: 1; } }
-.hi:hover .hi-t, .hi:focus-visible .hi-t { animation: hi-blink 1.1s ease-in-out var(--bl) 1 both; }
+.hi.is-on .hi-t, .hi:focus-visible .hi-t { animation: hi-blink 1.1s ease-in-out var(--bl) 1 both; }
 @media (prefers-reduced-motion: reduce) {
   .hi-plane, .hi-side, .hi-e, .hi-n, .hi-co { transition: none !important; }
   .hi-t { animation: none !important; }
@@ -179,15 +182,44 @@ function Layer({ box, className, children }: { box: Box; className: string; chil
   );
 }
 
+/**
+ * The opening of the brand guide: full bleed. xCO sits face on; the first move
+ * of the mouse (or a touch, or a few seconds' wait) sets it lying down and the
+ * ground growing. After that the view leans a little after the mouse.
+ */
 export function HeroIso() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const start = () => el.classList.add("is-on");
+    const timer = window.setTimeout(start, 4000);
+    const onMove = (e: PointerEvent) => {
+      start();
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      el.style.setProperty("--rz", `${(nx * 12).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("touchstart", start, { passive: true });
+    window.addEventListener("keydown", start);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("touchstart", start);
+      window.removeEventListener("keydown", start);
+    };
+  }, []);
   return (
     <div className="text-xco-ink">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div
+        ref={ref}
         className="hi"
         role="img"
         tabIndex={0}
-        aria-label="xCO. Hover or focus to see the x turn 22.5 degrees and lie down into an isometric view while the C and O stand upright on it while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
+        aria-label="xCO. Move the mouse to see the x turn 22.5 degrees and lie down into an isometric view while the C and O stand upright on it while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
       >
         <div className="hi-plane">
           <svg className="hi-ground" viewBox={`${G.l} ${G.t} ${GW} ${GW}`} aria-hidden="true">

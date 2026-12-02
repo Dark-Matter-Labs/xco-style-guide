@@ -95,6 +95,10 @@ export default function LogoPage() {
 
   return (
     <>
+    {/* The opening: full bleed, on white. Scroll down into the brand guide. */}
+    <div style={{ background: "var(--card-bg)" }}>
+      <HeroIso />
+    </div>
     {/* Wide screens: a narrow left margin for the contents column; the right edge stays on the site's content edge. */}
     <div className="doc-wrap lg:w-auto lg:ml-6 lg:mr-[calc((100vw-var(--content))/2)]">
       <header className="flex items-baseline justify-between pt-12 pb-10">
@@ -106,10 +110,7 @@ export default function LogoPage() {
         <BrandNav className="pb-8 lg:pb-0 lg:sticky lg:top-8 lg:self-start" />
     <div className="min-w-0">
     <div className="pb-12 space-y-12">
-      {/* The two landing animations, each in its own white rectangle on the page grey. The isometric ground opens the guide. */}
-      <div style={{ background: "var(--card-bg)" }}>
-        <HeroIso />
-      </div>
+      {/* The lattice animation, in a white rectangle on the page grey. */}
       <div style={{ background: "var(--card-bg)" }}>
         <HeroMark />
       </div>
