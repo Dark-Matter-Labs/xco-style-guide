@@ -60,6 +60,18 @@ const PR = (n: number) => ({ label: `PR #${n}`, href: `https://github.com/Dark-M
 /** The style guide's own change record. Newest first. */
 export const changeLog: ChangeRecord[] = [
   {
+    id: "CH-24",
+    title: "Two kinds of deck: the knowledge book and the keynote",
+    target: "Foundations / Publications",
+    href: "/publications#decks",
+    status: "proposed",
+    proposedBy: "Gurden",
+    date: "2026-12-02",
+    why: "A deck read alone and a deck presented on stage need opposite things: one must stand without a speaker, the other must not compete with one. The guide had no rules for slides beyond a 16:9 canvas on the Grid page.",
+    proposed: "Decide first which deck you are making. A knowledge book is read alone: sentence titles, up to about 120 words a slide, sources beside each claim, body at 28 px. A keynote is spoken over: one idea per slide, 15 words at most, nothing the room must read below 40 px, light or dark ground. Both share one 1920 × 1080 master with 89 px and 55 px margins. A keynote is never sent on its own.",
+    decision: "Waiting for a named adopter.",
+  },
+  {
     id: "CH-23",
     title: "Rules for the one-to-three-page summary",
     target: "Foundations / Publications",
