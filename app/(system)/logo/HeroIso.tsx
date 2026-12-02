@@ -100,7 +100,33 @@ const drawn = edges
   })
   .filter((x): x is NonNullable<typeof x> => x !== null);
 
+/** Light brick: the x's red, lightened toward white. */
+const TILE_COLOUR = "#F6CDBE";
 const X_SCALE = 0.42;
+
+// -- Blinking tiles: diamonds of the ground light up in brick red, one by one --
+// A tile is a lattice diamond, centred half a step from the crossings (i + j odd).
+// Each blinks on its own beat, starting once the lines around it have arrived.
+const H = P / 2;
+const tiles: { d: string; delay: number; dur: number }[] = [];
+for (let j = -9; j <= 9; j++) {
+  for (let i = -13; i <= 13; i++) {
+    if (Math.abs(i + j) % 2 !== 1) continue;
+    if (i === 1 && j === 0) continue; // the CO's own diamond stays clear
+    const cx = XC.x + i * H;
+    const cy = XC.y + j * H;
+    if (Math.hypot(cx - MC.x, cy - MC.y) > reach * 0.6) continue;
+    if (rand() > 0.22) continue;
+    const around = [key(i - 1, j), key(i + 1, j), key(i, j - 1), key(i, j + 1)].map((k) => arrive.get(k) ?? Infinity);
+    const ready = Math.max(...around);
+    if (!Number.isFinite(ready)) continue;
+    tiles.push({
+      d: `M ${cx - H} ${cy} L ${cx} ${cy - H} L ${cx + H} ${cy} L ${cx} ${cy + H} Z`,
+      delay: ready + 0.2 + rand() * 2.5,
+      dur: 2.2 + rand() * 2.6,
+    });
+  }
+}
 const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0) && arrive.has(key(n.i, n.j)))
   .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
@@ -122,8 +148,12 @@ const CSS = `
 .hi:hover .hi-side, .hi:focus-visible .hi-side { opacity: 1; transition-delay: 0.1s; }
 .hi:hover .hi-e, .hi:focus-visible .hi-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
 .hi:hover .hi-n, .hi:focus-visible .hi-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
+.hi-t { opacity: 0; }
+@keyframes hi-blink { 0%, 100% { opacity: 0; } 35%, 55% { opacity: 1; } }
+.hi:hover .hi-t, .hi:focus-visible .hi-t { animation: hi-blink var(--bd) ease-in-out var(--bl) infinite; }
 @media (prefers-reduced-motion: reduce) {
   .hi-plane, .hi-side, .hi-e, .hi-n { transition: none !important; }
+  .hi-t { animation: none !important; }
 }
 `;
 
@@ -161,6 +191,11 @@ export function HeroIso() {
       >
         <div className="hi-plane">
           <svg className="hi-ground" viewBox={`${G.l} ${G.t} ${GW} ${GW}`} aria-hidden="true">
+            <g fill={TILE_COLOUR}>
+              {tiles.map((t, i) => (
+                <path key={i} className="hi-t" d={t.d} style={{ ["--bl" as string]: `${t.delay.toFixed(2)}s`, ["--bd" as string]: `${t.dur.toFixed(2)}s` }} />
+              ))}
+            </g>
             <g fill="none" stroke={X_COLOUR} strokeWidth={HAIRLINE}>
               {drawn.map((e, i) => (
                 <path
