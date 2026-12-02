@@ -122,7 +122,8 @@ export function Decks() {
           <table className="w-full min-w-[720px] border-collapse text-left">
             <thead>
               <tr>
-                {["", "Knowledge book", "Keynote"].map((h) => (
+                <th scope="col" className="pb-3 pr-6"><span className="sr-only">Aspect</span></th>
+                {["Knowledge book", "Keynote"].map((h) => (
                   <th key={h} scope="col" className={`${LABEL} text-xco-ink-muted font-normal pb-3 pr-6`}>{h}</th>
                 ))}
               </tr>
