@@ -132,16 +132,21 @@ const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0) && arrive.has(key(n.i, n.j)))
   .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
 
-// ── The mark: flat, lying on the ground ──
+// ── The mark: the x lies on the ground, the CO stands up from it ──
+// On hover the x lies flat with the lattice (the ground, the x axis) while the
+// C and O rise to stand upright on their baseline, perpendicular to it (the y axis).
 const PAD = g.stroke;
-const MARK = { l: inkBounds.left - PAD, t: inkBounds.top - PAD, w: inkBounds.right - inkBounds.left + PAD * 2, h: inkBounds.bottom - inkBounds.top + PAD * 2 };
+const X_BOX = { l: inkBounds.left - PAD, t: inkBounds.top - PAD, r: g.xLeft + g.xWidth + (g.xLeft - inkBounds.left) + PAD, b: inkBounds.bottom + PAD };
+const CO_BOX = { l: g.cCx - g.radius - g.stroke / 2 - PAD, t: g.capTop - PAD, r: inkBounds.right + PAD, b: g.baseline };
 
 const CSS = `
 .hi { position: relative; display: block; width: 100%; aspect-ratio: ${SW.toFixed(1)} / ${SH.toFixed(1)}; overflow: hidden; outline: none; perspective: 2200px; perspective-origin: 50% 0%; }
 .hi:focus-visible { outline: 2px solid var(--focus-ring, #335D76); outline-offset: 8px; }
 .hi-plane { position: absolute; left: ${50 - SCALE * 50}%; top: 50%; width: ${SCALE * 100}%; aspect-ratio: 1; translate: 0 -50%; transform-style: preserve-3d; transform: rotateX(0deg) rotateZ(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
 .hi-ground { position: absolute; inset: 0; width: 100%; height: 100%; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); mask-image: radial-gradient(closest-side, #000 70%, transparent 100%); }
-.hi-layer { position: absolute; display: block; }
+.hi-layer { position: absolute; display: block; overflow: visible; }
+.hi-co { transform-origin: 50% 100%; transform: rotateX(0deg); transition: transform 0.9s cubic-bezier(0.3, 0.6, 0.2, 1); }
+.hi:hover .hi-co, .hi:focus-visible .hi-co { transform: rotateX(-90deg); }
 .hi-side { opacity: 0; transition: opacity 0.3s ease; }
 .hi-e { transition: stroke-dashoffset 0.25s ease; }
 .hi-n { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
@@ -153,29 +158,21 @@ const CSS = `
 @keyframes hi-blink { 0%, 100% { opacity: 0; } 20%, 40% { opacity: 1; } }
 .hi:hover .hi-t, .hi:focus-visible .hi-t { animation: hi-blink 1.1s ease-in-out var(--bl) 1 both; }
 @media (prefers-reduced-motion: reduce) {
-  .hi-plane, .hi-side, .hi-e, .hi-n { transition: none !important; }
+  .hi-plane, .hi-side, .hi-e, .hi-n, .hi-co { transition: none !important; }
   .hi-t { animation: none !important; }
 }
 `;
 
-function MarkLayer({ z, side }: { z: number; side: boolean }) {
-  const ink = side ? "color-mix(in srgb, currentColor 55%, transparent)" : "currentColor";
-  const x = side ? "color-mix(in srgb, " + X_COLOUR + " 70%, #000)" : X_COLOUR;
+type Box = { l: number; t: number; r: number; b: number };
+function Layer({ box, className, children }: { box: Box; className: string; children: React.ReactNode }) {
   return (
     <svg
-      className={`hi-layer${side ? " hi-side" : ""}`}
-      viewBox={`${MARK.l} ${MARK.t} ${MARK.w} ${MARK.h}`}
-      style={{ ...pct(MARK.l, MARK.t, MARK.w, MARK.h), transform: `translateZ(${z.toFixed(1)}px)` }}
+      className={`hi-layer ${className}`}
+      viewBox={`${box.l} ${box.t} ${box.r - box.l} ${box.b - box.t}`}
+      style={pct(box.l, box.t, box.r - box.l, box.b - box.t)}
       aria-hidden="true"
     >
-      <g fill="none" stroke={x} strokeWidth={g.stroke} strokeLinecap="butt">
-        <path d={x1} />
-        <path d={x2} />
-      </g>
-      <g fill="none" stroke={ink} strokeWidth={g.stroke} strokeLinecap="butt">
-        <path d={cPath()} />
-        <path d={oPath()} />
-      </g>
+      {children}
     </svg>
   );
 }
@@ -188,7 +185,7 @@ export function HeroIso() {
         className="hi"
         role="img"
         tabIndex={0}
-        aria-label="xCO. Hover or focus to see the mark turn 22.5 degrees and lie down into an isometric view while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
+        aria-label="xCO. Hover or focus to see the x turn 22.5 degrees and lie down into an isometric view while the C and O stand upright on it while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
       >
         <div className="hi-plane">
           <svg className="hi-ground" viewBox={`${G.l} ${G.t} ${GW} ${GW}`} aria-hidden="true">
@@ -220,7 +217,18 @@ export function HeroIso() {
               ))}
             </g>
           </svg>
-          <MarkLayer z={0} side={false} />
+          <Layer box={X_BOX} className="hi-x">
+            <g fill="none" stroke={X_COLOUR} strokeWidth={g.stroke} strokeLinecap="butt">
+              <path d={x1} />
+              <path d={x2} />
+            </g>
+          </Layer>
+          <Layer box={CO_BOX} className="hi-co">
+            <g fill="none" stroke="currentColor" strokeWidth={g.stroke} strokeLinecap="butt">
+              <path d={cPath()} />
+              <path d={oPath()} />
+            </g>
+          </Layer>
         </div>
       </div>
     </div>
