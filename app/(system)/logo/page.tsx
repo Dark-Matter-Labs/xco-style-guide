@@ -183,23 +183,6 @@ export default function LogoPage() {
             <ConstructionDiagram />
           </div>
 
-          <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-            {[
-              { k: "Cap height", v: `${g.cap}`, n: "the base unit" },
-              { k: "Stroke", v: `${g.stroke}`, n: "single weight, all glyphs" },
-              { k: "x-height", v: `${g.xHeight}`, n: "cap ÷ φ" },
-              { k: "Radius", v: `${g.radius}`, n: "shared by C and O" },
-              { k: "Aperture", v: `${g.aperture}°`, n: "the C's opening" },
-              { k: "Gaps", v: `${g.gapXC} / ${String(g.gapCO).replace("-", "\u2212")}`, n: "x→C / C→O, measured" },
-            ].map((item) => (
-              <div key={item.k} className="space-y-1">
-                <dt className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted uppercase tracking-widest">
-                  {item.k}
-                </dt>
-                <dd className="doc-h2 text-xco-ink">{item.v}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         {/* Scale */}
