@@ -311,22 +311,8 @@ export default function LogoPage() {
 
         <section id="partnerships" className="space-y-16 scroll-mt-8">
           <h2 className={SUB}>Partnerships</h2>
-          {/* With Dark Matter Labs */}
-          <section id="with-dml" className="space-y-10">
-            <div className="space-y-2">
-              <h2 className={H2}>With Dark Matter Labs</h2>
-              
-            </div>
-            <LockupSet ids={["endorsed"]} logic={false} />
-            
-          </section>
-
           {/* With projects and partners */}
           <section id="with-projects" className="space-y-10">
-            <div className="space-y-2">
-              <h2 className={H2}>With projects and partners</h2>
-              
-            </div>
             <LockupSet ids={["dml-partner", "with-project", "with-partner"]} />
           </section>
         </section>
