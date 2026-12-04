@@ -133,9 +133,11 @@ for (let j = -24; j <= 24; j++) {
 }
 /** When the ground is finished: the last line drawn and the last tile's blink over (seconds after the start). */
 const BUILT = Math.max(...drawn.map((e) => e.delay + e.dur), ...tiles.map((t) => t.delay + 1.1));
-/** Once it is built, the mouse turns the ground: across the window turns it a quarter turn about its upright (one lattice axis to the other), up and down tilts it a little. */
-const TURN = 90;
-const TILT = 16;
+/** Once it is built, the mouse turns the ground: across the window turns it a quarter turn about its upright (almost half a turn), up and down tilts it. Left alone, it settles back to its main position. */
+const TURN = 160;
+const TILT = 28;
+/** With the mouse still (or gone) this long, the view eases back to its main position, xCO centred. */
+const IDLE_MS = 1500;
 
 const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0) && arrive.has(key(n.i, n.j)))
@@ -251,8 +253,8 @@ export function HeroIso() {
     let live = false;
     let liveTimer = 0;
     const step = () => {
-      now.rz += (target.rz - now.rz) * 0.08;
-      now.rx += (target.rx - now.rx) * 0.08;
+      now.rz += (target.rz - now.rz) * 0.06;
+      now.rx += (target.rx - now.rx) * 0.06;
       el.style.setProperty("--rz", `${now.rz.toFixed(2)}deg`);
       el.style.setProperty("--rx", `${now.rx.toFixed(2)}deg`);
       const settled = Math.abs(target.rz - now.rz) < 0.01 && Math.abs(target.rx - now.rx) < 0.01;
@@ -273,6 +275,12 @@ export function HeroIso() {
       }, (BUILT + RISE + 0.9) * 1000);
     };
     const timer = window.setTimeout(start, 4000);
+    let idle = 0;
+    const home = () => {
+      target.rz = 0;
+      target.rx = 0;
+      follow();
+    };
     const onMove = (e: PointerEvent) => {
       start();
       const nx = e.clientX / window.innerWidth - 0.5;
@@ -280,12 +288,20 @@ export function HeroIso() {
       target.rz = nx * TURN;
       target.rx = -ny * TILT;
       follow();
+      window.clearTimeout(idle);
+      idle = window.setTimeout(home, IDLE_MS);
     };
+    const onLeave = (e: MouseEvent) => {
+      if (!e.relatedTarget) home();
+    };
+    document.addEventListener("mouseout", onLeave);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("touchstart", start, { passive: true });
     window.addEventListener("keydown", start);
     return () => {
       ro.disconnect();
+      window.clearTimeout(idle);
+      document.removeEventListener("mouseout", onLeave);
       window.clearTimeout(timer);
       window.clearTimeout(liveTimer);
       if (frame) cancelAnimationFrame(frame);
