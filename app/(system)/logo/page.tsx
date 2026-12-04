@@ -13,6 +13,16 @@ import { logoVariants, X_COLOUR } from "@/lib/logo";
 import { RoleFigure, type FigureRole } from "./x/RoleFigure";
 import { lockups, lockupLayout, type Lockup } from "@/lib/logo-lockups";
 
+/**
+ * The condensed logo's construction figure is drawn at the extended logo's
+ * scale: both sit in the same column, and the condensed one takes the share of
+ * it its frame earns, so xCO is the same size in both.
+ */
+const CONDENSED_WIDTH = (() => {
+  const w = (k: Lockup) => { const f = lockupLayout(k).frame; return f.r - f.l + 2; };
+  return `${((w("mark") / w("horizontal")) * 100).toFixed(3)}%`;
+})();
+
 /** The x's four roles, as on /logo/x. */
 const X_ROLES: { role: FigureRole; name: string; op: string }[] = [
   { role: "keeper", name: "Keeper", op: "index" },
@@ -171,7 +181,9 @@ export default function LogoPage() {
           </div>
 
           <div className="max-w-3xl">
-            <LockupFigure lockup="mark" construction />
+            <div style={{ width: CONDENSED_WIDTH }}>
+              <LockupFigure lockup="mark" construction />
+            </div>
           </div>
           
           
