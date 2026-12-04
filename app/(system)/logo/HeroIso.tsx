@@ -141,6 +141,34 @@ const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0) && arrive.has(key(n.i, n.j)))
   .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
 
+// ── The y axis: cubes ──────────────────────────────────────────────────
+// Each x also gets an upright arm, and from each crossing a line runs up and
+// down, one lattice side each way, to a copy of the lattice above the ground
+// and one below. The diamonds become the faces of cubes. Only near the middle,
+// faded out by the edge of a smaller disc, so the page stays light.
+/** One cube side: a diamond's edge. */
+const SIDE = Math.hypot(P / 2, R / 2);
+/** How far out the cubes reach, and where they start to fade. */
+const CUBE_REACH = reach * 0.5;
+const nearMid = (x: number, y: number) => Math.hypot(x - MC.x, y - MC.y) <= CUBE_REACH;
+const fade = (x: number, y: number) => {
+  const d = Math.hypot(x - MC.x, y - MC.y) / CUBE_REACH;
+  return d <= 0.6 ? 1 : Math.max(0, (1 - d) / 0.4);
+};
+/** Time for an upright to grow to full height. */
+const RISE = 0.3;
+const uprights = Array.from(nodes.values())
+  .filter((n) => arrive.has(key(n.i, n.j)) && nearMid(n.x, n.y))
+  .map((n) => ({ x: n.x, y: n.y, delay: arrive.get(key(n.i, n.j))!, o: fade(n.x, n.y), main: n.i === 0 && n.j === 0 }))
+  .filter((u) => u.o > 0.02);
+/** The lattice copies above and below: lines near the middle, drawn once the uprights at their ends have risen. */
+const cubeEdges = drawn.filter((e) => {
+  const [, ax, ay, , bx, by] = e.d.split(" ").map(Number);
+  return nearMid(ax, ay) && nearMid(bx, by);
+});
+/** The x's upright arm: as long as its diagonal arms. */
+const ARM = Math.hypot(g.xWidth, g.xHeight) / 2;
+
 // ── The mark: the x lies on the ground, the CO stands up from it ──
 // On hover the x lies flat with the lattice (the ground, the x axis) while the
 // C and O rise to stand upright on their baseline, perpendicular to it (the y axis), their base on the x's centre line.
@@ -169,10 +197,18 @@ const CSS = `
 .hi.is-on .hi-e, .hi:focus-visible .hi-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
 .hi.is-on .hi-n, .hi:focus-visible .hi-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
 .hi-t { opacity: 0; }
+.hi-v, .hi-va { position: absolute; display: block; pointer-events: none; transform-origin: 50% 50%; transform: rotateZ(calc(22.5deg - var(--rz, 0deg))) rotateX(90deg) scaleY(0); transition: transform 0.2s ease; }
+.hi-v { width: 1.5px; margin-left: -0.75px; height: calc(${(2 * SIDE).toFixed(2)} * var(--u, 0px)); margin-top: calc(${(-SIDE).toFixed(2)} * var(--u, 0px)); background: ${X_COLOUR}; }
+.hi-va { width: calc(var(--w) * var(--u, 0px)); margin-left: calc(var(--w) * var(--u, 0px) / -2); height: calc(var(--h) * var(--u, 0px)); margin-top: calc(var(--h) * var(--u, 0px) / -2); background: ${X_COLOUR}; }
+.hi.is-on .hi-v, .hi:focus-visible .hi-v { transform: rotateZ(calc(22.5deg - var(--rz, 0deg))) rotateX(90deg) scaleY(1); transition: transform ${RISE}s ease-out var(--d); }
+.hi.is-on .hi-va, .hi:focus-visible .hi-va { transform: rotateZ(calc(22.5deg - var(--rz, 0deg))) rotateX(90deg) scaleY(1); transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
+.hi-up, .hi-down { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 ${(CUBE_REACH / GW * 100 * 0.6).toFixed(2)}%, transparent ${(CUBE_REACH / GW * 100).toFixed(2)}%); mask-image: radial-gradient(circle at 50% 50%, #000 ${(CUBE_REACH / GW * 100 * 0.6).toFixed(2)}%, transparent ${(CUBE_REACH / GW * 100).toFixed(2)}%); }
+.hi-up { transform: translateZ(calc(${SIDE.toFixed(2)} * var(--u, 0px))); }
+.hi-down { transform: translateZ(calc(${(-SIDE).toFixed(2)} * var(--u, 0px))); }
 @keyframes hi-blink { 0%, 100% { opacity: 0; } 20%, 40% { opacity: 1; } }
 .hi.is-on .hi-t, .hi:focus-visible .hi-t { animation: hi-blink 1.1s ease-in-out var(--bl) 1 both; }
 @media (prefers-reduced-motion: reduce) {
-  .hi-plane, .hi-side, .hi-e, .hi-n, .hi-co { transition: none !important; }
+  .hi-plane, .hi-side, .hi-e, .hi-n, .hi-co, .hi-v, .hi-va { transition: none !important; }
   .hi-t { animation: none !important; }
 }
 `;
@@ -203,6 +239,11 @@ export function HeroIso() {
     const el = ref.current;
     if (!el) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Pixels per ground unit, for heights off the ground (CSS can't turn % into depth).
+    const setUnit = () => el.style.setProperty("--u", `${((el.clientWidth * SCALE) / GW).toFixed(5)}px`);
+    setUnit();
+    const ro = new ResizeObserver(setUnit);
+    ro.observe(el);
     // Where the mouse points (target) and where the view is (now), eased toward it each frame.
     const target = { rz: 0, rx: 0 };
     const now = { rz: 0, rx: 0 };
@@ -229,7 +270,7 @@ export function HeroIso() {
         live = true;
         el.classList.add("is-live");
         follow();
-      }, (BUILT + 0.9) * 1000);
+      }, (BUILT + RISE + 0.9) * 1000);
     };
     const timer = window.setTimeout(start, 4000);
     const onMove = (e: PointerEvent) => {
@@ -244,6 +285,7 @@ export function HeroIso() {
     window.addEventListener("touchstart", start, { passive: true });
     window.addEventListener("keydown", start);
     return () => {
+      ro.disconnect();
       window.clearTimeout(timer);
       window.clearTimeout(liveTimer);
       if (frame) cancelAnimationFrame(frame);
@@ -293,6 +335,46 @@ export function HeroIso() {
               ))}
             </g>
           </svg>
+          {(["hi-up", "hi-down"] as const).map((c) => (
+            <svg key={c} className={c} viewBox={`${G.l} ${G.t} ${GW} ${GW}`} aria-hidden="true">
+              <g fill="none" stroke={X_COLOUR} strokeWidth={HAIRLINE}>
+                {cubeEdges.map((e, i) => (
+                  <path
+                    key={i}
+                    className="hi-e"
+                    d={e.d}
+                    strokeDasharray={e.len}
+                    strokeDashoffset={e.len}
+                    style={{ ["--d" as string]: `${(e.delay + RISE).toFixed(2)}s`, ["--dur" as string]: `${e.dur.toFixed(2)}s` }}
+                  />
+                ))}
+              </g>
+            </svg>
+          ))}
+          {uprights.map((u, i) => (
+            <span
+              key={`v${i}`}
+              className="hi-v"
+              style={{ left: pct(u.x, 0, 0, 0).left, top: pct(0, u.y, 0, 0).top, opacity: u.o, ["--d" as string]: `${u.delay.toFixed(2)}s` }}
+            />
+          ))}
+          {uprights.map((u, i) => {
+            const k = u.main ? 1 : X_SCALE;
+            return (
+              <span
+                key={`a${i}`}
+                className="hi-va"
+                style={{
+                  left: pct(u.x, 0, 0, 0).left,
+                  top: pct(0, u.y, 0, 0).top,
+                  opacity: u.o,
+                  ["--w" as string]: (g.stroke * k).toFixed(2),
+                  ["--h" as string]: (2 * ARM * k).toFixed(2),
+                  ["--d" as string]: `${(u.main ? 0.75 : u.delay).toFixed(2)}s`,
+                }}
+              />
+            );
+          })}
           <Layer box={X_BOX} className="hi-x">
             <g fill="none" stroke={X_COLOUR} strokeWidth={g.stroke} strokeLinecap="butt">
               <path d={x1} />
