@@ -300,7 +300,8 @@ export function HeroIso() {
       <div
         ref={ref}
         className="hi"
-        data-built={BUILT.toFixed(2)}
+        data-built={(BUILT + RISE).toFixed(2)}
+        data-unit={(SCALE / GW).toFixed(8)}
         role="img"
         tabIndex={0}
         aria-label="xCO. Move the mouse to see the x turn 22.5 degrees and lie down into an isometric view while the C and O stand upright on it while the ground beneath it is drawn in perspective: lines grow out of the x into a lattice, an x appearing at each crossing as the lines reach it."
