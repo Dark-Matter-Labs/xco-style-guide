@@ -21,6 +21,7 @@ const BRAND_NAV: NavItem[] = [
   },
   { label: "Typography", id: "typography" },
   { label: "Colours", id: "colours" },
+  { label: "x as operator", id: "x-operator" },
   { label: "Patterns", id: "patterns" },
   { label: "Image treatment", id: "image-treatment", todo: true },
 ];

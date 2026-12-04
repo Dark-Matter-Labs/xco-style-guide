@@ -13,7 +13,16 @@ import { ExtendedConstruction } from "./ExtendedConstruction";
 import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants, X_COLOUR } from "@/lib/logo";
+import { RoleFigure, type FigureRole } from "./x/RoleFigure";
 import { lockups, lockupLayout, type Lockup } from "@/lib/logo-lockups";
+
+/** The x's four roles, as on /logo/x. */
+const X_ROLES: { role: FigureRole; name: string; op: string }[] = [
+  { role: "keeper", name: "Keeper", op: "index" },
+  { role: "framer", name: "Framer", op: "isolate" },
+  { role: "crawler", name: "Crawler", op: "connect" },
+  { role: "multiply", name: "Multiply", op: "scale" },
+];
 
 const MISUSE = [
   { label: "Don't retype it", note: "The mark is drawn geometry, not set type. Never rebuild it in a font." },
@@ -118,13 +127,6 @@ export default function LogoPage() {
     <div className="pb-24 space-y-32">
       <section id="logo" className="space-y-16 scroll-mt-8">
         <h2 className={CHAPTER}>Logo</h2>
-          <div className="max-w-2xl space-y-4">
-            
-            
-            <p className="font-body text-[0.9375rem] text-xco-ink"><Link href="/logo/x" className="underline underline-offset-4 hover:text-xco-dusk-ink">
-                See the x as operator →
-              </Link></p>
-          </div>
 
         {/* The logo and its alternatives */}
         <section id="primary" className="space-y-8">
@@ -137,13 +139,8 @@ export default function LogoPage() {
               one scale so the xCO is the same size in each. */}
           {(
             [
-              {
-                title: "Primary",
-                rows: [
-                  { lockup: "mark", holder: "none" },
-                  { lockup: "horizontal", holder: "none" },
-                ],
-              },
+              { title: "Primary condensed logo", rows: [{ lockup: "mark", holder: "none" }] },
+              { title: "Primary extended logo", rows: [{ lockup: "horizontal", holder: "none" }] },
             ] as const
           ).map((group) => (
             <div key={group.title} className="space-y-4">
@@ -389,6 +386,29 @@ export default function LogoPage() {
         <p className="font-body text-[0.9375rem] text-xco-ink"><Link href="/colour" className="underline underline-offset-4 hover:text-xco-dusk-ink">
             Full colour system →
           </Link></p>
+      </section>
+
+      <section id="x-operator" className="space-y-16 scroll-mt-8">
+        <h2 className={CHAPTER}>x as operator</h2>
+        <ul className="grid grid-cols-1 gap-12 md:grid-cols-2">
+          {X_ROLES.map((r) => (
+            <li key={r.role} className="space-y-3">
+              <RoleFigure role={r.role} />
+              <h3 className={H2}>{r.name}</h3>
+              <p className="font-mono text-[0.75rem] leading-[1.4] uppercase tracking-widest" style={{ color: "var(--xco-dusk-ink)" }}>
+                Operator: {r.op}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-wrap gap-x-8 gap-y-2">
+          <p className="font-body text-[0.9375rem] text-xco-ink"><Link href="/logo/x" className="underline underline-offset-4 hover:text-xco-dusk-ink">
+            Rules and roles →
+          </Link></p>
+          <p className="font-body text-[0.9375rem] text-xco-ink"><Link href="/x-demo" className="underline underline-offset-4 hover:text-xco-dusk-ink">
+            Live demo →
+          </Link></p>
+        </div>
       </section>
 
       <section id="patterns" className="space-y-16 scroll-mt-8">
