@@ -16,8 +16,6 @@ interface Format {
   h: number;
   variant: LogoVariant;
   lockup: Lockup;
-  /** Width of the logo's file frame (clear space included), in millimetres. */
-  logoW: number;
 }
 
 const FORMATS: Format[] = [
@@ -30,7 +28,6 @@ const FORMATS: Format[] = [
     h: 190.5,
     variant: "dark",
     lockup: "horizontal",
-    logoW: 130,
   },
   {
     // A phone with a 390 × 844 pt screen, at its physical size.
@@ -41,7 +38,6 @@ const FORMATS: Format[] = [
     h: 147.5,
     variant: "dark",
     lockup: "mark",
-    logoW: 24,
   },
 ];
 
@@ -51,21 +47,32 @@ const GAP = 14;
 const ROW_MM_LATE = () => FORMATS.reduce((t, f) => t + f.w, 0) + GAP * FORMATS.length + SCENE.w;
 const pct = (mm: number) => `${(mm / ROW_MM_LATE()) * 100}%`;
 
-/** A lockup's file, `w` mm wide, with its top-right corner at (right, top). */
-function LogoAt({ lockup, variant, right, top, w }: { lockup: Lockup; variant: LogoVariant; right: number; top: number; w: number }) {
+/**
+ * One size for xCO everywhere: millimetres per logo unit, set so the logotype's
+ * file is 24 mm wide (its size on the phone). Every placement uses it, so xCO is
+ * the same size on the slide, the phone and the letterhead.
+ */
+const MM_PER_UNIT = (() => {
+  const f = lockupLayout("mark").frame;
+  return 24 / (f.r - f.l);
+})();
+
+/** A lockup's file at the shared size, with its top-right corner at (right, top). */
+function LogoAt({ lockup, variant, right, top }: { lockup: Lockup; variant: LogoVariant; right: number; top: number }) {
   const layout = lockupLayout(lockup, variant);
   const fr = layout.frame;
   const fw = fr.r - fr.l;
   const fh = fr.b - fr.t;
+  const w = fw * MM_PER_UNIT;
   return (
-    <svg x={right - w} y={top} width={w} height={(w * fh) / fw} viewBox={`${fr.l} ${fr.t} ${fw} ${fh}`} overflow="visible">
+    <svg x={right - w} y={top} width={w} height={fh * MM_PER_UNIT} viewBox={`${fr.l} ${fr.t} ${fw} ${fh}`} overflow="visible">
       <g dangerouslySetInnerHTML={{ __html: lockupMarkup(layout) }} />
     </svg>
   );
 }
 
 function Placed({ f }: { f: Format }) {
-  return <LogoAt lockup={f.lockup} variant={f.variant} right={f.w} top={0} w={f.logoW} />;
+  return <LogoAt lockup={f.lockup} variant={f.variant} right={f.w} top={0} />;
 }
 
 // ── Print: an A4 letterhead. Millimetres, at the same scale as the screen
@@ -84,7 +91,7 @@ function PrintScene() {
       aria-label="An A4 letterhead with the extended logo top right."
     >
       <rect x={s.x} y={s.y} width={s.w} height={s.h} fill="#FFFFFF" stroke={LINE} strokeWidth={0.4} />
-      <LogoAt lockup="horizontal" variant="light" right={s.x + s.w} top={s.y} w={86} />
+      <LogoAt lockup="horizontal" variant="light" right={s.x + s.w} top={s.y} />
     </svg>
   );
 }

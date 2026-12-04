@@ -299,7 +299,7 @@ export default function LogoPage() {
               
             </div>
             <div className="relative overflow-hidden max-w-2xl h-[140px] p-6" style={{ border: "1px solid var(--border-default)" }}>
-              <p className="relative font-body text-[16px] text-xco-ink-muted">d.INO is made by xCO, at Dark Matter Labs.</p>
+              <p className="relative font-body text-[16px] text-xco-ink-muted">d.INO is made by ×CO, at Dark Matter Labs.</p>
               <div className="absolute pointer-events-none" style={{ right: -40, bottom: -30, opacity: 0.07 }} aria-hidden="true">
                 <Logo height={170} color="currentColor" className="text-xco-ink" />
               </div>
