@@ -135,7 +135,12 @@ for (let j = -24; j <= 24; j++) {
 const BUILT = Math.max(...drawn.map((e) => e.delay + e.dur), ...tiles.map((t) => t.delay + 1.1));
 /** Once it is built, the mouse turns the ground: across the window turns it a quarter turn about its upright (almost half a turn), up and down tilts it. Left alone, it settles back to its main position. */
 const TURN = 160;
-const TILT = 28;
+/**
+ * Up and down moves the camera: mouse at the top looks down from high above
+ * (the ground tilted to 25°), at the bottom it drops low toward the horizon (80°).
+ */
+const TILT_UP = 35;
+const TILT_DOWN = 20;
 /** With the mouse still (or gone) this long, the view eases back to its main position, xCO centred. */
 const IDLE_MS = 1500;
 
@@ -286,7 +291,7 @@ export function HeroIso() {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
       target.rz = nx * TURN;
-      target.rx = -ny * TILT;
+      target.rx = ny < 0 ? ny * 2 * TILT_UP : ny * 2 * TILT_DOWN;
       follow();
       window.clearTimeout(idle);
       idle = window.setTimeout(home, IDLE_MS);
