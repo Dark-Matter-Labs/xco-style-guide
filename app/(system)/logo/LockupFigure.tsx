@@ -8,7 +8,6 @@ import { ConstructionUnder, ConstructionOver } from "./ConstructionDiagram";
 // and alignments. Everything comes from lib/logo-lockups.ts, the module the
 // downloads are built from, so the figure cannot drift from the files.
 
-const MARGIN = 40;
 
 // The x's centre. Its shadow is drawn at full size: the clear space is its ink
 // width at the sides and its ink height above and below, so it fits exactly.
@@ -43,7 +42,8 @@ export function LockupFigure({
   const extra = minWidth ? Math.max(0, minWidth - (layout.frame.r - layout.frame.l)) / 2 : 0;
   const f = { ...layout.frame, l: layout.frame.l - extra, r: layout.frame.r + extra };
   const ink = layout.ink;
-  const pad = logic ? MARGIN : 0;
+  // No room outside the frame: every guide and label sits inside the clear space, so the figure starts where the title says it does.
+  const pad = 0;
   // Flush left and right: the frame is the figure's full width; guide labels sit inside it.
   const vb = { x: f.l - 1, y: f.t - pad, w: f.r - f.l + 2, h: f.b - f.t + pad * 2 };
 
