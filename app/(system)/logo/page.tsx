@@ -140,7 +140,7 @@ export default function LogoPage() {
           {(
             [
               { title: "Primary condensed logo", rows: [{ lockup: "mark", holder: "none" }] },
-              { title: "Primary extended logo", rows: [{ lockup: "horizontal", holder: "none" }] },
+              { title: "Primary expanded logo", rows: [{ lockup: "horizontal", holder: "none" }] },
             ] as const
           ).map((group) => (
             <div key={group.title} className="space-y-4">
