@@ -205,25 +205,6 @@ export default function LogoPage() {
           
         </section>
 
-        {/* Variants */}
-        <section id="variants" className="space-y-8">
-          <div className="space-y-2">
-            <h2 className={H2}>Variants</h2>
-            
-          </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl">
-            {logoVariants.map((v) => (
-              <li key={v.id} className="space-y-3">
-                <div style={{ border: "1px solid var(--border-default)" }}>
-                  <LockupFigure lockup="mark" variant={v.id} logic={false} />
-                </div>
-                <p className={LABEL}>{v.label}</p>
-                
-              </li>
-            ))}
-          </ul>
-          
-        </section>
 
         <section id="lockups" className="space-y-16 scroll-mt-8">
           <h2 className={SUB}>Lock up</h2>
