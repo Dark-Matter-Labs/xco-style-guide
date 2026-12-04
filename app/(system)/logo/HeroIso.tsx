@@ -77,8 +77,8 @@ for (const n of Array.from(nodes.values())) {
   }
 }
 
-/** The ground starts once the mark has mostly lain down. */
-const START = 0.75;
+/** The ground starts building the moment the mark starts to lie down: tilt and growth run together. */
+const START = 0.05;
 const arrive = new Map<string, number>([[key(0, 0), START]]);
 const done = new Set<string>();
 while (true) {
@@ -115,7 +115,7 @@ const X_SCALE = 0.42;
 // A tile is a lattice diamond, centred half a step from the crossings (i + j odd).
 // The moment its fourth side finishes drawing, it flashes light brick red once.
 const H = P / 2;
-const tiles: { d: string; delay: number }[] = [];
+const tiles: { d: string; delay: number; cx: number; cy: number }[] = [];
 for (let j = -24; j <= 24; j++) {
   for (let i = -24; i <= 24; i++) {
     if (Math.abs(i + j) % 2 !== 1) continue;
@@ -128,6 +128,8 @@ for (let j = -24; j <= 24; j++) {
     tiles.push({
       d: `M ${cx - H} ${cy} L ${cx} ${cy - H} L ${cx + H} ${cy} L ${cx} ${cy + H} Z`,
       delay: Math.max(...(sides as number[])),
+      cx,
+      cy,
     });
   }
 }
@@ -173,6 +175,34 @@ const cubeEdges = drawn.filter((e) => {
   const [, ax, ay, , bx, by] = e.d.split(" ").map(Number);
   return nearMid(ax, ay) && nearMid(bx, by);
 });
+/**
+ * The blink spreads through the cubes, not only the ground: some tiles of the
+ * layers above and below, and some upright faces between two crossings, flash
+ * once as they are closed. Chosen by seeded chance, so the light jumps between
+ * planes as the growth passes. Only well inside the cubes, where nothing fades.
+ */
+const inCore = (x: number, y: number) => Math.hypot(x - MC.x, y - MC.y) <= CUBE_REACH * 0.6;
+const layerTiles = (["up", "down"] as const).map((layer) =>
+  tiles
+    .filter((t) => inCore(t.cx, t.cy) && rand() < 0.3)
+    .map((t) => ({ d: t.d, delay: t.delay + RISE + 0.1 + rand() * 0.2, layer })),
+);
+/** Upright faces: the wall standing on one lattice line, half above the ground or half below. */
+const faces = cubeEdges
+  .map((e) => {
+    const [, ax, ay, , bx, by] = e.d.split(" ").map(Number);
+    return { ax, ay, bx, by, e };
+  })
+  .filter((f) => inCore((f.ax + f.bx) / 2, (f.ay + f.by) / 2) && rand() < 0.35)
+  .map((f) => ({
+    x: (f.ax + f.bx) / 2,
+    y: (f.ay + f.by) / 2,
+    len: Math.hypot(f.bx - f.ax, f.by - f.ay),
+    angle: (Math.atan2(f.by - f.ay, f.bx - f.ax) * 180) / Math.PI,
+    up: rand() < 0.5,
+    delay: f.e.delay + RISE + f.e.dur + rand() * 0.25,
+  }));
+
 /** The x's upright arm: as long as its diagonal arms. */
 const ARM = Math.hypot(g.xWidth, g.xHeight) / 2;
 
@@ -209,6 +239,8 @@ const CSS = `
 .hi-va { width: calc(var(--w) * var(--u, 0px)); margin-left: calc(var(--w) * var(--u, 0px) / -2); height: calc(var(--h) * var(--u, 0px)); margin-top: calc(var(--h) * var(--u, 0px) / -2); background: ${X_COLOUR}; }
 .hi.is-on .hi-v, .hi:focus-visible .hi-v { transform: rotateZ(calc(22.5deg - var(--rz, 0deg))) rotateX(90deg) scaleY(1); transition: transform ${RISE}s ease-out var(--d); }
 .hi.is-on .hi-va, .hi:focus-visible .hi-va { transform: rotateZ(calc(22.5deg - var(--rz, 0deg))) rotateX(90deg) scaleY(1); transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
+.hi-f { position: absolute; display: block; pointer-events: none; background: var(--hi-tile); opacity: 0; width: calc(var(--l) * var(--u, 0px)); height: calc(${SIDE.toFixed(2)} * var(--u, 0px)); margin-left: calc(var(--l) * var(--u, 0px) / -2); margin-top: calc(${(SIDE / 2).toFixed(2)} * var(--u, 0px) * -1); transform-origin: 50% 50%; transform: rotateZ(var(--a)) rotateX(90deg) translateY(calc(var(--s) * ${(SIDE / 2).toFixed(2)} * var(--u, 0px))); }
+.hi.is-on .hi-f, .hi:focus-visible .hi-f { animation: hi-blink 1.1s ease-in-out var(--bl) 1 both; }
 .hi-up, .hi-down { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 ${(CUBE_REACH / GW * 100 * 0.6).toFixed(2)}%, transparent ${(CUBE_REACH / GW * 100).toFixed(2)}%); mask-image: radial-gradient(circle at 50% 50%, #000 ${(CUBE_REACH / GW * 100 * 0.6).toFixed(2)}%, transparent ${(CUBE_REACH / GW * 100).toFixed(2)}%); }
 .hi-up { transform: translateZ(calc(${SIDE.toFixed(2)} * var(--u, 0px))); }
 .hi-down { transform: translateZ(calc(${(-SIDE).toFixed(2)} * var(--u, 0px))); }
@@ -216,7 +248,7 @@ const CSS = `
 .hi.is-on .hi-t, .hi:focus-visible .hi-t { animation: hi-blink 1.1s ease-in-out var(--bl) 1 both; }
 @media (prefers-reduced-motion: reduce) {
   .hi-plane, .hi-side, .hi-e, .hi-n, .hi-co, .hi-v, .hi-va { transition: none !important; }
-  .hi-t { animation: none !important; }
+  .hi-t, .hi-f { animation: none !important; }
 }
 `;
 
@@ -359,6 +391,11 @@ export function HeroIso() {
           </svg>
           {(["hi-up", "hi-down"] as const).map((c) => (
             <svg key={c} className={c} viewBox={`${G.l} ${G.t} ${GW} ${GW}`} aria-hidden="true">
+              <g fill={TILE_COLOUR}>
+                {layerTiles[c === "hi-up" ? 0 : 1].map((t, i) => (
+                  <path key={i} className="hi-t" d={t.d} style={{ ["--bl" as string]: `${t.delay.toFixed(2)}s` }} />
+                ))}
+              </g>
               <g fill="none" stroke={X_COLOUR} strokeWidth={HAIRLINE}>
                 {cubeEdges.map((e, i) => (
                   <path
@@ -372,6 +409,20 @@ export function HeroIso() {
                 ))}
               </g>
             </svg>
+          ))}
+          {faces.map((f, i) => (
+            <span
+              key={`f${i}`}
+              className="hi-f"
+              style={{
+                left: pct(f.x, 0, 0, 0).left,
+                top: pct(0, f.y, 0, 0).top,
+                ["--l" as string]: f.len.toFixed(2),
+                ["--a" as string]: `${f.angle.toFixed(2)}deg`,
+                ["--s" as string]: f.up ? -1 : 1,
+                ["--bl" as string]: `${f.delay.toFixed(2)}s`,
+              }}
+            />
           ))}
           {uprights.map((u, i) => (
             <span
@@ -392,7 +443,7 @@ export function HeroIso() {
                   opacity: u.o,
                   ["--w" as string]: (g.stroke * k).toFixed(2),
                   ["--h" as string]: (2 * ARM * k).toFixed(2),
-                  ["--d" as string]: `${(u.main ? 0.75 : u.delay).toFixed(2)}s`,
+                  ["--d" as string]: `${(u.main ? START : u.delay).toFixed(2)}s`,
                 }}
               />
             );
