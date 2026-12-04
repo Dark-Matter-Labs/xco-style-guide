@@ -9,7 +9,8 @@ const STRUCTURAL = 1.5;  // structural weight — measured extents
  * rules, and the aperture angle. Guides use the texture weight, measured
  * extents the structural weight — the same two-weight rule as every xCO diagram.
  */
-export function ConstructionDiagram() {
+/** Construction geometry, shared by the standalone diagram and the clear-space figure. */
+function constructionGeometry() {
   const g = logoGeometry;
   const [x1, x2] = xPaths();
   const guide = "var(--xco-ocean)";
@@ -38,13 +39,14 @@ export function ConstructionDiagram() {
     { label: "C→O", a: cEnd, b: oL },
   ];
 
+  return { g, x1, x2, guide, xTop, xTip, cEnd, r1, edges, widths, gaps };
+}
+
+/** The rules and circles, drawn under the mark. */
+export function ConstructionUnder() {
+  const { g, guide, xTop } = constructionGeometry();
   return (
-    <svg
-      viewBox={`0 0 ${g.width} ${g.height + 12}`}
-      className="w-full h-auto"
-      role="img"
-      aria-label="Construction grid for the xCO logotype, showing shared circle radius, cap height, x-height and aperture angle"
-    >
+    <g aria-hidden="true">
       {/* Horizontal rules: cap top, the x's top and bottom, baseline */}
       <g stroke={guide} strokeWidth={TEXTURE} opacity={0.55}>
         <line x1={0} y1={g.capTop} x2={g.width} y2={g.capTop} />
@@ -64,14 +66,15 @@ export function ConstructionDiagram() {
         <line x1={g.oCx} y1={g.midY} x2={g.oCx + g.radius} y2={g.midY} />
       </g>
 
-      {/* The mark itself */}
-      <g fill="none" strokeWidth={g.stroke} stroke="var(--xco-ink)" strokeLinecap="butt">
-        <path d={x1} />
-        <path d={x2} />
-        <path d={cPath()} />
-        <path d={oPath()} />
-      </g>
+    </g>
+  );
+}
 
+/** The measures and labels, drawn over the mark. `bg` is the ground, for the labels' halo. */
+export function ConstructionOver({ bg = "var(--page-bg)" }: { bg?: string }) {
+  const { g, xTop, r1, edges, widths, gaps } = constructionGeometry();
+  return (
+    <g aria-hidden="true">
       {/* Each glyph's ink width (above) and the space between glyphs (below). */}
       <g stroke="var(--xco-dusk)" strokeWidth={TEXTURE} fill="none">
         {edges.map((x) => (
@@ -110,7 +113,7 @@ export function ConstructionDiagram() {
       <g
         fill="var(--xco-ink-muted)"
         // A halo in the page colour keeps labels legible where they cross a line.
-        stroke="var(--page-bg)"
+        stroke={bg}
         strokeWidth={2.5}
         strokeLinejoin="round"
         paintOrder="stroke"
@@ -141,6 +144,29 @@ export function ConstructionDiagram() {
           baseline · x centred: equal space above and below · stroke {g.stroke} · aperture {g.aperture}°
         </text>
       </g>
+    </g>
+  );
+}
+
+export function ConstructionDiagram() {
+  const { g, x1, x2 } = constructionGeometry();
+  return (
+    <svg
+      viewBox={`0 0 ${g.width} ${g.height + 12}`}
+      className="w-full h-auto"
+      role="img"
+      aria-label="Construction grid for the xCO logotype, showing shared circle radius, cap height, x-height and aperture angle"
+    >
+      <ConstructionUnder />
+      {/* The mark itself */}
+      <g fill="none" strokeWidth={g.stroke} stroke="var(--xco-ink)" strokeLinecap="butt">
+        <path d={x1} />
+        <path d={x2} />
+        <path d={cPath()} />
+        <path d={oPath()} />
+      </g>
+
+      <ConstructionOver />
     </svg>
   );
 }

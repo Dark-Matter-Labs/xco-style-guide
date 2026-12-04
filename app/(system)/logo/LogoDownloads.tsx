@@ -77,8 +77,11 @@ export function LogoDownloads() {
   return (
     <div className="space-y-8">
       {/* One thumbnail per downloadable lockup, in the chosen variant. Pick one, then take the file. */}
-      <div role="radiogroup" aria-label="Lockup" className="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
-        {LOCKUPS.map((l) => {
+      {/* Row one: xCO's own logos. Row two: partnerships. */}
+      <div role="radiogroup" aria-label="Lockup" className="space-y-6">
+        {[LOCKUPS.filter((l) => l.family === "xco"), LOCKUPS.filter((l) => l.family !== "xco")].map((row, ri) => (
+        <div key={ri} className="grid grid-cols-2 md:grid-cols-4 gap-4 items-start">
+        {row.map((l) => {
           const on = lockup === l.id;
           return (
             <button
@@ -104,6 +107,8 @@ export function LogoDownloads() {
             </button>
           );
         })}
+        </div>
+        ))}
       </div>
 
       {/* Controls */}

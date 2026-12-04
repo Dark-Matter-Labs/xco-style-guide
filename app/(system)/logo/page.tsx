@@ -3,7 +3,6 @@ import { WIP } from "@/components/WIP";
 import { Logo } from "@/components/xco/Logo";
 import { logoGeometry } from "@/lib/logo";
 import { LogoDownloads } from "./LogoDownloads";
-import { ConstructionDiagram } from "./ConstructionDiagram";
 import { LockupFigure } from "./LockupFigure";
 import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
@@ -13,16 +12,6 @@ import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants, X_COLOUR } from "@/lib/logo";
 import { RoleFigure, type FigureRole } from "./x/RoleFigure";
 import { lockups, lockupLayout, type Lockup } from "@/lib/logo-lockups";
-
-/**
- * Construction is drawn at the clear-space figure's scale: both sit in the same
- * column, and the construction diagram takes the share of it its width in logo
- * units earns, so the xCO is the same size in both.
- */
-const CONSTRUCTION_WIDTH = (() => {
-  const f = lockupLayout("mark").frame;
-  return `${((logoGeometry.width / (f.r - f.l + 2)) * 100).toFixed(3)}%`;
-})();
 
 /** The x's four roles, as on /logo/x. */
 const X_ROLES: { role: FigureRole; name: string; op: string }[] = [
@@ -174,32 +163,15 @@ export default function LogoPage() {
           ))}
         </section>
 
-        {/* Construction */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
-              Construction
-            </h2>
-            
-          </div>
-
-          <div className="max-w-3xl">
-            <div style={{ width: CONSTRUCTION_WIDTH }}>
-              <ConstructionDiagram />
-            </div>
-          </div>
-
-        </section>
-
         {/* Clear space */}
         <section id="clear-space" className="space-y-8">
           <div className="space-y-2">
-            <h2 className={H2}>Clear space</h2>
+            <h2 className={H2}>Construction and clear space</h2>
             
           </div>
 
           <div className="max-w-3xl">
-            <LockupFigure lockup="mark" />
+            <LockupFigure lockup="mark" construction />
           </div>
           
           

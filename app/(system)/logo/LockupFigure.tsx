@@ -1,6 +1,7 @@
 import { logoVariants, logoGeometry as g, xPaths, LOCKUP_FONT, type LogoVariant } from "@/lib/logo";
 import { CLEAR, lockupLayout, lockupMarkup, type Guide, type Lockup } from "@/lib/logo-lockups";
 import type { XStyle, Holder } from "@/lib/logo-lockups";
+import { ConstructionUnder, ConstructionOver } from "./ConstructionDiagram";
 
 // A lockup drawn with its logic exposed: the clear-space margin shaded, the
 // ink box dashed, a shadow of the x on every side, and the lockup's own measured gaps
@@ -20,6 +21,7 @@ export function LockupFigure({
   xStyle = "mono",
   holder = "none",
   minWidth,
+  construction = false,
   className = "",
 }: {
   lockup: Lockup;
@@ -32,6 +34,8 @@ export function LockupFigure({
   holder?: Holder;
   /** Widen the canvas, evenly on both sides, to at least this many logo units, so a set of canvases can share one size. */
   minWidth?: number;
+  /** Also draw the logotype's construction (rules, circles, measures) inside the clear space. */
+  construction?: boolean;
   className?: string;
 }) {
   const v = logoVariants.find((x) => x.id === variant)!;
@@ -151,7 +155,9 @@ export function LockupFigure({
           ))}
         </g>
       )}
+      {construction && <ConstructionUnder />}
       <g dangerouslySetInnerHTML={{ __html: lockupMarkup(layout) }} />
+      {construction && <ConstructionOver bg={v.bg} />}
     </svg>
   );
 }
