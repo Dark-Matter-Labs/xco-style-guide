@@ -129,10 +129,6 @@ export default function LogoPage() {
 
         {/* The logo and its alternatives */}
         <section id="primary" className="space-y-8">
-          <div className="space-y-2">
-            <h2 className={H2}>Primary logo</h2>
-            
-          </div>
 
           {/* Two groups. Each row shows one lockup in light, then dark, every canvas at
               one scale so the xCO is the same size in each. */}
