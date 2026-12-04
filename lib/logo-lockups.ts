@@ -146,7 +146,7 @@ export const lockups: {
     id: "with-partner",
     label: "Any partner xCO",
     family: "project",
-    note: "The zone a partner’s mark must fit: the cap band tall, at most 2.5 caps wide.",
+    note: "The zone a partner’s mark must fit: a square the cap band tall, with a circle inside it for round marks.",
     download: false,
     suffix: "-x-partner",
   },
@@ -468,13 +468,18 @@ function medulla(p: Paint): Part {
 }
 
 function partnerZone(p: Paint): Part {
-  const w = g.cap * coHost.partnerMaxWidth;
+  // The zone a partner's mark must fit: a square the cap band tall, with the
+  // circle inside it for round marks.
+  const w = g.cap;
   const ink = { l: PROJECT_RIGHT - w, t: g.capTop, r: PROJECT_RIGHT, b: g.baseline };
+  const cx = ink.l + w / 2, cy = g.capTop + g.cap / 2;
+  const dash = `fill="none" stroke="${p.fg}" stroke-width="1.5" stroke-dasharray="6 5"`;
+  const label = `text-anchor="middle" font-family="${LOCKUP_FONT}" font-size="8" letter-spacing="1" fill="${p.fg}"`;
   return {
     name: "Partner mark",
     ink,
     clear: CLEAR,
-    markup: `<rect x="${r2(ink.l)}" y="${r2(ink.t)}" width="${r2(w)}" height="${g.cap}" fill="none" stroke="${p.fg}" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${r2(ink.l + w / 2)}" y="${r2(g.capTop + g.cap / 2 + 4)}" text-anchor="middle" font-family="${LOCKUP_FONT}" font-size="12" letter-spacing="1.5" fill="${p.fg}">PARTNER MARK</text>`,
+    markup: `<rect x="${r2(ink.l)}" y="${r2(ink.t)}" width="${r2(w)}" height="${g.cap}" ${dash}/><circle cx="${r2(cx)}" cy="${r2(cy)}" r="${r2(w / 2)}" ${dash}/><text x="${r2(cx)}" y="${r2(cy - 2)}" ${label}>PARTNER</text><text x="${r2(cx)}" y="${r2(cy + 8)}" ${label}>MARK</text>`,
   };
 }
 
@@ -536,11 +541,20 @@ export function lockupLayout(
       const { parts: lines, left } = horizontalLines(p);
       parts.push(...lines);
       const right = Math.max(...lines.map((l) => l.ink.r));
+      // One gap, twice: x to C, and O to the name. The name's three lines step
+      // down at one even lead, cap line to baseline.
+      const xR = g.xLeft + g.xWidth + (g.xLeft - inkBounds.left);
+      const cL = g.cCx - g.radius - g.stroke / 2;
+      const fmt = (n: number) => (Math.round(n * 10) / 10).toString();
       guides.push(
-        { kind: "gapX", from: ink.right, to: left, y: g.capTop - 10, label: "x–C" },
+        { kind: "gapX", from: xR, to: cL, y: g.capTop - 10, label: `x–C ${fmt(LOGO_GAP)}` },
+        { kind: "gapX", from: ink.right, to: left, y: g.capTop - 10, label: `O–name ${fmt(LOGO_GAP)}` },
         { kind: "lineY", y: g.capTop, from: ink.left - 8, to: right + 8, label: "cap" },
         { kind: "lineY", y: g.baseline, from: ink.left - 8, to: right + 8, label: "baseline" },
       );
+      for (let i = 0; i < lines.length - 1; i++) {
+        guides.push({ kind: "gapY", x: right + 4, from: lines[i].ink.b, to: lines[i + 1].ink.t, label: fmt(lines[i + 1].ink.t - lines[i].ink.b) });
+      }
       break;
     }
 

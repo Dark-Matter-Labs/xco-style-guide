@@ -9,11 +9,20 @@ import { IntroBoard } from "./IntroBoard";
 import { HeroMark } from "./HeroMark";
 import { HeroIso } from "./HeroIso";
 import { BrandNav } from "./BrandNav";
-import { ExtendedConstruction } from "./ExtendedConstruction";
 import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants, X_COLOUR } from "@/lib/logo";
 import { RoleFigure, type FigureRole } from "./x/RoleFigure";
 import { lockups, lockupLayout, type Lockup } from "@/lib/logo-lockups";
+
+/**
+ * Construction is drawn at the clear-space figure's scale: both sit in the same
+ * column, and the construction diagram takes the share of it its width in logo
+ * units earns, so the xCO is the same size in both.
+ */
+const CONSTRUCTION_WIDTH = (() => {
+  const f = lockupLayout("mark").frame;
+  return `${((logoGeometry.width / (f.r - f.l + 2)) * 100).toFixed(3)}%`;
+})();
 
 /** The x's four roles, as on /logo/x. */
 const X_ROLES: { role: FigureRole; name: string; op: string }[] = [
@@ -67,19 +76,19 @@ const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 const NOTE = "font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted";
 
 /** Each lockup twice: with its logic drawn, then light and dark as they ship. */
-function LockupSet({ ids, logic = true }: { ids: Lockup[]; logic?: boolean }) {
+function LockupSet({ ids, logic = true, columns = false }: { ids: Lockup[]; logic?: boolean; columns?: boolean }) {
   return (
-    <div className="space-y-12">
+    <div className={columns ? "grid grid-cols-1 md:grid-cols-3 gap-8 items-start" : "space-y-12"}>
       {ids.map((id) => {
         const l = lockups.find((x) => x.id === id)!;
         return (
-          <figure key={id} className="space-y-4 max-w-3xl">
+          <figure key={id} className={columns ? "space-y-4 min-w-0" : "space-y-4 max-w-3xl"}>
             {logic && (
               <div>
                 <LockupFigure lockup={id} />
               </div>
             )}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className={columns ? "grid grid-cols-1 gap-4" : "grid grid-cols-1 sm:grid-cols-2 gap-4"}>
               <div style={{ border: "1px solid var(--border-default)" }}>
                 <LockupFigure lockup={id} variant="light" logic={false} />
               </div>
@@ -174,8 +183,10 @@ export default function LogoPage() {
             
           </div>
 
-          <div style={{ border: "1px solid var(--border-default)" }} className="p-6">
-            <ConstructionDiagram />
+          <div className="max-w-3xl">
+            <div style={{ width: CONSTRUCTION_WIDTH }}>
+              <ConstructionDiagram />
+            </div>
           </div>
 
         </section>
@@ -223,11 +234,6 @@ export default function LogoPage() {
               
             </div>
             <LockupSet ids={["horizontal"]} />
-            <div className="space-y-3 max-w-3xl">
-              <p className={LABEL}>Spacing</p>
-              <ExtendedConstruction />
-              
-            </div>
             
           </section>
 
@@ -273,7 +279,7 @@ export default function LogoPage() {
           <h2 className={SUB}>Partnerships</h2>
           {/* With projects and partners */}
           <section id="with-projects" className="space-y-10">
-            <LockupSet ids={["dml-partner", "with-project", "with-partner"]} />
+            <LockupSet ids={["dml-partner", "with-project", "with-partner"]} columns />
           </section>
         </section>
 
