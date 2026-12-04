@@ -131,6 +131,12 @@ for (let j = -24; j <= 24; j++) {
     });
   }
 }
+/** When the ground is finished: the last line drawn and the last tile's blink over (seconds after the start). */
+const BUILT = Math.max(...drawn.map((e) => e.delay + e.dur), ...tiles.map((t) => t.delay + 1.1));
+/** Once it is built, the mouse turns the ground: across the window turns it a quarter turn about its upright (one lattice axis to the other), up and down tilts it a little. */
+const TURN = 90;
+const TILT = 16;
+
 const crossings = Array.from(nodes.values())
   .filter((n) => !(n.i === 0 && n.j === 0) && arrive.has(key(n.i, n.j)))
   .map((n) => ({ ...n, delay: arrive.get(key(n.i, n.j))! }));
@@ -157,7 +163,8 @@ const CSS = `
 .hi-side { opacity: 0; transition: opacity 0.3s ease; }
 .hi-e { transition: stroke-dashoffset 0.25s ease; }
 .hi-n { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 0.2s ease, transform 0.2s ease; }
-.hi.is-on .hi-plane, .hi:focus-visible .hi-plane { transform: rotateX(calc(60deg + var(--rx, 0deg))) rotateZ(calc(-22.5deg + var(--rz, 0deg))); }
+.hi.is-on .hi-plane, .hi:focus-visible .hi-plane { transform: rotateX(60deg) rotateZ(-22.5deg); }
+.hi.is-live .hi-plane { transform: rotateX(calc(60deg + var(--rx, 0deg))) rotateZ(calc(-22.5deg + var(--rz, 0deg))); transition: none; }
 .hi.is-on .hi-side, .hi:focus-visible .hi-side { opacity: 1; transition-delay: 0.1s; }
 .hi.is-on .hi-e, .hi:focus-visible .hi-e { stroke-dashoffset: 0 !important; transition: stroke-dashoffset var(--dur) linear var(--d); }
 .hi.is-on .hi-n, .hi:focus-visible .hi-n { opacity: 1; transform: scale(1); transition: opacity 0.25s ease var(--d), transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d); }
@@ -187,27 +194,59 @@ function Layer({ box, className, children }: { box: Box; className: string; chil
 /**
  * The opening of the brand guide: full bleed. xCO sits face on; the first move
  * of the mouse (or a touch, or a few seconds' wait) sets it lying down and the
- * ground growing. After that the view leans a little after the mouse.
+ * ground growing. Once the ground is built, the mouse turns it: left to right
+ * a quarter turn about its upright, up and down a small tilt.
  */
 export function HeroIso() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const start = () => el.classList.add("is-on");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Where the mouse points (target) and where the view is (now), eased toward it each frame.
+    const target = { rz: 0, rx: 0 };
+    const now = { rz: 0, rx: 0 };
+    let frame = 0;
+    let live = false;
+    let liveTimer = 0;
+    const step = () => {
+      now.rz += (target.rz - now.rz) * 0.08;
+      now.rx += (target.rx - now.rx) * 0.08;
+      el.style.setProperty("--rz", `${now.rz.toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${now.rx.toFixed(2)}deg`);
+      const settled = Math.abs(target.rz - now.rz) < 0.01 && Math.abs(target.rx - now.rx) < 0.01;
+      frame = settled ? 0 : requestAnimationFrame(step);
+    };
+    const follow = () => {
+      if (live && !frame) frame = requestAnimationFrame(step);
+    };
+    const start = () => {
+      if (el.classList.contains("is-on")) return;
+      el.classList.add("is-on");
+      if (still) return;
+      // The view holds still while the ground is built, then follows the mouse.
+      liveTimer = window.setTimeout(() => {
+        live = true;
+        el.classList.add("is-live");
+        follow();
+      }, (BUILT + 0.9) * 1000);
+    };
     const timer = window.setTimeout(start, 4000);
     const onMove = (e: PointerEvent) => {
       start();
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      el.style.setProperty("--rz", `${(nx * 12).toFixed(2)}deg`);
-      el.style.setProperty("--rx", `${(-ny * 6).toFixed(2)}deg`);
+      target.rz = nx * TURN;
+      target.rx = -ny * TILT;
+      follow();
     };
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("touchstart", start, { passive: true });
     window.addEventListener("keydown", start);
     return () => {
       window.clearTimeout(timer);
+      window.clearTimeout(liveTimer);
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("touchstart", start);
       window.removeEventListener("keydown", start);
