@@ -156,7 +156,7 @@ export function LogoDownloads() {
       </div>
 
       {/* Downloads */}
-      <div className="space-y-4 pt-2">
+      <div className="space-y-6 pt-2">
         <p className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink uppercase tracking-widest">
           Download
         </p>

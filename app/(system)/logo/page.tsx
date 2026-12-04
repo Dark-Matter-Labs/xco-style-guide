@@ -71,17 +71,22 @@ const CHAPTER = "font-body text-[36px] leading-[40px] text-xco-ink";
 /** A part of a chapter (Lock up, Placements, Partnerships). */
 const SUB = "font-body text-[28px] leading-[32px] text-xco-ink";
 const H2 ="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase";
-const LABEL = "font-mono text-[0.9375rem] leading-[1.6] text-xco-ink";
 const NOTE = "font-mono text-[0.75rem] leading-[1.4] text-xco-ink-muted";
 
 /** Each lockup twice: with its logic drawn, then light and dark as they ship. */
-function LockupSet({ ids, logic = true, columns = false }: { ids: Lockup[]; logic?: boolean; columns?: boolean }) {
+function LockupSet({ ids, logic = true, columns = false, named = true }: { ids: Lockup[]; logic?: boolean; columns?: boolean; named?: boolean }) {
   return (
     <div className={columns ? "grid grid-cols-1 md:grid-cols-3 gap-8 items-start" : "space-y-12"}>
       {ids.map((id) => {
         const l = lockups.find((x) => x.id === id)!;
         return (
-          <figure key={id} className={columns ? "space-y-4 min-w-0" : "space-y-4 max-w-3xl"}>
+          <figure key={id} className={columns ? "space-y-6 min-w-0" : "space-y-6 max-w-3xl"}>
+            {/* The name as an eyebrow, above the visuals, like every other title on the page. */}
+            {named && (
+              <figcaption>
+                <p className={H2}>{l.label}</p>
+              </figcaption>
+            )}
             {logic && (
               <div>
                 <LockupFigure lockup={id} />
@@ -95,9 +100,6 @@ function LockupSet({ ids, logic = true, columns = false }: { ids: Lockup[]; logi
                 <LockupFigure lockup={id} variant="dark" logic={false} />
               </div>
             </div>
-            <figcaption className="space-y-1">
-              <p className={LABEL}>{l.label}</p>
-            </figcaption>
           </figure>
         );
       })}
@@ -146,8 +148,8 @@ export default function LogoPage() {
               { title: "Primary expanded logo", rows: [{ lockup: "horizontal", holder: "none" }] },
             ] as const
           ).map((group) => (
-            <div key={group.title} className="space-y-4">
-              <p className="font-mono text-[0.75rem] leading-[1.4] text-xco-ink uppercase tracking-widest">
+            <div key={group.title} className="space-y-6">
+              <p className={H2}>
                 {group.title}
               </p>
               <div className="grid grid-cols-2 gap-x-6 gap-y-4 items-start max-w-4xl">
@@ -174,7 +176,7 @@ export default function LogoPage() {
         </section>
 
         {/* Clear space */}
-        <section id="clear-space" className="space-y-8">
+        <section id="clear-space" className="space-y-6">
           <div className="space-y-2">
             <h2 className={H2}>Construction and clear space</h2>
             
@@ -193,17 +195,17 @@ export default function LogoPage() {
         <section id="lockups" className="space-y-16 scroll-mt-8">
           <h2 className={SUB}>Lock up</h2>
           {/* Extended logo */}
-          <section id="extended" className="space-y-10">
+          <section id="extended" className="space-y-6">
             <div className="space-y-2">
               <h2 className={H2}>Extended logo</h2>
               
             </div>
-            <LockupSet ids={["horizontal"]} />
+            <LockupSet ids={["horizontal"]} named={false} />
             
           </section>
 
           {/* Downloads */}
-          <section className="space-y-8">
+          <section className="space-y-6">
             <div className="space-y-2">
               <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
                 Downloads
@@ -222,7 +224,7 @@ export default function LogoPage() {
           </section>
 
           {/* Watermark (CH-09; the time print is CH-11) */}
-          <section id="watermark" className="space-y-8">
+          <section id="watermark" className="space-y-6">
             <div className="space-y-2">
               <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
                 Watermark
@@ -248,7 +250,7 @@ export default function LogoPage() {
           </section>
         </section>
 
-        <section className="space-y-8">
+        <section className="space-y-6">
           <div className="space-y-2">
             <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
               Misuse
@@ -348,7 +350,7 @@ export default function LogoPage() {
       <section id="patterns" className="space-y-16 scroll-mt-8">
         <h2 className={CHAPTER}>Patterns</h2>
         {/* Proposal: a pattern grown from the x */}
-        <section id="pattern-from-x" className="space-y-8">
+        <section id="pattern-from-x" className="space-y-6">
           <div className="space-y-2">
             <h2 className={H2}>Proposed — pattern from the x</h2>
             
