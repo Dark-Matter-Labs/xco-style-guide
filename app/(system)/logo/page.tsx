@@ -10,7 +10,6 @@ import { HeroMark } from "./HeroMark";
 import { HeroIso } from "./HeroIso";
 import { BrandNav } from "./BrandNav";
 import { ExtendedConstruction } from "./ExtendedConstruction";
-import { GoldenScale } from "./GoldenScale";
 import { PatternFigure, AsciiPatternFigure } from "./PatternFigure";
 import { logoVariants, X_COLOUR } from "@/lib/logo";
 import { RoleFigure, type FigureRole } from "./x/RoleFigure";
@@ -183,21 +182,6 @@ export default function LogoPage() {
             <ConstructionDiagram />
           </div>
 
-        </section>
-
-        {/* Scale */}
-        <section className="space-y-8">
-          <div className="space-y-2">
-            <h2 className="font-mono text-[0.9375rem] leading-[1.6] text-xco-ink tracking-widest uppercase">
-              Scale
-            </h2>
-            
-          </div>
-
-          <div className="max-w-4xl text-xco-ink">
-            <GoldenScale />
-          </div>
-          
         </section>
 
         {/* Clear space */}
