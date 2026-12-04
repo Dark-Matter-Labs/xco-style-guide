@@ -49,12 +49,12 @@ const pct = (mm: number) => `${(mm / ROW_MM_LATE()) * 100}%`;
 
 /**
  * One size for xCO everywhere: millimetres per logo unit, set so the logotype's
- * file is 36 mm wide on the phone. Every placement uses it, so xCO is
+ * file is 48 mm wide on the phone. Every placement uses it, so xCO is
  * the same size on the slide, the phone and the letterhead.
  */
 const MM_PER_UNIT = (() => {
   const f = lockupLayout("mark").frame;
-  return 36 / (f.r - f.l);
+  return 48 / (f.r - f.l);
 })();
 
 /** A lockup's file at the shared size, with its top-right corner at (right, top). */
